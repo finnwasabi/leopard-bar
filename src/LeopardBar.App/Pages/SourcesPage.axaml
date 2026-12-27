@@ -1,0 +1,18 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="LeopardBar.App.Pages.SourcesPage">
+  <ScrollViewer>
+    <StackPanel Margin="36,30,36,24" MaxWidth="1100">
+      <TextBlock Classes="title" Text="Sources" />
+      <TextBlock Classes="lead" Text="Where the numbers on the panel come from. A source that stops working only blanks its own values." />
+      <TextBlock x:Name="Empty" Classes="muted" Text="Waiting for the agent." />
+      <StackPanel x:Name="List" />
+      <Border Classes="card" x:Name="LiveCard" IsVisible="False">
+        <StackPanel>
+          <TextBlock Classes="section" Text="Live values" />
+          <Grid x:Name="Live" ColumnDefinitions="Auto,24,*" />
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

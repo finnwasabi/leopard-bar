@@ -1,0 +1,50 @@
+name: Bug report
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect?
+      placeholder: You can write in English or Vietnamese.
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can it be repeated?
+      placeholder: |
+        1. Open Themes
+        2. Apply Prowl
+        3. ...
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Leopard Bar version
+      description: In the window, bottom left
+      placeholder: 1.0.0
+    validations: { required: true }
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part?
+      options: [Panel does not connect, Picture on the panel, Themes, Editor, Sensors, Now playing, Batteries, Second screen, Updates or installer, Something else]
+    validations: { required: true }
+  - type: input
+    id: panel
+    attributes:
+      label: Panel
+      description: From the Connection card on the Panel page
+      placeholder: 1920 by 462, firmware 3.2, D215-NOR-FL7707N-9.16inch-hor
+  - type: input
+    id: pc
+    attributes:
+      label: Windows version, processor and graphics card
+      placeholder: Windows 11 25H2, Ryzen 5 7600, RTX 4070
+    validations: { required: true }
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: Settings, "Open log folder", `agent.log`. It holds song titles and names of devices, so read it before you paste it.
+      render: text

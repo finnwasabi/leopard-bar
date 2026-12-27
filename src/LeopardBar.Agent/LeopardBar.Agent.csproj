@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Always-on background host: tray icon, IPC server, frame loop. Published with NativeAOT. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>$(WindowsTfm)</TargetFramework>
+    <AssemblyName>LeopardBar.Agent</AssemblyName>
+    <PublishAot>true</PublishAot>
+    <!-- Win32 icon resource (id 32512); the tray loads it at the small icon size. -->
+    <ApplicationIcon>..\..\assets\icon\leopardbar.ico</ApplicationIcon>
+    <IsAotCompatible>true</IsAotCompatible>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <OptimizationPreference>Speed</OptimizationPreference>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LeopardBar.Core\LeopardBar.Core.csproj" />
+    <ProjectReference Include="..\LeopardBar.Render\LeopardBar.Render.csproj" />
+    <ProjectReference Include="..\LeopardBar.Sources\LeopardBar.Sources.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,63 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:lb="using:LeopardBar.App.Controls"
+             x:Class="LeopardBar.App.Pages.ThemesPage">
+  <Grid RowDefinitions="Auto,*">
+    <!-- Header stays put; a hairline and a soft shadow appear under it once the grid scrolls beneath. -->
+    <Border Grid.Row="0" x:Name="Header" Classes="pagehead" ZIndex="1">
+      <StackPanel Margin="36,28,36,0">
+        <TextBlock Classes="title" Text="Themes" />
+        <TextBlock Classes="lead" Margin="0,0,0,14"
+                   Text="Pick what the panel shows. Add themes from a file or from the vendor's free collection." />
+        <TabStrip x:Name="Tabs" SelectedIndex="0" Margin="-10,0,0,0">
+          <TabStripItem Content="Your themes" />
+          <TabStripItem Content="Vendor collection" />
+        </TabStrip>
+
+        <!-- Your themes: actions row. -->
+        <Grid x:Name="LibraryBar" ColumnDefinitions="Auto,*" Margin="0,16,0,14">
+          <Button x:Name="ImportButton" Classes="primary" Height="36" Content="Import theme file" />
+          <TextBlock Grid.Column="1" x:Name="LibraryNote" Classes="muted small" VerticalAlignment="Center" Margin="14,0,0,0" TextTrimming="CharacterEllipsis" />
+        </Grid>
+
+        <!-- Vendor collection: search, filter, refresh, all 36 px tall. -->
+        <StackPanel x:Name="CloudBar" IsVisible="False" Margin="0,16,0,14" Spacing="8">
+          <Grid ColumnDefinitions="*,Auto,Auto">
+            <TextBox x:Name="CloudSearch" Grid.Column="0" Classes="search" PlaceholderText="Search by name or theme id"
+                     AutomationProperties.Name="Search the vendor collection">
+              <TextBox.InnerLeftContent>
+                <Viewbox Width="15" Height="15" Margin="12,0,2,0"><Canvas Width="24" Height="24"><Path Classes="icon muted" Data="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13z M20 20l-4.8-4.8" /></Canvas></Viewbox>
+              </TextBox.InnerLeftContent>
+            </TextBox>
+            <ComboBox x:Name="CloudFilter" Grid.Column="1" Width="210" Height="36" SelectedIndex="0" Margin="10,0,0,0"
+                      VerticalContentAlignment="Center" AutomationProperties.Name="Which themes to show">
+              <ComboBoxItem Content="Wide (fits as is)" />
+              <ComboBoxItem Content="Tall (turned sideways)" />
+              <ComboBoxItem Content="All sizes" />
+            </ComboBox>
+            <Button x:Name="LoadCloud" Grid.Column="2" Classes="square" Margin="10,0,0,0"
+                    ToolTip.Tip="Refresh the list" AutomationProperties.Name="Refresh the vendor collection">
+              <Viewbox Classes="spin" Width="16" Height="16">
+                <Viewbox.RenderTransform>
+                  <RotateTransform />
+                </Viewbox.RenderTransform>
+                <Canvas Width="24" Height="24">
+                  <Path Classes="icon" Data="M20 11a8 8 0 1 0-2.3 5.7 M20 4.5V11h-6.5" StrokeThickness="2.2" />
+                </Canvas>
+              </Viewbox>
+            </Button>
+          </Grid>
+          <TextBlock x:Name="CloudNote" Classes="muted small" TextWrapping="Wrap" />
+        </StackPanel>
+        <TextBlock x:Name="ErrorText" Classes="danger small" TextWrapping="Wrap" Margin="0,0,0,10" IsVisible="False" />
+      </StackPanel>
+    </Border>
+
+    <ScrollViewer Grid.Row="1" x:Name="LibraryScroll">
+      <lb:FillGrid x:Name="Library" MinItemWidth="280" Spacing="16" Margin="36,4,36,32" />
+    </ScrollViewer>
+    <ScrollViewer Grid.Row="1" x:Name="CloudScroll" IsVisible="False">
+      <lb:FillGrid x:Name="Cloud" MinItemWidth="240" Spacing="16" Margin="36,4,36,32" />
+    </ScrollViewer>
+  </Grid>
+</UserControl>

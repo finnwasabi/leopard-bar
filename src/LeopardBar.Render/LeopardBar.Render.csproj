@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Widget scene graph and Skia drawing, shared by the agent and the editor preview. -->
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <IsAotCompatible>true</IsAotCompatible>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="SkiaSharp" Version="4.157.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LeopardBar.Core\LeopardBar.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Bundled OFL fonts, see assets/fonts/README.md. -->
+    <None Include="..\..\assets\fonts\**\*.ttf;..\..\assets\fonts\**\OFL.txt" LinkBase="fonts" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Built-in themes, see assets/themes/README.md. -->
+    <None Include="..\..\assets\themes\*\**\*.*" LinkBase="themes" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Official libjpeg-turbo 3.2.1 binary, see native/turbojpeg/README.md. -->
+    <None Include="..\..\native\turbojpeg\win-x64\turbojpeg.dll" Link="turbojpeg.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,77 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="LeopardBar.App.Pages.PanelPage">
+  <ScrollViewer>
+    <StackPanel Margin="36,30,36,24" MaxWidth="1100">
+      <TextBlock Classes="title" Text="Panel" />
+      <TextBlock Classes="lead" Text="What the 9.16 inch panel shows right now, and how bright it is." />
+
+      <Border x:Name="AgentBanner" Classes="banner" IsVisible="False">
+        <DockPanel>
+          <Button x:Name="StartAgentButton" DockPanel.Dock="Right" Classes="primary" Content="Start agent" Margin="16,0,0,0" />
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="The agent is not running." FontWeight="SemiBold" />
+            <TextBlock x:Name="AgentBannerDetail" Classes="muted small" TextWrapping="Wrap"
+                       Text="The agent drives the panel in the background. Start it to see the preview and change settings." />
+          </StackPanel>
+        </DockPanel>
+      </Border>
+
+      <Border x:Name="LinkBanner" Classes="banner" IsVisible="False">
+        <StackPanel>
+          <TextBlock x:Name="LinkTitle" FontWeight="SemiBold" />
+          <TextBlock x:Name="LinkHint" Classes="muted small" TextWrapping="Wrap" />
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card" Padding="0" ClipToBounds="True">
+        <StackPanel>
+          <Border Background="{DynamicResource LbPreviewBg}" Padding="0">
+            <Viewbox Stretch="Uniform" StretchDirection="Both">
+              <Grid Width="1920" Height="462">
+                <LayoutTransformControl x:Name="PreviewRotate">
+                  <Image x:Name="Preview" Stretch="Fill" RenderOptions.BitmapInterpolationMode="HighQuality" />
+                </LayoutTransformControl>
+                <TextBlock x:Name="PreviewEmpty" Text="No picture yet" FontSize="44" Foreground="#9AA1A8"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Grid>
+            </Viewbox>
+          </Border>
+          <DockPanel Margin="20,12">
+            <TextBlock x:Name="PreviewNote" DockPanel.Dock="Right" Classes="muted small" VerticalAlignment="Center" />
+            <TextBlock x:Name="ThemeLine" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+          </DockPanel>
+        </StackPanel>
+      </Border>
+
+      <Grid ColumnDefinitions="*,16,*">
+        <Border Grid.Column="0" Classes="card">
+          <StackPanel Spacing="14">
+            <!-- Power and pause first: they decide whether anything below matters. -->
+            <Grid ColumnDefinitions="*,Auto,Auto">
+              <TextBlock Classes="section" Text="Display" Margin="0" VerticalAlignment="Center" />
+              <Button x:Name="PauseButton" Grid.Column="1" Classes="quiet" Height="34" Margin="0,0,14,0"
+                      ToolTip.Tip="Hold the picture on the panel as it is" />
+              <ToggleSwitch x:Name="PowerSwitch" Grid.Column="2" OnContent="On" OffContent="Off" MinWidth="0"
+                            AutomationProperties.Name="Panel on" ToolTip.Tip="Off clears the panel and stops sending until you turn it on" />
+            </Grid>
+            <TextBlock x:Name="BrightnessLabel" Classes="muted small" Text="Brightness" Margin="0,0,0,-8" />
+            <DockPanel>
+              <TextBlock x:Name="BrightnessValue" DockPanel.Dock="Right" Classes="big" Width="64" TextAlignment="Right" VerticalAlignment="Center" />
+              <Slider x:Name="BrightnessSlider" Minimum="0" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True"
+                      AutomationProperties.Name="Brightness" VerticalAlignment="Center" />
+            </DockPanel>
+            <TextBlock x:Name="NightNote" Classes="muted small" TextWrapping="Wrap" />
+          </StackPanel>
+        </Border>
+        <Border Grid.Column="2" Classes="card">
+          <StackPanel>
+            <TextBlock Classes="section" Text="Connection" />
+            <Grid x:Name="Facts" ColumnDefinitions="Auto,24,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" />
+          </StackPanel>
+        </Border>
+      </Grid>
+      <TextBlock x:Name="ErrorText" Classes="danger small" TextWrapping="Wrap" />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

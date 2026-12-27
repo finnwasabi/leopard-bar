@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "name": "Blackout",
+  "width": 1920,
+  "height": 462,
+  "background": {
+    "color": "#000000FF"
+  },
+  "layers": [
+    {
+      "id": "l01",
+      "type": "value",
+      "label": "Clock",
+      "x": 44,
+      "y": 3.2,
+      "key": "time.now",
+      "font": {
+        "family": "Archivo Condensed",
+        "size": 420,
+        "bold": true
+      },
+      "color": "#F6EBD9",
+      "align": "left",
+      "format": "HH:mm"
+    },
+    {
+      "id": "l02",
+      "type": "sparkline",
+      "label": "CPU graph",
+      "x": 1462,
+      "y": 28,
+      "width": 414,
+      "height": 126,
+      "key": "cpu.usage",
+      "color": "#F5A52459",
+      "area": true,
+      "min": 0,
+      "max": 100
+    },
+    {
+      "id": "l03",
+      "type": "shape",
+      "label": "CPU base",
+      "x": 1090,
+      "y": 154,
+      "width": 786,
+      "height": 2,
+      "colors": [
+        "#F5A52480"
+      ],
+      "fill": "solid"
+    },
+    {
+      "id": "l04",
+      "type": "text",
+      "label": "CPU",
+      "x": 1090,
+      "y": 111.4,
+      "text": "CPU",
+      "font": {
+        "family": "Archivo",
+        "size": 28,
+        "bold": false
+      },
+      "color": "#F6EBD9B3"
+    },
+    {
+      "id": "l05",
+      "type": "value",
+      "label": "CPU value",
+      "x": 1436,
+      "y": 69.3,
+      "key": "cpu.usage",
+      "font": {
+        "family": "Archivo",
+        "size": 76,
+        "bold": true
+      },
+      "color": "#F5A524",
+      "align": "right"
+    },
+    {
+      "id": "l06",
+      "type": "sparkline",
+      "label": "GPU graph",
+      "x": 1462,
+      "y": 168,
+      "width": 414,
+      "height": 126,
+      "key": "gpu.usage",
+      "color": "#7DF0C859",
+      "area": true,
+      "min": 0,
+      "max": 100
+    },
+    {
+      "id": "l07",
+      "type": "shape",
+      "label": "GPU base",
+      "x": 1090,
+      "y": 294,
+      "width": 786,
+      "height": 2,
+      "colors": [
+        "#7DF0C880"
+      ],
+      "fill": "solid"
+    },
+    {
+      "id": "l08",
+      "type": "text",
+      "label": "GPU",
+      "x": 1090,
+      "y": 251.4,
+      "text": "GPU",
+      "font": {
+        "family": "Archivo",
+        "size": 28,
+        "bold": false
+      },
+      "color": "#F6EBD9B3"
+    },
+    {
+      "id": "l09",
+      "type": "value",
+      "label": "GPU value",
+      "x": 1436,
+      "y": 209.3,
+      "key": "gpu.usage",
+      "font": {
+        "family": "Archivo",
+        "size": 76,
+        "bold": true
+      },
+      "color": "#7DF0C8",
+      "align": "right"
+    },
+    {
+      "id": "l10",
+      "type": "sparkline",
+      "label": "Memory graph",
+      "x": 1462,
+      "y": 308,
+      "width": 414,
+      "height": 126,
+      "key": "mem.usage",
+      "color": "#F6EBD959",
+      "area": true,
+      "min": 0,
+      "max": 100
+    },
+    {
+      "id": "l11",
+      "type": "shape",
+      "label": "Memory base",
+      "x": 1090,
+      "y": 434,
+      "width": 786,
+      "height": 2,
+      "colors": [
+        "#F6EBD980"
+      ],
+      "fill": "solid"
+    },
+    {
+      "id": "l12",
+      "type": "text",
+      "label": "Memory",
+      "x": 1090,
+      "y": 391.4,
+      "text": "Memory",
+      "font": {
+        "family": "Archivo",
+        "size": 28,
+        "bold": false
+      },
+      "color": "#F6EBD9B3"
+    },
+    {
+      "id": "l13",
+      "type": "value",
+      "label": "Memory value",
+      "x": 1436,
+      "y": 349.3,
+      "key": "mem.usage",
+      "font": {
+        "family": "Archivo",
+        "size": 76,
+        "bold": true
+      },
+      "color": "#F6EBD9",
+      "align": "right"
+    }
+  ]
+}

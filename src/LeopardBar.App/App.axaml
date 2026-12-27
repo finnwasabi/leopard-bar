@@ -1,0 +1,521 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:lb="using:LeopardBar.App.Controls"
+             x:Class="LeopardBar.App.App"
+             RequestedThemeVariant="Default">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <Color x:Key="LbBg">#F4F3F1</Color>
+          <Color x:Key="LbSurface">#FFFFFF</Color>
+          <Color x:Key="LbSurfaceAlt">#EAE8E4</Color>
+          <Color x:Key="LbLine">#D9D6D0</Color>
+          <Color x:Key="LbText">#1F1B16</Color>
+          <Color x:Key="LbMuted">#5F584F</Color>
+          <Color x:Key="LbAccent">#1A6A63</Color>
+          <Color x:Key="LbAccentSoft">#D7ECE8</Color>
+          <Color x:Key="LbOnAccent">#FFFFFF</Color>
+          <Color x:Key="LbOk">#2C7A3A</Color>
+          <Color x:Key="LbWarn">#9A5B00</Color>
+          <Color x:Key="LbDanger">#B3261E</Color>
+          <Color x:Key="LbPreviewBg">#0E0B08</Color>
+          <!-- Fluent controls (slider, switch, check box) read these instead of the Windows accent. -->
+          <Color x:Key="SystemAccentColor">#1A6A63</Color>
+          <Color x:Key="SystemAccentColorDark1">#1A6A63</Color>
+          <Color x:Key="SystemAccentColorDark2">#145750</Color>
+          <Color x:Key="SystemAccentColorDark3">#0E443F</Color>
+          <Color x:Key="SystemAccentColorLight1">#2A8A81</Color>
+          <Color x:Key="SystemAccentColorLight2">#4BA79E</Color>
+          <Color x:Key="SystemAccentColorLight3">#7CC4BC</Color>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <Color x:Key="LbBg">#141210</Color>
+          <Color x:Key="LbSurface">#1D1A17</Color>
+          <Color x:Key="LbSurfaceAlt">#29251F</Color>
+          <Color x:Key="LbLine">#38322A</Color>
+          <Color x:Key="LbText">#F3EEE6</Color>
+          <Color x:Key="LbMuted">#ADA498</Color>
+          <Color x:Key="LbAccent">#6DC3B7</Color>
+          <Color x:Key="LbAccentSoft">#203B38</Color>
+          <Color x:Key="LbOnAccent">#0C1B19</Color>
+          <Color x:Key="LbOk">#74C982</Color>
+          <Color x:Key="LbWarn">#E9B45A</Color>
+          <Color x:Key="LbDanger">#F2847C</Color>
+          <Color x:Key="LbPreviewBg">#0A0806</Color>
+          <Color x:Key="SystemAccentColor">#3E9C91</Color>
+          <Color x:Key="SystemAccentColorDark1">#2F8379</Color>
+          <Color x:Key="SystemAccentColorDark2">#236A62</Color>
+          <Color x:Key="SystemAccentColorDark3">#18514B</Color>
+          <Color x:Key="SystemAccentColorLight1">#55B3A8</Color>
+          <Color x:Key="SystemAccentColorLight2">#6DC3B7</Color>
+          <Color x:Key="SystemAccentColorLight3">#94D6CC</Color>
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+      <FontFamily x:Key="LbFont">avares://LeopardBar/Assets/Fonts#Be Vietnam Pro</FontFamily>
+      <!-- Marks drawn on an accent fill use the text-on-accent color, so a white accent still shows the knob and the tick. -->
+      <SolidColorBrush x:Key="ToggleSwitchKnobFillOn" Color="{DynamicResource LbOnAccent}" />
+      <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPointerOver" Color="{DynamicResource LbOnAccent}" />
+      <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPressed" Color="{DynamicResource LbOnAccent}" />
+      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundChecked" Color="{DynamicResource LbOnAccent}" />
+      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver" Color="{DynamicResource LbOnAccent}" />
+      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPressed" Color="{DynamicResource LbOnAccent}" />
+      <CornerRadius x:Key="LbRadius">10</CornerRadius>
+    </ResourceDictionary>
+  </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://Avalonia.Controls.ColorPicker/Themes/Fluent/Fluent.xaml" />
+
+    <Style Selector="Window">
+      <Setter Property="FontFamily" Value="{StaticResource LbFont}" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="Foreground" Value="{DynamicResource LbText}" />
+      <Setter Property="Background" Value="{DynamicResource LbBg}" />
+    </Style>
+
+    <!-- Text roles -->
+    <Style Selector="TextBlock.title">
+      <Setter Property="FontSize" Value="26" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Margin" Value="0,0,0,4" />
+    </Style>
+    <Style Selector="TextBlock.lead">
+      <Setter Property="Foreground" Value="{DynamicResource LbMuted}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="Margin" Value="0,0,0,20" />
+    </Style>
+    <Style Selector="TextBlock.section">
+      <Setter Property="FontSize" Value="16" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Margin" Value="0,0,0,10" />
+    </Style>
+    <Style Selector="TextBlock.muted">
+      <Setter Property="Foreground" Value="{DynamicResource LbMuted}" />
+    </Style>
+    <Style Selector="TextBlock.small">
+      <Setter Property="FontSize" Value="12.5" />
+    </Style>
+    <Style Selector="TextBlock.big">
+      <Setter Property="FontSize" Value="22" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBlock.ok">
+      <Setter Property="Foreground" Value="{DynamicResource LbOk}" />
+    </Style>
+    <Style Selector="TextBlock.warn">
+      <Setter Property="Foreground" Value="{DynamicResource LbWarn}" />
+    </Style>
+    <Style Selector="TextBlock.danger">
+      <Setter Property="Foreground" Value="{DynamicResource LbDanger}" />
+    </Style>
+
+    <!-- Surfaces: flat, hairline border, no drop shadows. -->
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="{DynamicResource LbSurface}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource LbLine}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="{StaticResource LbRadius}" />
+      <Setter Property="Padding" Value="20" />
+      <Setter Property="Margin" Value="0,0,0,16" />
+    </Style>
+    <Style Selector="Border.banner">
+      <Setter Property="Background" Value="{DynamicResource LbAccentSoft}" />
+      <Setter Property="CornerRadius" Value="{StaticResource LbRadius}" />
+      <Setter Property="Padding" Value="16,12" />
+      <Setter Property="Margin" Value="0,0,0,16" />
+    </Style>
+    <Style Selector="Border.update">
+      <Setter Property="Background" Value="{DynamicResource LbAccentSoft}" />
+      <Setter Property="CornerRadius" Value="{StaticResource LbRadius}" />
+      <Setter Property="Padding" Value="14,12" />
+      <Setter Property="Margin" Value="0,0,0,10" />
+    </Style>
+    <Style Selector="Border.dot">
+      <Setter Property="Width" Value="10" />
+      <Setter Property="Height" Value="10" />
+      <Setter Property="CornerRadius" Value="5" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <!-- Buttons -->
+    <Style Selector="Button">
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="14,7" />
+    </Style>
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="{DynamicResource LbAccent}" />
+      <Setter Property="Foreground" Value="{DynamicResource LbOnAccent}" />
+    </Style>
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource LbAccent}" />
+      <Setter Property="Foreground" Value="{DynamicResource LbOnAccent}" />
+      <Setter Property="Opacity" Value="0.9" />
+    </Style>
+
+    <!-- Strong keyboard focus ring on everything that takes focus. -->
+    <Style Selector=":is(Control):focus-visible">
+      <Setter Property="FocusAdorner">
+        <FocusAdornerTemplate>
+          <!-- Two rings, text color outside and page color inside, so focus shows on any fill (a white accent button too). -->
+          <Border BorderBrush="{DynamicResource LbText}" BorderThickness="2" CornerRadius="8">
+            <Border BorderBrush="{DynamicResource LbBg}" BorderThickness="2" CornerRadius="6" />
+          </Border>
+        </FocusAdornerTemplate>
+      </Setter>
+    </Style>
+
+    <Style Selector="TabItem">
+      <Setter Property="FontSize" Value="16" />
+      <Setter Property="MinHeight" Value="40" />
+      <!-- Room on both sides so the focus ring never touches the label. -->
+      <Setter Property="Padding" Value="10,0" />
+      <Setter Property="Margin" Value="0,0,6,0" />
+    </Style>
+
+    <!-- Navigation rail -->
+    <Style Selector="ListBox.nav">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="ListBox.nav ListBoxItem">
+      <Setter Property="Padding" Value="12,9" />
+      <Setter Property="Margin" Value="0,1" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="FontSize" Value="14.5" />
+      <!-- The selection mark: a 3 px accent bar on the left edge, drawn by the item's own border. -->
+      <Setter Property="BorderThickness" Value="3,0,0,0" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="ListBox.nav ListBoxItem /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="BorderBrush" Value="{Binding $parent[ListBoxItem].BorderBrush}" />
+      <Setter Property="BorderThickness" Value="{Binding $parent[ListBoxItem].BorderThickness}" />
+    </Style>
+    <Style Selector="ListBox.nav ListBoxItem.separator">
+      <Setter Property="Padding" Value="6,8" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="ListBox.nav ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource LbSurfaceAlt}" />
+    </Style>
+    <Style Selector="ListBox.nav ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource LbAccentSoft}" />
+      <Setter Property="Foreground" Value="{DynamicResource LbText}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource LbAccent}" />
+    </Style>
+    <Style Selector="ListBox.nav ListBoxItem:selected">
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Path.navicon">
+      <Setter Property="Stroke" Value="{DynamicResource LbMuted}" />
+      <Setter Property="StrokeThickness" Value="1.9" />
+      <Setter Property="StrokeLineCap" Value="Round" />
+      <Setter Property="StrokeJoin" Value="Round" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <!-- Every icon is drawn on the same 24 by 24 grid and scaled as a whole, so all sit on one optical size and line. -->
+    <Style Selector="Viewbox.navicon">
+      <Setter Property="Width" Value="17" />
+      <Setter Property="Height" Value="17" />
+      <Setter Property="Stretch" Value="Uniform" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="ListBox.nav ListBoxItem:selected Path.navicon">
+      <Setter Property="Stroke" Value="{DynamicResource LbAccent}" />
+    </Style>
+
+    <!-- Line icons on the same 24 by 24 grid as the navigation icons. Declared before every style that recolors them:
+         Avalonia lets the later of two matching styles win, not the more specific one. -->
+    <Style Selector="Path.icon">
+      <Setter Property="Stroke" Value="{DynamicResource LbText}" />
+      <Setter Property="StrokeThickness" Value="1.9" />
+      <Setter Property="StrokeLineCap" Value="Round" />
+      <Setter Property="StrokeJoin" Value="Round" />
+    </Style>
+    <Style Selector="Viewbox.tool">
+      <Setter Property="Width" Value="17" />
+      <Setter Property="Height" Value="17" />
+      <Setter Property="Stretch" Value="Uniform" />
+    </Style>
+
+    <!-- Motion: no color fades on buttons and list items. Fluent's resting fill is Transparent (white at zero alpha), so
+         a brush fade from it passes through a light gray and flashes. Hover answers at once; motion lives in the opacity
+         and transform changes below. -->
+    <!-- Page header: a hairline and soft shadow appear only once content scrolls under it. -->
+    <Style Selector="Border.pagehead">
+      <Setter Property="Background" Value="{DynamicResource LbBg}" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0,0,0,1" />
+      <Setter Property="Transitions">
+        <Transitions>
+          <BrushTransition Property="BorderBrush" Duration="0:0:0.15" />
+          <BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.15" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="Border.pagehead.scrolled">
+      <Setter Property="BorderBrush" Value="{DynamicResource LbLine}" />
+      <Setter Property="BoxShadow" Value="0 8 16 -10 #66000000" />
+    </Style>
+
+    <!-- Theme tiles -->
+    <Style Selector="Border.tile">
+      <Setter Property="Transitions">
+        <Transitions>
+          <BrushTransition Property="BorderBrush" Duration="0:0:0.15" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="Border.tile:pointerover">
+      <Setter Property="BorderBrush" Value="{DynamicResource LbMuted}" />
+    </Style>
+    <Style Selector="Border.shot">
+      <Setter Property="CornerRadius" Value="7" />
+      <Setter Property="ClipToBounds" Value="True" />
+    </Style>
+    <Style Selector="lb|RatioBox.fadein">
+      <Style.Animations>
+        <Animation Duration="0:0:0.22" FillMode="Forward" Easing="CubicEaseOut">
+          <KeyFrame Cue="0%"><Setter Property="Opacity" Value="0" /></KeyFrame>
+          <KeyFrame Cue="100%"><Setter Property="Opacity" Value="1" /></KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
+
+    <!-- Round download button on a collection cover: hidden until the tile is hovered or holds keyboard focus. -->
+    <Style Selector="Button.overlay">
+      <Setter Property="Width" Value="34" />
+      <Setter Property="Height" Value="34" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="CornerRadius" Value="17" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Background" Value="#CC14171A" />
+      <Setter Property="BorderBrush" Value="#33FFFFFF" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Opacity" Value="0" />
+      <Setter Property="RenderTransform" Value="translateY(-3px)" />
+      <Setter Property="Transitions">
+        <Transitions>
+          <DoubleTransition Property="Opacity" Duration="0:0:0.15" />
+          <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.15" Easing="CubicEaseOut" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="Button.overlay Path.icon">
+      <Setter Property="Stroke" Value="#FFFFFFFF" />
+    </Style>
+    <Style Selector="Border.cloud:pointerover Button.overlay, Border.cloud:focus-within Button.overlay, Button.overlay.busy">
+      <Setter Property="Opacity" Value="1" />
+      <Setter Property="RenderTransform" Value="translateY(0px)" />
+    </Style>
+    <Style Selector="Button.overlay:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource LbAccent}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource LbAccent}" />
+    </Style>
+    <Style Selector="Button.overlay:pointerover Path.icon">
+      <Setter Property="Stroke" Value="{DynamicResource LbOnAccent}" />
+    </Style>
+    <Style Selector="Button.overlay.busy:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#CC14171A" />
+    </Style>
+    <Style Selector="Button.overlay.busy Viewbox">
+      <Style.Animations>
+        <Animation Duration="0:0:0.8" IterationCount="Infinite" PlaybackDirection="Alternate">
+          <KeyFrame Cue="0%"><Setter Property="Opacity" Value="1" /></KeyFrame>
+          <KeyFrame Cue="100%"><Setter Property="Opacity" Value="0.3" /></KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
+    <Style Selector="Border.badge">
+      <Setter Property="Width" Value="28" />
+      <Setter Property="Height" Value="28" />
+      <Setter Property="CornerRadius" Value="14" />
+      <Setter Property="Background" Value="{DynamicResource LbAccent}" />
+      <Setter Property="BoxShadow" Value="0 1 4 0 #59000000" />
+    </Style>
+    <Style Selector="Border.badge Path.icon">
+      <Setter Property="Stroke" Value="{DynamicResource LbOnAccent}" />
+      <Setter Property="StrokeThickness" Value="2.4" />
+    </Style>
+
+    <!-- Small square icon buttons on tiles (export, remove). Remove is red. -->
+    <Style Selector="Button.icon">
+      <Setter Property="Width" Value="34" />
+      <Setter Property="Height" Value="34" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.icon:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="Button.icon:disabled Path.icon">
+      <Setter Property="Opacity" Value="0.35" />
+    </Style>
+    <Style Selector="Button.icon.danger Path.icon">
+      <Setter Property="Stroke" Value="{DynamicResource LbDanger}" />
+    </Style>
+    <Style Selector="Button.danger-fill">
+      <Setter Property="Background" Value="{DynamicResource LbDanger}" />
+      <Setter Property="Foreground" Value="#FFFFFFFF" />
+    </Style>
+    <Style Selector="Button.applied:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="{DynamicResource LbLine}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Foreground" Value="{DynamicResource LbMuted}" />
+    </Style>
+    <Style Selector="Button.applied Path.icon">
+      <Setter Property="Stroke" Value="{DynamicResource LbOk}" />
+      <Setter Property="StrokeThickness" Value="2.4" />
+    </Style>
+
+    <!-- Search row: input, filter and refresh share one 36 px height. -->
+    <Style Selector="TextBox.search">
+      <Setter Property="Height" Value="36" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.square">
+      <Setter Property="Width" Value="36" />
+      <Setter Property="Height" Value="36" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.spinning Viewbox.spin">
+      <Style.Animations>
+        <Animation Duration="0:0:0.75" IterationCount="Infinite">
+          <KeyFrame Cue="0%"><Setter Property="RotateTransform.Angle" Value="0" /></KeyFrame>
+          <KeyFrame Cue="100%"><Setter Property="RotateTransform.Angle" Value="360" /></KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
+    <Style Selector="Button.spinning:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource LbSurfaceAlt}" />
+    </Style>
+    <Style Selector="Path.icon.muted">
+      <Setter Property="Stroke" Value="{DynamicResource LbMuted}" />
+    </Style>
+
+    <!-- Tabs as a strip with an accent underline on the open one. -->
+    <Style Selector="TabStripItem">
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="MinHeight" Value="38" />
+      <Setter Property="Padding" Value="10,0" />
+      <Setter Property="Margin" Value="0,0,6,0" />
+    </Style>
+
+    <!-- Editor tool strip: quiet icon buttons on one surface. -->
+    <Style Selector="Border.toolstrip">
+      <Setter Property="Background" Value="{DynamicResource LbSurface}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource LbLine}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="{StaticResource LbRadius}" />
+      <Setter Property="Padding" Value="6,4" />
+    </Style>
+    <Style Selector="Border.toolsep">
+      <Setter Property="Width" Value="1" />
+      <Setter Property="Height" Value="20" />
+      <Setter Property="Margin" Value="6,0" />
+      <Setter Property="Background" Value="{DynamicResource LbLine}" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.tool">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Width" Value="36" />
+      <Setter Property="Height" Value="34" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.tool.wide">
+      <Setter Property="Width" Value="NaN" />
+      <Setter Property="Padding" Value="10,0,12,0" />
+    </Style>
+    <Style Selector="Button.tool:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="Button.tool:disabled Path.icon">
+      <Setter Property="Opacity" Value="0.35" />
+    </Style>
+    <Style Selector="Button.quiet">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="{DynamicResource LbLine}" />
+      <Setter Property="BorderThickness" Value="1" />
+    </Style>
+
+    <!-- Editor panes -->
+    <Style Selector="Border.pane">
+      <Setter Property="Background" Value="{DynamicResource LbSurface}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource LbLine}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="{StaticResource LbRadius}" />
+      <Setter Property="ClipToBounds" Value="True" />
+    </Style>
+    <Style Selector="TextBlock.panehead">
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="{DynamicResource LbMuted}" />
+      <Setter Property="Margin" Value="14,12,14,6" />
+    </Style>
+    <Style Selector="ListBox.layers">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Padding" Value="6,0" />
+    </Style>
+    <Style Selector="ListBox.layers ListBoxItem">
+      <Setter Property="Padding" Value="8,5" />
+      <Setter Property="MinHeight" Value="34" />
+      <Setter Property="CornerRadius" Value="6" />
+    </Style>
+    <Style Selector="ListBox.layers ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource LbAccentSoft}" />
+      <Setter Property="Foreground" Value="{DynamicResource LbText}" />
+    </Style>
+    <Style Selector="ListBox.layers">
+      <Setter Property="Padding" Value="6,0,14,0" />
+    </Style>
+    <Style Selector="Button.eye">
+      <Setter Property="Width" Value="28" />
+      <Setter Property="Height" Value="26" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Path.icon.off">
+      <Setter Property="Stroke" Value="{DynamicResource LbWarn}" />
+    </Style>
+    <Style Selector="Button.swatch">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="TextBox.invalid">
+      <Setter Property="BorderBrush" Value="{DynamicResource LbDanger}" />
+    </Style>
+
+    <!-- Accent swatches in Settings -->
+    <Style Selector="RadioButton.swatch">
+      <Setter Property="Width" Value="34" />
+      <Setter Property="Height" Value="34" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border x:Name="Ring" Width="34" Height="34" CornerRadius="17" BorderThickness="2" BorderBrush="Transparent" Padding="3">
+            <Border CornerRadius="13" Background="{TemplateBinding Background}" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="RadioButton.swatch:checked /template/ Border#Ring">
+      <Setter Property="BorderBrush" Value="{DynamicResource LbText}" />
+    </Style>
+    <Style Selector="RadioButton.swatch:pointerover /template/ Border#Ring">
+      <Setter Property="BorderBrush" Value="{DynamicResource LbMuted}" />
+    </Style>
+  </Application.Styles>
+</Application>

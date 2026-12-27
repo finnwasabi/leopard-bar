@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 1,
+  "name": "Purr",
+  "width": 1920,
+  "height": 462,
+  "background": {
+    "color": "#1B0E1CFF"
+  },
+  "layers": [
+    {
+      "id": "l01",
+      "type": "image",
+      "label": "Resting leopard",
+      "x": 0,
+      "y": 0,
+      "width": 462,
+      "height": 462,
+      "media": "resting.jpg"
+    },
+    {
+      "id": "l02",
+      "type": "nowPlaying",
+      "label": "Cover",
+      "x": 0,
+      "y": 0,
+      "width": 462,
+      "height": 462,
+      "showWhen": "music",
+      "nowPlaying": {
+        "mode": "coverOnly",
+        "showTitle": false,
+        "showArtist": false,
+        "showEmptyHint": false
+      }
+    },
+    {
+      "id": "l03",
+      "type": "value",
+      "label": "Quiet clock",
+      "x": 520,
+      "y": 112.7,
+      "key": "time.now",
+      "font": {
+        "family": "Archivo Expanded",
+        "size": 170,
+        "bold": true
+      },
+      "color": "#FFE9C7",
+      "align": "left",
+      "format": "HH:mm"
+    },
+    {
+      "id": "l04",
+      "type": "value",
+      "label": "Quiet date",
+      "x": 526,
+      "y": 292.0,
+      "key": "time.now",
+      "font": {
+        "family": "Be Vietnam Pro",
+        "size": 44,
+        "bold": false
+      },
+      "color": "#F2994A",
+      "align": "left",
+      "format": "dddd d MMMM"
+    },
+    {
+      "id": "l05",
+      "type": "shape",
+      "label": "Music panel",
+      "x": 462,
+      "y": 0,
+      "width": 1038,
+      "height": 462,
+      "colors": [
+        "#1B0E1CFF"
+      ],
+      "fill": "solid",
+      "showWhen": "music"
+    },
+    {
+      "id": "l06",
+      "type": "value",
+      "label": "Title",
+      "x": 520,
+      "y": 94.0,
+      "key": "media.title",
+      "font": {
+        "family": "Be Vietnam Pro",
+        "size": 84,
+        "bold": true
+      },
+      "color": "#FFE9C7",
+      "align": "left",
+      "maxWidth": 920,
+      "overflow": "scroll",
+      "showWhen": "music"
+    },
+    {
+      "id": "l07",
+      "type": "value",
+      "label": "Artist",
+      "x": 520,
+      "y": 206.0,
+      "key": "media.artist",
+      "font": {
+        "family": "Be Vietnam Pro",
+        "size": 44,
+        "bold": false
+      },
+      "color": "#F2994A",
+      "align": "left",
+      "maxWidth": 920,
+      "showWhen": "music"
+    },
+    {
+      "id": "l08",
+      "type": "bar",
+      "label": "Progress",
+      "x": 520,
+      "y": 330,
+      "width": 920,
+      "height": 12,
+      "key": "media.progress",
+      "colors": [
+        "#F2994A",
+        "#FFD36B"
+      ],
+      "trackColor": "#FFFFFF1F",
+      "fill": "gradient",
+      "radius": 6,
+      "showWhen": "music"
+    },
+    {
+      "id": "l09",
+      "type": "value",
+      "label": "Position",
+      "x": 520,
+      "y": 363.9,
+      "key": "media.position",
+      "font": {
+        "family": "Archivo",
+        "size": 32,
+        "bold": false
+      },
+      "color": "#FFE9C7CC",
+      "align": "left",
+      "showWhen": "music"
+    },
+    {
+      "id": "l10",
+      "type": "value",
+      "label": "Length",
+      "x": 1440,
+      "y": 363.9,
+      "key": "media.duration",
+      "font": {
+        "family": "Archivo",
+        "size": 32,
+        "bold": false
+      },
+      "color": "#FFE9C7CC",
+      "align": "right",
+      "showWhen": "music"
+    },
+    {
+      "id": "l11",
+      "type": "text",
+      "label": "Time",
+      "x": 1524,
+      "y": 60.0,
+      "text": "Time",
+      "font": {
+        "family": "Be Vietnam Pro",
+        "size": 32,
+        "bold": false
+      },
+      "color": "#FFE9C7B3"
+    },
+    {
+      "id": "l12",
+      "type": "value",
+      "label": "Time value",
+      "x": 1888,
+      "y": 41.1,
+      "key": "time.now",
+      "font": {
+        "family": "Archivo Expanded",
+        "size": 58,
+        "bold": true
+      },
+      "color": "#FFE9C7",
+      "align": "right",
+      "format": "HH:mm"
+    },
+    {
+      "id": "l13",
+      "type": "shape",
+      "label": "Divider",
+      "x": 1524,
+      "y": 125,
+      "width": 364,
+      "height": 2,
+      "colors": [
+        "#FFE9C71F"
+      ],
+      "fill": "solid"
+    },
+    {
+      "id": "l14",
+      "type": "text",
+      "label": "CPU",
+      "x": 1524,
+      "y": 161.0,
+      "text": "CPU",
+      "font": {
+        "family": "Be Vietnam Pro",
+        "size": 32,
+        "bold": false
+      },
+      "color": "#FFE9C7B3"
+    },
+    {
+      "id": "l15",
+      "type": "value",
+      "label": "CPU value",
+      "x": 1888,
+      "y": 142.1,
+      "key": "cpu.usage",
+      "font": {
+        "family": "Archivo Expanded",
+        "size": 58,
+        "bold": true
+      },
+      "color": "#FFE9C7",
+      "align": "right"
+    },
+    {
+      "id": "l16",
+      "type": "shape",
+      "label": "Divider",
+      "x": 1524,
+      "y": 226,
+      "width": 364,
+      "height": 2,
+      "colors": [
+        "#FFE9C71F"
+      ],
+      "fill": "solid"
+    },
+    {
+      "id": "l17",
+      "type": "text",
+      "label": "GPU",
+      "x": 1524,
+      "y": 262.0,
+      "text": "GPU",
+      "font": {
+        "family": "Be Vietnam Pro",
+        "size": 32,
+        "bold": false
+      },
+      "color": "#FFE9C7B3"
+    },
+    {
+      "id": "l18",
+      "type": "value",
+      "label": "GPU value",
+      "x": 1888,
+      "y": 243.1,
+      "key": "gpu.usage",
+      "font": {
+        "family": "Archivo Expanded",
+        "size": 58,
+        "bold": true
+      },
+      "color": "#FFE9C7",
+      "align": "right"
+    },
+    {
+      "id": "l19",
+      "type": "shape",
+      "label": "Divider",
+      "x": 1524,
+      "y": 327,
+      "width": 364,
+      "height": 2,
+      "colors": [
+        "#FFE9C71F"
+      ],
+      "fill": "solid"
+    },
+    {
+      "id": "l20",
+      "type": "text",
+      "label": "Memory",
+      "x": 1524,
+      "y": 363.0,
+      "text": "Memory",
+      "font": {
+        "family": "Be Vietnam Pro",
+        "size": 32,
+        "bold": false
+      },
+      "color": "#FFE9C7B3"
+    },
+    {
+      "id": "l21",
+      "type": "value",
+      "label": "Memory value",
+      "x": 1888,
+      "y": 344.1,
+      "key": "mem.usage",
+      "font": {
+        "family": "Archivo Expanded",
+        "size": 58,
+        "bold": true
+      },
+      "color": "#FFE9C7",
+      "align": "right"
+    }
+  ]
+}

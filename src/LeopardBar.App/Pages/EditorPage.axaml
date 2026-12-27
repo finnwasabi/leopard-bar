@@ -1,0 +1,183 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ed="using:LeopardBar.App.Editor"
+             x:Class="LeopardBar.App.Pages.EditorPage">
+  <Grid RowDefinitions="Auto,Auto,*">
+    <!-- Header: title, theme picker, file actions. -->
+    <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="28,22,28,12">
+      <StackPanel VerticalAlignment="Center">
+        <TextBlock Classes="title" Text="Editor" Margin="0" />
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <TextBlock x:Name="ThemeTitle" Classes="muted" Text="No theme open" />
+          <Border x:Name="DirtyDot" Classes="dot" Width="7" Height="7" Background="{DynamicResource LbWarn}" IsVisible="False"
+                  ToolTip.Tip="Unsaved changes" />
+        </StackPanel>
+      </StackPanel>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+        <!-- The open theme's name: type to rename it; the arrow lists the other themes to open. -->
+        <TextBox x:Name="ThemeName" Width="260" Height="36" VerticalContentAlignment="Center" IsReadOnly="True"
+                 PlaceholderText="Open a theme" AutomationProperties.Name="Theme name, type to rename">
+          <TextBox.InnerRightContent>
+            <Button x:Name="ThemeMenu" Classes="tool" Width="32" Height="30" Margin="0,0,2,0"
+                    ToolTip.Tip="Open another theme" AutomationProperties.Name="Open another theme">
+              <Viewbox Width="13" Height="13"><Canvas Width="24" Height="24"><Path Classes="icon" Data="M6 9l6 6 6-6" StrokeThickness="2.4" /></Canvas></Viewbox>
+              <Button.Flyout>
+                <Flyout Placement="BottomEdgeAlignedRight">
+                  <ListBox x:Name="ThemeList" Width="300" MaxHeight="380" AutomationProperties.Name="Your themes" />
+                </Flyout>
+              </Button.Flyout>
+            </Button>
+          </TextBox.InnerRightContent>
+        </TextBox>
+        <Button x:Name="NewButton" Classes="quiet" MinHeight="36" Content="New theme" />
+        <Button x:Name="SaveButton" MinHeight="36" Content="Save" ToolTip.Tip="Save (Ctrl+S)" />
+        <Button x:Name="MoreButton" MinHeight="36" Width="36" Padding="0" ToolTip.Tip="More file actions" AutomationProperties.Name="More file actions">
+          <Viewbox Width="16" Height="16"><Canvas Width="24" Height="24"><Path Classes="icon" Data="M5 12h.01 M12 12h.01 M19 12h.01" StrokeThickness="3.2" /></Canvas></Viewbox>
+          <Button.Flyout>
+            <MenuFlyout Placement="BottomEdgeAlignedRight">
+              <MenuItem x:Name="SaveCopyItem" Header="Save as a copy" />
+              <MenuItem x:Name="ExportItem" Header="Export .lbtheme file" />
+              <MenuItem x:Name="RevertItem" Header="Discard changes" />
+            </MenuFlyout>
+          </Button.Flyout>
+        </Button>
+        <Button x:Name="ApplyButton" Classes="primary" MinHeight="36" Content="Apply to panel" ToolTip.Tip="Save and show it on the panel" />
+      </StackPanel>
+    </Grid>
+
+    <!-- Tool strip. -->
+    <Border Grid.Row="1" Classes="toolstrip" Margin="28,0,28,10">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <StackPanel Orientation="Horizontal" Spacing="2">
+          <Button x:Name="UndoButton" Classes="tool" ToolTip.Tip="Undo (Ctrl+Z)" AutomationProperties.Name="Undo">
+            <Viewbox Classes="tool"><Canvas Width="24" Height="24"><Path Classes="icon" Data="M9 14 4 9l5-5 M4 9h10.5a5.5 5.5 0 0 1 0 11H11" /></Canvas></Viewbox>
+          </Button>
+          <Button x:Name="RedoButton" Classes="tool" ToolTip.Tip="Redo (Ctrl+Y)" AutomationProperties.Name="Redo">
+            <Viewbox Classes="tool"><Canvas Width="24" Height="24"><Path Classes="icon" Data="M15 14l5-5-5-5 M20 9H9.5a5.5 5.5 0 0 0 0 11H13" /></Canvas></Viewbox>
+          </Button>
+          <Border Classes="toolsep" />
+          <Button x:Name="AddButton" Classes="tool wide" ToolTip.Tip="Add a layer" AutomationProperties.Name="Add a layer">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <Viewbox Classes="tool"><Canvas Width="24" Height="24"><Path Classes="icon" Data="M12 5v14 M5 12h14" /></Canvas></Viewbox>
+              <TextBlock Text="Add" VerticalAlignment="Center" />
+            </StackPanel>
+            <Button.Flyout>
+              <MenuFlyout Placement="BottomEdgeAlignedLeft">
+                <MenuItem Header="Text" Tag="text" />
+                <MenuItem Header="Data value (CPU, battery, time...)" Tag="value" />
+                <MenuItem Header="Bar" Tag="bar" />
+                <MenuItem Header="Ring" Tag="ring" />
+                <MenuItem Header="Graph" Tag="sparkline" />
+                <MenuItem Header="Now playing (cover, title, artist)" Tag="nowPlaying" />
+                <MenuItem Header="Song text" Tag="lyric" />
+                <MenuItem Header="Shape" Tag="shape" />
+                <Separator />
+                <MenuItem Header="Picture from a file..." Tag="image" />
+                <MenuItem Header="Video from a file..." Tag="video" />
+              </MenuFlyout>
+            </Button.Flyout>
+          </Button>
+          <Button x:Name="DuplicateButton" Classes="tool" ToolTip.Tip="Duplicate (Ctrl+D)" AutomationProperties.Name="Duplicate">
+            <Viewbox Classes="tool"><Canvas Width="24" Height="24"><Path Classes="icon" Data="M9 9h10v10H9z M5 15V5h10" /></Canvas></Viewbox>
+          </Button>
+          <Button x:Name="DeleteButton" Classes="tool" ToolTip.Tip="Delete (Del)" AutomationProperties.Name="Delete">
+            <Viewbox Classes="tool"><Canvas Width="24" Height="24"><Path Classes="icon" Data="M4 7h16 M10 11v6 M14 11v6 M6 7l1 13h10l1-13 M9 7V4h6v3" /></Canvas></Viewbox>
+          </Button>
+          <Border Classes="toolsep" />
+          <Button x:Name="GroupButton" Classes="tool" ToolTip.Tip="Group (Ctrl+G)" AutomationProperties.Name="Group">
+            <Viewbox Classes="tool"><Canvas Width="24" Height="24"><Path Classes="icon" Data="M3 3h4 M3 3v4 M21 3h-4 M21 3v4 M3 21h4 M3 21v-4 M21 21h-4 M21 21v-4 M8 8h5v5H8z M11 11h5v5h-5z" /></Canvas></Viewbox>
+          </Button>
+          <Button x:Name="UngroupButton" Classes="tool" ToolTip.Tip="Ungroup (Ctrl+Shift+G)" AutomationProperties.Name="Ungroup">
+            <Viewbox Classes="tool"><Canvas Width="24" Height="24"><Path Classes="icon" Data="M4 4h7v7H4z M13 13h7v7h-7z" /></Canvas></Viewbox>
+          </Button>
+          <Button x:Name="AlignButton" Classes="tool" ToolTip.Tip="Align" AutomationProperties.Name="Align">
+            <Viewbox Classes="tool"><Canvas Width="24" Height="24"><Path Classes="icon" Data="M4 3v18 M8 7h12 M8 12h7 M8 17h10" /></Canvas></Viewbox>
+            <Button.Flyout>
+              <MenuFlyout>
+                <MenuItem Header="Left edges" Tag="Left" />
+                <MenuItem Header="Centers, across" Tag="CenterX" />
+                <MenuItem Header="Right edges" Tag="Right" />
+                <Separator />
+                <MenuItem Header="Top edges" Tag="Top" />
+                <MenuItem Header="Middles, up and down" Tag="CenterY" />
+                <MenuItem Header="Bottom edges" Tag="Bottom" />
+              </MenuFlyout>
+            </Button.Flyout>
+          </Button>
+          <Button x:Name="OrderButton" Classes="tool" ToolTip.Tip="Layer order" AutomationProperties.Name="Layer order">
+            <Viewbox Classes="tool"><Canvas Width="24" Height="24"><Path Classes="icon" Data="M12 3 3 8l9 5 9-5z M3 13l9 5 9-5 M3 18l9 5 9-5" /></Canvas></Viewbox>
+            <Button.Flyout>
+              <MenuFlyout>
+                <MenuItem Header="Bring to front" InputGesture="Ctrl+Shift+OemCloseBrackets" Tag="Front" />
+                <MenuItem Header="Bring forward" InputGesture="Ctrl+OemCloseBrackets" Tag="Forward" />
+                <MenuItem Header="Send backward" InputGesture="Ctrl+OemOpenBrackets" Tag="Backward" />
+                <MenuItem Header="Send to back" InputGesture="Ctrl+Shift+OemOpenBrackets" Tag="Back" />
+              </MenuFlyout>
+            </Button.Flyout>
+          </Button>
+        </StackPanel>
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+          <ToggleSwitch x:Name="SnapSwitch" OnContent="Snap" OffContent="Snap" IsChecked="True" AutomationProperties.Name="Snap to edges, centers and grid" ToolTip.Tip="Hold Alt while dragging to move freely" />
+          <ComboBox x:Name="ZoomBox" Width="104" SelectedIndex="0" AutomationProperties.Name="Zoom">
+            <ComboBoxItem Content="Fit" />
+            <ComboBoxItem Content="50%" />
+            <ComboBoxItem Content="75%" />
+            <ComboBoxItem Content="100%" />
+            <ComboBoxItem Content="150%" />
+          </ComboBox>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="2" RowDefinitions="Auto,Auto,*,Auto">
+      <TextBlock Grid.Row="0" x:Name="ErrorText" Classes="danger small" TextWrapping="Wrap" Margin="28,0,28,6" IsVisible="False" />
+
+      <!-- The panel preview at its real proportions. -->
+      <Border Grid.Row="1" x:Name="CanvasFrame" Margin="28,0,28,0" IsVisible="False" CornerRadius="8" ClipToBounds="True"
+              Background="{DynamicResource LbPreviewBg}" BorderBrush="{DynamicResource LbLine}" BorderThickness="1">
+        <ScrollViewer x:Name="CanvasScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+          <ed:EditorCanvas x:Name="Canvas" HorizontalAlignment="Center" />
+        </ScrollViewer>
+      </Border>
+
+      <!-- Empty state. -->
+      <StackPanel Grid.Row="2" x:Name="EmptyState" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10" MaxWidth="440">
+        <TextBlock Classes="section" HorizontalAlignment="Center" Text="Open a theme to edit it" />
+        <TextBlock Classes="muted" TextAlignment="Center" TextWrapping="Wrap"
+                   Text="Pick one of your themes at the top right, press Edit on a theme card, or start from an empty canvas." />
+        <Button x:Name="EmptyNewButton" Classes="primary" HorizontalAlignment="Center" Content="Start an empty theme" Margin="0,6,0,0" />
+      </StackPanel>
+
+      <!-- Layers and properties. -->
+      <Grid Grid.Row="2" x:Name="Workbench" ColumnDefinitions="300,*" Margin="28,14,28,0" IsVisible="False">
+        <Border Classes="pane" Margin="0,0,14,0">
+          <DockPanel>
+            <TextBlock DockPanel.Dock="Top" Classes="panehead" Text="Layers" />
+            <TextBlock DockPanel.Dock="Bottom" Classes="muted small" Margin="14,6,14,12" TextWrapping="Wrap"
+                       Text="Top of the list is drawn on top. Ctrl or Shift click picks several." />
+            <ListBox x:Name="LayerList" Classes="layers" SelectionMode="Multiple" AutomationProperties.Name="Layers, top first">
+              <!-- A plain stack: the list is rebuilt whole after structural edits, and the virtualizing panel then
+                   sometimes left the first row unrealized. Themes have tens of layers, not thousands. -->
+              <ListBox.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <StackPanel />
+                </ItemsPanelTemplate>
+              </ListBox.ItemsPanel>
+            </ListBox>
+          </DockPanel>
+        </Border>
+        <Border Grid.Column="1" Classes="pane">
+          <ScrollViewer x:Name="PropScroll" Padding="16,14,18,16">
+            <StackPanel x:Name="PropHost" />
+          </ScrollViewer>
+        </Border>
+      </Grid>
+
+      <!-- Status line. -->
+      <Grid Grid.Row="3" ColumnDefinitions="*,Auto" Margin="28,8,28,10">
+        <TextBlock x:Name="StatusText" Classes="muted small" TextTrimming="CharacterEllipsis" />
+        <TextBlock Grid.Column="1" x:Name="FpsText" Classes="muted small" />
+      </Grid>
+    </Grid>
+  </Grid>
+</UserControl>

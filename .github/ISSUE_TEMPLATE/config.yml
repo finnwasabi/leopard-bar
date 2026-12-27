@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question, idea or your setup
+    url: https://github.com/finnwasabi/leopard-bar/discussions
+    about: For help, ideas that are not clear yet, themes and pictures.
+  - name: Security problem
+    url: https://github.com/finnwasabi/leopard-bar/security/advisories/new
+    about: Please report it in private.

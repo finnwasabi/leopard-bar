@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Everything that touches Windows: COM port, device watch, SMTC, RustySteel, Sonar, AIDA64, DSX, battery-core. -->
+  <PropertyGroup>
+    <TargetFramework>$(WindowsTfm)</TargetFramework>
+    <IsAotCompatible>true</IsAotCompatible>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LeopardBar.Core\LeopardBar.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="LeopardBar.Sources.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- BatteryHub device layer, see native/battery-core/README.md. -->
+    <None Include="..\..\native\battery-core\win-x64\battery-core.dll" Link="battery-core.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

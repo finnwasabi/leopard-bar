@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Hardware and data source probe CLI: lbprobe panel|media|sonar|aida|battery|dsx|stream|bench -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>$(WindowsTfm)</TargetFramework>
+    <AssemblyName>lbprobe</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LeopardBar.Core\LeopardBar.Core.csproj" />
+    <ProjectReference Include="..\LeopardBar.Render\LeopardBar.Render.csproj" />
+    <ProjectReference Include="..\LeopardBar.Sources\LeopardBar.Sources.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- For the panel probes only; the agent uses Win32SerialPort. -->
+    <PackageReference Include="System.IO.Ports" Version="9.0.23" />
+  </ItemGroup>
+</Project>

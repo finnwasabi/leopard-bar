@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Window app: panel status and preview, sources, devices, theme library and cloud store, settings. Talks to the agent over IPC. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>$(WindowsTfm)</TargetFramework>
+    <AssemblyName>LeopardBar</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\..\assets\icon\leopardbar.ico</ApplicationIcon>
+    <!-- NativeAOT: the window opens fast, and nobody needs to install a .NET runtime. -->
+    <PublishAot>true</PublishAot>
+    <OptimizationPreference>Speed</OptimizationPreference>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <!-- Pages take the shared services in their constructor and are only created from code, never by the XAML runtime loader. -->
+    <NoWarn>$(NoWarn);AVLN3001</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.0" />
+    <PackageReference Include="Avalonia.Controls.ColorPicker" Version="12.2.0" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.0" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LeopardBar.Core\LeopardBar.Core.csproj" />
+    <ProjectReference Include="..\LeopardBar.Render\LeopardBar.Render.csproj" />
+    <ProjectReference Include="..\LeopardBar.Sources\LeopardBar.Sources.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- UI font: Be Vietnam Pro (OFL, see assets/fonts/README.md). -->
+    <AvaloniaResource Include="..\..\assets\fonts\bevietnampro\*.ttf" Link="Assets\Fonts\%(Filename)%(Extension)" />
+    <!-- Window icon; the same file is the exe icon (ApplicationIcon). Drawn by design/brand.py. -->
+    <AvaloniaResource Include="..\..\assets\icon\leopardbar.ico" Link="Assets\leopardbar.ico" />
+    <AvaloniaResource Include="..\..\assets\icon\leopardbar-256.png" Link="Assets\leopardbar-256.png" />
+  </ItemGroup>
+</Project>
