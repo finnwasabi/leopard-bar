@@ -20,6 +20,7 @@ The working set of the first three was measured right after a video theme; it st
 | | |
 |---|---|
 | Agent start to picture on the panel | 998 ms, of which 365 ms for the panel's handshake |
+| Window open, 4 starts | 171 to 292 ms (before: 835 to 1035 ms warm, 1598 ms cold) |
 | Installer | 25.2 MB, no .NET runtime needed (before: a 90 MB folder that needed one) |
 | Upgrade with the panel running | the old agent cleared the panel at 42.054 s, the new one was connected at 45.607 s |
 
