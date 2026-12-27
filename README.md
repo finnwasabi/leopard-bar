@@ -8,11 +8,12 @@ Live stats, music and a leopard that watches your GPU, on the Jungle Leopard 9.1
 One small Windows app. Free, open source, no account.
 
 [![CI](https://github.com/finnwasabi/leopard-bar/actions/workflows/ci.yml/badge.svg)](https://github.com/finnwasabi/leopard-bar/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/finnwasabi/leopard-bar?color=F5A524)](https://github.com/finnwasabi/leopard-bar/releases/latest)
-[![License](https://img.shields.io/badge/license-GPL--3.0--or--later-24120A)](LICENSE)
-[![Windows 10 2004+](https://img.shields.io/badge/Windows-10%202004%2B%20%7C%2011-24120A)](#install)
+[![License: GPL-3.0-or-later](docs/images/badge-license.svg)](LICENSE)
+[![Windows 10 2004+ and 11](docs/images/badge-windows.svg)](#install)
 
-[**Download**](https://github.com/finnwasabi/leopard-bar/releases/latest) &nbsp;|&nbsp; [Discussions](https://github.com/finnwasabi/leopard-bar/discussions) &nbsp;|&nbsp; [Report a problem](https://github.com/finnwasabi/leopard-bar/issues/new/choose) &nbsp;|&nbsp; [**Tiếng Việt bên dưới**](#tieng-viet)
+[![Download for Windows](docs/images/download.svg)](https://github.com/finnwasabi/leopard-bar/releases/latest)
+
+[Discussions](https://github.com/finnwasabi/leopard-bar/discussions) &nbsp;|&nbsp; [Report a problem](https://github.com/finnwasabi/leopard-bar/issues/new/choose) &nbsp;|&nbsp; [**Tiếng Việt bên dưới**](#tieng-viet)
 
 <img src="docs/images/showcase.webp" alt="The six built-in themes on the panel, with moving values: Eyeshine, Prowl, Savanna, Purr, Rosette and Blackout">
 
@@ -114,7 +115,9 @@ cd leopard-bar
 Thông số máy, nhạc đang phát và một con báo canh GPU, trên màn USB Jungle Leopard 9.16".<br>
 Một app Windows nhỏ gọn. Miễn phí, mã nguồn mở, không cần tài khoản.
 
-[**Tải về**](https://github.com/finnwasabi/leopard-bar/releases/latest) &nbsp;|&nbsp; [Hỏi đáp](https://github.com/finnwasabi/leopard-bar/discussions) &nbsp;|&nbsp; [Báo lỗi](https://github.com/finnwasabi/leopard-bar/issues/new/choose) &nbsp;|&nbsp; [English](#why-you-may-like-it)
+[![Tải về cho Windows](docs/images/download-vi.svg)](https://github.com/finnwasabi/leopard-bar/releases/latest)
+
+[Hỏi đáp](https://github.com/finnwasabi/leopard-bar/discussions) &nbsp;|&nbsp; [Báo lỗi](https://github.com/finnwasabi/leopard-bar/issues/new/choose) &nbsp;|&nbsp; [English](#why-you-may-like-it)
 
 </div>
 
