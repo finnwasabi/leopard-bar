@@ -151,6 +151,17 @@ internal static class Program
 
         using var all = new SystemSensors();
         Console.WriteLine(all.Read());
+
+        // What a PC without any sensor program shows.
+        using var alone = new SystemSensors(readPrograms: false);
+        for (int i = 0; i < 3; i++)
+        {
+            Thread.Sleep(1000);
+            var watch = System.Diagnostics.Stopwatch.StartNew();
+            Core.State.SystemSnapshot s = alone.Read();
+            Console.WriteLine($"{watch.Elapsed.TotalMilliseconds:F2} ms, {s}");
+        }
+
         return 0;
     }
 

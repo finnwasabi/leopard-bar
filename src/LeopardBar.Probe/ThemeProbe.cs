@@ -44,6 +44,8 @@ internal static class ThemeProbe
                 return States(args, library);
             case "previews":
                 return Previews(args);
+            case "reel":
+                return Reel(args);
             case "eval":
                 return Eval(args);
             case "video":
@@ -56,7 +58,7 @@ internal static class ThemeProbe
                 return await EditorRoundTrip(args, library).ConfigureAwait(false);
             default:
                 Console.WriteLine("lbprobe themes cloud [--refresh] | download <themeId...|--all> [--to dir] | import <file.ht|dir> [--lib dir]");
-                Console.WriteLine("               list | render <id> --png out.png | previews [folder] [--png dir] | eval <dir of .ht> --out dir [--count N] | video <id> [--seconds N]");
+                Console.WriteLine("               list | render <id> --png out.png | previews [folder] [--png dir] | reel <dir> [--frames N] [--fps N] | eval <dir of .ht> --out dir [--count N] | video <id> [--seconds N]");
                 Console.WriteLine("               compare-frame [--out dir]   (agent frame before compression vs the editor preview)");
                 return 0;
         }
@@ -360,6 +362,43 @@ internal static class ThemeProbe
             }
 
             Console.WriteLine($"{entry.Id}: {jpeg.Size} bytes; {string.Join("; ", renderer.Warnings)}");
+        }
+
+        return 0;
+    }
+
+    /// <summary>Numbered pictures of every built-in theme with values that move, for the animation in the README.</summary>
+    private static int Reel(string[] args)
+    {
+        string output = args.Length > 2 && !args[2].StartsWith('-') ? args[2] : throw new ArgumentException("Give a folder.");
+        int frames = PanelProbe.Int(args, "--frames", 30), fps = PanelProbe.Int(args, "--fps", 12);
+        AppState state = FixtureStates().First(f => f.Name == "playing").State;
+        SystemSnapshot sys = state.System!;
+        foreach (ThemeEntry entry in new ThemeLibrary(Path.Combine("assets", "themes")).List())
+        {
+            using var renderer = new ThemeRenderer(entry.Theme, entry.AssetDirectory);
+            using var bitmap = new SKBitmap(entry.Theme.Width, entry.Theme.Height, SKColorType.Bgra8888, SKAlphaType.Opaque);
+            using var canvas = new SKCanvas(bitmap);
+            for (int i = -60 * fps; i < frames; i += i < 0 ? fps : 1)
+            {
+                double t = (double)i / fps;
+                double Wave(double middle, double swing, double speed) => Math.Clamp(middle + (swing * Math.Sin(t * speed)), 0, 100);
+                double cpu = Wave(34, 24, 1.9), gpu = Wave(56, 34, 1.3);
+                renderer.Draw(canvas, state with
+                {
+                    System = sys with
+                    {
+                        CpuPercent = cpu, CpuClockMhz = Math.Round((3600 + (cpu * 9)) / 25) * 25, GpuPercent = gpu, GpuTempC = Math.Round(50 + (gpu / 9)),
+                        GpuClockMhz = Math.Round(gpu * 26), GpuMemoryUsedMb = 6349, RamPercent = Wave(47, 1.5, 0.8), DiskPercent = Wave(12, 9, 2.3),
+                        NetDownKBps = 1200 + (700 * Math.Sin(t)),
+                    },
+                    Media = state.Media! with { Title = "Night drive home", Artist = "The Spotted Cats" },
+                }, SampleTime.AddSeconds(t));
+                if (i >= 0)
+                {
+                    Save(bitmap, Path.Combine(output, $"{entry.Id}-{i:D3}.png"));
+                }
+            }
         }
 
         return 0;

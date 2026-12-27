@@ -339,6 +339,14 @@ public sealed class OutputInfo
 
 public sealed class SystemInfo
 {
+    public double? CpuPowerW { get; set; }
+
+    public double? GpuPowerW { get; set; }
+
+    public double? DiskPercent { get; set; }
+
+    public double? DiskTempC { get; set; }
+
     public string Source { get; set; } = string.Empty;
 
     public double? CpuPercent { get; set; }

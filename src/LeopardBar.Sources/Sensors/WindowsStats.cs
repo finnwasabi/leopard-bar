@@ -16,7 +16,7 @@ public sealed unsafe partial class WindowsStats : IDisposable
 {
     private const uint PdhDouble = 0x200;
     private nint _query;
-    private nint _performance, _idle, _read, _write;
+    private nint _performance, _idle, _read, _write, _power;
     private readonly double? _baseMhz = ReadBaseMhz();
     private ulong _lastIn, _lastOut;
     private long _lastNet;
@@ -37,6 +37,9 @@ public sealed unsafe partial class WindowsStats : IDisposable
         _idle = Add(@"\PhysicalDisk(_Total)\% Idle Time");
         _read = Add(@"\PhysicalDisk(_Total)\Disk Read Bytes/sec");
         _write = Add(@"\PhysicalDisk(_Total)\Disk Write Bytes/sec");
+
+        // The energy meter Windows 11 has for the processor (RAPL). Windows 10 and some processors do not have it.
+        _power = Add(@"\Energy Meter(RAPL_Package0_PKG)\Power");
         _ = PdhCollectQueryData(_query);
     }
 
@@ -44,6 +47,9 @@ public sealed unsafe partial class WindowsStats : IDisposable
     public double? MemoryMhz { get; } = ReadMemoryMhz();
 
     public double? CpuClockMhz { get; private set; }
+
+    /// <summary>Package power in watts.</summary>
+    public double? CpuPowerW { get; private set; }
 
     public double? DiskPercent { get; private set; }
 
@@ -67,6 +73,7 @@ public sealed unsafe partial class WindowsStats : IDisposable
         if (_query != 0 && PdhCollectQueryData(_query) == 0)
         {
             CpuClockMhz = Value(_performance) is { } p && _baseMhz is { } mhz && p > 0 ? p / 100 * mhz : null;
+            CpuPowerW = Value(_power) / 1000 is { } watts and > 0 and < 2000 ? watts : null;
             DiskPercent = Value(_idle) is { } idle ? Math.Clamp(100 - idle, 0, 100) : null;
             DiskReadMBps = Value(_read) / 1048576;
             DiskWriteMBps = Value(_write) / 1048576;
@@ -173,12 +180,37 @@ public sealed unsafe partial class WindowsStats : IDisposable
         byte* reply = stackalloc byte[512];
         if (!DeviceIoControl(_disk, 0x2D1400, query, 12, reply, 512, out uint got, 0) || got < 32 || *(ushort*)(reply + 12) == 0)
         {
-            return null;
+            return ReadNvmeTemp(_disk);
         }
 
         short temp = *(short*)(reply + 26);
         return temp is > 0 and < 150 ? temp : null;
     }
+
+    /// <summary>
+    /// The composite temperature of the NVMe health page (log 2), for drives whose driver does not answer the
+    /// temperature query. The storage stack allows this page for everybody.
+    /// </summary>
+    private static double? ReadNvmeTemp(SafeFileHandle drive)
+    {
+        const int Header = 48, Page = 512;
+        byte* buffer = stackalloc byte[Header + Page];
+        new Span<byte>(buffer, Header + Page).Clear();
+        uint* query = (uint*)buffer;
+        query[0] = 50; // StorageDeviceProtocolSpecificProperty
+        query[2] = 3; // ProtocolTypeNvme
+        query[3] = 2; // NVMeDataTypeLogPage
+        query[4] = 2; // SMART / health information
+        query[6] = 40; // where the page starts after the protocol data
+        query[7] = Page;
+        return DeviceIoControl(drive, 0x2D1400, buffer, Header + Page, buffer, Header + Page, out uint got, 0) && got >= Header + 3
+            ? NvmeTempFrom(new ReadOnlySpan<byte>(buffer + Header, Page))
+            : null;
+    }
+
+    /// <summary>Bytes 1 and 2 of the health page: kelvin.</summary>
+    internal static double? NvmeTempFrom(ReadOnlySpan<byte> page) =>
+        BinaryPrimitives.ReadUInt16LittleEndian(page[1..]) is > 273 and < 423 and ushort kelvin ? kelvin - 273 : null;
 
     private static double? ReadBaseMhz()
     {

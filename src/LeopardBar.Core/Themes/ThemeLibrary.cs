@@ -373,7 +373,7 @@ public sealed class ThemeLibrary
         LbTheme theme;
         using (Stream s = themeEntry.Open())
         {
-            theme = JsonSerializer.Deserialize(s, ThemeJsonContext.Default.LbTheme) ?? throw new InvalidDataException("theme.json is empty.");
+            theme = JsonSerializer.Deserialize(ReadLimited(s, MaxThemeJson), ThemeJsonContext.Default.LbTheme) ?? throw new InvalidDataException("theme.json is empty.");
         }
 
         if (theme.SchemaVersion > LbTheme.CurrentSchema)
@@ -382,18 +382,41 @@ public sealed class ThemeLibrary
         }
 
         var assets = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase);
+        long left = MaxImport;
         foreach (ZipArchiveEntry e in zip.Entries)
         {
             if (e.FullName.StartsWith(AssetFolder + "/", StringComparison.Ordinal) && e.Name.Length > 0)
             {
                 using Stream s = e.Open();
-                using var ms = new MemoryStream();
-                s.CopyTo(ms);
-                assets[e.Name] = ms.ToArray();
+                byte[] data = ReadLimited(s, left);
+                left -= data.Length;
+                assets[e.Name] = data;
             }
         }
 
         return Save(id, theme, assets, null);
+    }
+
+    /// <summary>Theme files are shared between people: a small file that unpacks to gigabytes must not take the memory.</summary>
+    private const long MaxImport = 512L << 20, MaxThemeJson = 16L << 20;
+
+    /// <summary>Reads to the end. The size in the archive is not trusted, only what really comes out.</summary>
+    private static byte[] ReadLimited(Stream source, long limit)
+    {
+        using var result = new MemoryStream();
+        byte[] buffer = new byte[81920];
+        int read;
+        while ((read = source.Read(buffer, 0, buffer.Length)) > 0)
+        {
+            if (result.Length + read > limit)
+            {
+                throw new InvalidDataException("The theme file unpacks to more than a theme needs.");
+            }
+
+            result.Write(buffer, 0, read);
+        }
+
+        return result.ToArray();
     }
 
     public static string SafeId(string id)

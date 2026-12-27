@@ -7,7 +7,7 @@ public static class StatusDetail
 {
     /// <summary>
     /// True when two details say the same thing apart from their numbers ("poll 41 ms" and "poll 38 ms"), so a change worth
-    /// a log line ("Windows only" to "AIDA64", "DSX is not running" to "2 controller(s)") is told apart from a new reading.
+    /// a log line ("Windows only" to "AIDA64", "DSX is not running" to "Controllers: 2") is told apart from a new reading.
     /// </summary>
     public static bool SameShape(string a, string b) => string.Equals(Shape(a), Shape(b), StringComparison.Ordinal);
 

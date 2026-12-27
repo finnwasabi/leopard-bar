@@ -2,136 +2,185 @@
 
 <img src="docs/images/banner.jpg" alt="Leopard Bar">
 
-**Màn hình thanh 9.16 inch của bạn, đẹp hơn và nhẹ hơn hẳn phần mềm đi kèm.**
+### Your bar display, alive.
+
+Live stats, music and a leopard that watches your GPU, on the Jungle Leopard 9.16" USB display.<br>
+One small Windows app. Free, open source, no account.
 
 [![CI](https://github.com/finnwasabi/leopard-bar/actions/workflows/ci.yml/badge.svg)](https://github.com/finnwasabi/leopard-bar/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/finnwasabi/leopard-bar?color=F5A524)](https://github.com/finnwasabi/leopard-bar/releases/latest)
-[![License](https://img.shields.io/badge/license-GPL--3.0--or--later-24120A)](LICENSE)
-![Windows 10 2004+](https://img.shields.io/badge/Windows-10%202004%2B%20%7C%2011-24120A)
+[![License: GPL-3.0-or-later](docs/images/badge-license.svg)](LICENSE)
+[![Windows 10 2004+ and 11](docs/images/badge-windows.svg)](#install)
 
-[**Tải bản mới nhất**](https://github.com/finnwasabi/leopard-bar/releases/latest) &nbsp;|&nbsp; [Hỏi đáp](https://github.com/finnwasabi/leopard-bar/discussions) &nbsp;|&nbsp; [Báo lỗi](https://github.com/finnwasabi/leopard-bar/issues/new/choose) &nbsp;|&nbsp; [**English below**](#english)
+[![Download for Windows](docs/images/download.svg)](https://github.com/finnwasabi/leopard-bar/releases/latest)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/panel-dark.jpg">
-  <img src="docs/images/panel-light.jpg" alt="Trang Panel của Leopard Bar với theme Eyeshine">
-</picture>
+[Discussions](https://github.com/finnwasabi/leopard-bar/discussions) &nbsp;|&nbsp; [Report a problem](https://github.com/finnwasabi/leopard-bar/issues/new/choose) &nbsp;|&nbsp; [**Tiếng Việt bên dưới**](#tieng-viet)
+
+<img src="docs/images/showcase.webp" alt="The six built-in themes on the panel, with moving values: Eyeshine, Prowl, Savanna, Purr, Rosette and Blackout">
+
+<sub>The six themes that come with it, drawn by the app itself. In Eyeshine, the rings around the eyes are your CPU and GPU.</sub>
 
 </div>
 
-Leopard Bar điều khiển màn hình USB **Jungle Leopard 9.16"** (1920×462, USB `33C3:7792`), loại màn dài đặt dưới màn hình chính hoặc trong thùng máy. Nó thay hẳn phần mềm của hãng: một chương trình nhỏ tự vẽ từng khung hình, không cần tài khoản, không quảng cáo, không gửi dữ liệu đi đâu.
+## Why you may like it
 
-> Đây là dự án cá nhân, **không liên quan tới Jungle Leopard hay HONGTAI** và không được họ tài trợ hay xác nhận. Tên sản phẩm và nhãn hiệu thuộc về chủ sở hữu tương ứng.
+- **It looks like something you chose.** Six themes made for this 1920×462 strip, and an editor for your own.
+- **It works by itself.** Load, clocks, power, memory, disk, network, GPU and drive temperature are read without any other program and without a kernel driver.
+- **You forget that it runs.** A still theme takes 0.03 to 0.05% of the CPU on the PC it was built on.
+- **It does not nag.** No account, no telemetry. Updates are signed, wait for your game to end, and install only when you click.
 
-## Theme có sẵn
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/panel-dark.jpg">
+  <img src="docs/images/panel-light.jpg" alt="The Panel page: what the display shows, brightness, pause and connection">
+</picture>
+
+## Features
 
 | | |
 |---|---|
-| ![Eyeshine](assets/themes/eyeshine/preview.jpg)<br>**Eyeshine**: hai mắt báo là đồng hồ CPU và GPU | ![Prowl](assets/themes/prowl/preview.jpg)<br>**Prowl**: tám ô số liệu trong đêm mưa |
-| ![Savanna](assets/themes/savanna/preview.jpg)<br>**Savanna**: đồng hồ trên mặt trời lặn | ![Rosette](assets/themes/rosette/preview.jpg)<br>**Rosette**: khung lông báo |
-| ![Blackout](assets/themes/blackout/preview.jpg)<br>**Blackout**: giờ thật to, đọc được từ xa | ![Purr](assets/themes/purr/preview.jpg)<br>**Purr**: bài hát đang phát |
+| **Now playing** | Title, artist, cover and progress from any app, YouTube in Chrome included. The panel can switch to a music theme while something plays. |
+| **Theme editor** | Drag, snap, group, undo. The preview is pixel for pixel what the panel gets. |
+| **Vendor themes** | Opens `.ht` files and browses the vendor's free collection. Video backgrounds are decoded on the GPU. |
+| **Wireless batteries** | Mouse, keyboard, headset, controllers. A sleeping device keeps its last level. |
+| **Night dimming** | On a schedule, plus off and pause. |
+| **Reconnects** | After unplugging, sleep and restarts, without a click. |
+| **Second screen** | A column with time, weather and the output of your own command on another small screen. [How it works](docs/SIDE-COLUMN.md) |
 
-Chưa ưng thì sửa bằng trình thiết kế, mở theme `.ht` bạn đang có, hoặc lấy từ bộ sưu tập miễn phí của hãng ngay trong app.
-
-## Có gì trong đó
-
-- **Số liệu máy không cần cài gì thêm.** CPU, GPU, RAM, ổ đĩa, mạng, nhiệt độ và quạt GPU đọc thẳng từ Windows. Muốn có nhiệt độ CPU, công suất và điện áp thì mở thêm AIDA64, HWiNFO hoặc LibreHardwareMonitor.
-- **Nhạc đang phát** từ mọi ứng dụng, kể cả YouTube trong Chrome, có ảnh bìa và thanh thời gian.
-- **Pin thiết bị không dây**: chuột, bàn phím, tai nghe, tay cầm. Thiết bị ngủ thì giữ mức pin cuối cùng.
-- **Trình thiết kế theme** kéo thả, có hoàn tác, bắt dính, nhóm lớp. Ảnh xem trước giống hệt thứ hiện trên màn.
-- **Nền video** giải mã bằng GPU.
-- **Tự giảm sáng ban đêm**, tắt màn, tạm dừng. Rút cắm lại hay ngủ dậy thì tự nối lại.
-- **Cột trên màn hình phụ**: giờ, thời tiết và kết quả từ lệnh của riêng bạn. [Cách dùng](docs/SIDE-COLUMN.md).
-- **Tự cập nhật**: bản mới được tải ngầm, kiểm chữ ký, và chỉ cài khi bạn bấm.
-
-| Theme | Trình thiết kế |
+| Themes | Editor |
 |---|---|
-| ![Trang theme](docs/images/themes-dark.jpg) | ![Trình thiết kế](docs/images/editor-dark.jpg) |
+| ![Themes page](docs/images/themes-dark.jpg) | ![Editor](docs/images/editor-dark.jpg) |
 
-## Nhẹ cỡ nào
+## Do I need AIDA64?
 
-Đo trên một PC (Ryzen 7 5700X3D, RX 7800 XT, Windows 11) với màn hình thật. Phần trăm là của cả máy, như Task Manager hiện. Máy khác sẽ ra số khác.
+No. One group of values is the exception: Windows keeps the **CPU temperature, case fans and pump** behind a kernel driver, and Leopard Bar deliberately ships none, so that it cannot get in the way of an anti-cheat or of memory integrity.
 
-| Trên màn | Khung hình | CPU | Bộ nhớ riêng |
-|---|---:|---:|---:|
-| Theme tĩnh có đồng hồ | khoảng 1 mỗi giây | **0,03 đến 0,05%** | 49 đến 52 MB |
-| Theme nền video | 30 mỗi giây | **1,04 đến 1,59%** | 151 đến 161 MB |
+| Value | Leopard Bar alone | With AIDA64, HWiNFO or LibreHardwareMonitor |
+|---|:---:|:---:|
+| CPU load, clock, power | Yes ¹ | Yes |
+| GPU load, clock, memory, temperature, fan, power | Yes ² | Yes |
+| Memory, disk, drive temperature, network | Yes | Yes |
+| CPU temperature | No ³ | Yes |
+| CPU voltage, case fans, pump | No | Yes |
 
-Cách đo và các số khác: [docs/MEASUREMENTS.md](docs/MEASUREMENTS.md).
+If one of the three runs, it is picked up by itself. HWiNFO and LibreHardwareMonitor are free for personal use (the free HWiNFO stops sharing after 12 hours). Their support was written from documentation and sample data so far, so [tell me how it goes](https://github.com/finnwasabi/leopard-bar/discussions).
 
-## Cài đặt
+<sub>¹ Power needs Windows 11 and a processor that reports it. ² Power needs an AMD or NVIDIA driver; tested on an RX 7800 XT, not yet on NVIDIA. ³ Some AMD processors with Radeon graphics may report it; untested.</sub>
 
-1. Thoát phần mềm Jungle Leopard Display từ khay hệ thống và tắt mục khởi động cùng Windows của nó. Hai chương trình không dùng chung màn được.
-2. Tải **LeopardBar-Setup** ở [trang phát hành](https://github.com/finnwasabi/leopard-bar/releases/latest) rồi mở. Không cần quyền quản trị, không cần cài .NET.
-3. Màn sáng lên trong vài giây. Bấm biểu tượng con báo ở khay để mở cửa sổ.
+## How light
 
-Bộ cài chưa có chứng chỉ ký mã nên Windows có thể hiện "Windows protected your PC". Bấm **More info** rồi **Run anyway**. Muốn chắc thì [kiểm tra file tải về](SECURITY.md#check-a-download).
-
-| Màn hình | USB | Tình trạng |
-|---|---|---|
-| Jungle Leopard 9.16" (HONGTAI `MONITOR`), firmware 3.2 | `33C3:7792` | Dùng hằng ngày |
-| Cùng họ | `33C3:7788` | Có nhận, chưa thử |
-
-HWiNFO và LibreHardwareMonitor được viết theo tài liệu của chúng và mới chạy qua dữ liệu mẫu. Nếu bạn dùng thử, [cho tôi biết kết quả](https://github.com/finnwasabi/leopard-bar/discussions).
-
-## An toàn cho màn hình
-
-Leopard Bar chỉ gửi các lệnh hỏi thông tin, độ sáng, chế độ trực tiếp, khung hình và xoá màn. Lệnh ghi vào bộ nhớ của màn, khởi động lại hay nạp firmware không có trong mã nguồn. Không có driver riêng.
-
----
-
-<a id="english"></a>
-
-## English
-
-**Your 9.16 inch bar display, better looking and far lighter than with the software it came with.**
-
-Leopard Bar drives the **Jungle Leopard 9.16"** USB display (1920×462, USB `33C3:7792`), the long screen that sits under a monitor or inside a case. It replaces the vendor's software: one small program draws every frame itself. No account, no ads, and nothing about you is sent anywhere.
-
-> This is a personal project, **not affiliated with Jungle Leopard or HONGTAI**, nor sponsored or endorsed by them. Product names and trademarks belong to their owners.
-
-### What it does
-
-- **Six built-in themes**, shown above. Eyeshine makes the leopard's eyes the gauges for CPU and GPU.
-- **Readings without installing anything else.** CPU, GPU, memory, disk, network, GPU temperature and fan come from Windows. For CPU temperature, power and voltages, run AIDA64, HWiNFO or LibreHardwareMonitor beside it.
-- **Now playing** from any app, YouTube in Chrome included, with artwork and progress.
-- **Batteries of wireless devices**: mice, keyboards, headsets, controllers. A sleeping device keeps its last level.
-- **A theme editor** with drag and drop, undo, snapping and groups. Its preview is exactly what the panel gets.
-- **Your themes come along.** Open vendor `.ht` files or browse the vendor's free collection in the app. Video backgrounds are decoded on the GPU.
-- **Dimming at night**, off, pause. It reconnects by itself after unplugging and sleep.
-- **A column on a second screen** with time, weather and the output of your own command. [How it works](docs/SIDE-COLUMN.md).
-- **Signed updates**: downloaded in the background, installed only when you click.
-
-### How light
-
-Measured on one PC (Ryzen 7 5700X3D, RX 7800 XT, Windows 11) with a real panel. CPU is the share of the whole machine.
+Ryzen 7 5700X3D, RX 7800 XT, Windows 11, real panel. CPU is the share of the whole machine, as in Task Manager. Your PC will give other numbers.
 
 | On the panel | Frames | CPU | Private memory |
 |---|---:|---:|---:|
 | Still theme with a clock | about 1 per second | **0.03 to 0.05%** | 49 to 52 MB |
 | Theme with a video background | 30 per second | **1.04 to 1.59%** | 151 to 161 MB |
 
-Method and more numbers: [docs/MEASUREMENTS.md](docs/MEASUREMENTS.md).
+[Method and more numbers](docs/MEASUREMENTS.md)
 
-### Install
+## Install
 
-1. Quit Jungle Leopard Display from its tray icon and turn off its start with Windows. The two cannot share the panel.
-2. Get **LeopardBar-Setup** from the [releases page](https://github.com/finnwasabi/leopard-bar/releases/latest) and open it. It needs no administrator rights and no .NET.
-3. The panel lights up within seconds. Click the leopard in the tray to open the window.
+1. Quit Jungle Leopard Display from its tray icon and turn off its start with Windows. Two programs cannot share the panel.
+2. Get **LeopardBar-Setup** from the [latest release](https://github.com/finnwasabi/leopard-bar/releases/latest) and open it. No administrator rights, no .NET.
+3. The panel lights up within seconds. Click the leopard next to the clock to open the window.
 
-The installer has no code signing certificate, so Windows may say "Windows protected your PC". Choose **More info**, then **Run anyway**. To be sure, [check the download](SECURITY.md#check-a-download).
+> [!NOTE]
+> The installer has no code signing certificate, so Windows may say "Windows protected your PC". Choose **More info**, then **Run anyway**. You can [check the download](SECURITY.md#check-a-download) first.
 
-Panel `33C3:7792` with firmware 3.2 is used daily. `33C3:7788` of the same family is recognised but untested. HWiNFO and LibreHardwareMonitor were written from their documentation and only tried with sample data so far; [tell me how it goes](https://github.com/finnwasabi/leopard-bar/discussions).
+| Display | USB id | State |
+|---|---|---|
+| Jungle Leopard 9.16" (HONGTAI `MONITOR`), firmware 3.2 | `33C3:7792` | In daily use |
+| Same family | `33C3:7788` | Recognised, untested |
 
-### Safe for the panel
+**Safe for the panel.** Leopard Bar only sends the commands for information, brightness, live mode, pictures and clearing. Commands that write to the panel's storage, restart it or flash firmware are not in the code.
 
-Leopard Bar only sends the commands for information, brightness, live mode, pictures and clearing the screen. Commands that write to the panel's storage, restart it or flash firmware are not in the code. There is no driver.
+## For developers
 
-### For developers
+C# on .NET 9, compiled ahead of time, with Skia and Avalonia. [Architecture](docs/ARCHITECTURE.md) &nbsp;|&nbsp; [The vendor's theme format](docs/HT-FORMAT.md) &nbsp;|&nbsp; [How the design was made](design/README.md) &nbsp;|&nbsp; [Contributing](CONTRIBUTING.md)
 
-.NET 9, NativeAOT, Skia and Avalonia. [Architecture](docs/ARCHITECTURE.md), [the vendor theme format](docs/HT-FORMAT.md), [how the design was made](design/README.md), [contributing](CONTRIBUTING.md).
+```powershell
+git clone https://github.com/finnwasabi/leopard-bar
+cd leopard-bar
+.\scripts\build.ps1
+```
+
+---
+
+<a id="tieng-viet"></a>
+
+<div align="center">
+
+## Tiếng Việt
+
+### Màn hình thanh của bạn, có hồn.
+
+Thông số máy, nhạc đang phát và một con báo canh GPU, trên màn USB Jungle Leopard 9.16".<br>
+Một app Windows nhỏ gọn. Miễn phí, mã nguồn mở, không cần tài khoản.
+
+[![Tải về cho Windows](docs/images/download-vi.svg)](https://github.com/finnwasabi/leopard-bar/releases/latest)
+
+[Hỏi đáp](https://github.com/finnwasabi/leopard-bar/discussions) &nbsp;|&nbsp; [Báo lỗi](https://github.com/finnwasabi/leopard-bar/issues/new/choose) &nbsp;|&nbsp; [English](#why-you-may-like-it)
+
+</div>
+
+### Vì sao đáng thử
+
+- **Đẹp theo ý bạn.** Sáu theme làm riêng cho dải màn 1920×462, kèm trình thiết kế để tự làm.
+- **Tự chạy được một mình.** Tải, xung, công suất, RAM, ổ đĩa, mạng, nhiệt độ GPU và SSD đều đọc được mà không cần phần mềm nào khác, không cần driver kernel.
+- **Chạy mà như không.** Theme tĩnh tốn 0,03 đến 0,05% CPU trên chiếc PC đã làm ra nó.
+- **Không làm phiền.** Không tài khoản, không thu thập dữ liệu. Bản cập nhật có chữ ký, đợi bạn chơi game xong, và chỉ cài khi bạn bấm.
+
+### Tính năng
+
+| | |
+|---|---|
+| **Nhạc đang phát** | Tên bài, ca sĩ, ảnh bìa, thanh thời gian từ mọi app, kể cả YouTube trong Chrome. Có thể tự đổi sang theme nhạc khi có bài đang phát. |
+| **Trình thiết kế theme** | Kéo thả, bắt dính, nhóm lớp, hoàn tác. Ảnh xem trước giống từng điểm ảnh với thứ hiện trên màn. |
+| **Theme của hãng** | Mở file `.ht` và duyệt bộ sưu tập miễn phí của hãng. Nền video giải mã bằng GPU. |
+| **Pin thiết bị không dây** | Chuột, bàn phím, tai nghe, tay cầm. Thiết bị ngủ thì giữ mức pin cuối. |
+| **Giảm sáng ban đêm** | Theo giờ đặt trước, kèm tắt màn và tạm dừng. |
+| **Tự nối lại** | Sau khi rút cắm, ngủ dậy hay khởi động lại, không cần bấm gì. |
+| **Màn hình phụ** | Một cột giờ, thời tiết và kết quả từ lệnh của riêng bạn trên một màn nhỏ khác. [Cách dùng](docs/SIDE-COLUMN.md) |
+
+### Có cần AIDA64 không?
+
+Không. Chỉ có một nhóm ngoại lệ: Windows giấu **nhiệt độ CPU, quạt thùng máy và bơm tản nước** sau driver kernel. Leopard Bar cố ý không kèm driver nào, để không đụng chạm phần mềm chống gian lận trong game hay tính năng memory integrity.
+
+| Thông số | Chỉ Leopard Bar | Có AIDA64, HWiNFO hoặc LibreHardwareMonitor |
+|---|:---:|:---:|
+| CPU: tải, xung, công suất | Có ¹ | Có |
+| GPU: tải, xung, bộ nhớ, nhiệt độ, quạt, công suất | Có ² | Có |
+| RAM, ổ đĩa, nhiệt độ ổ, mạng | Có | Có |
+| Nhiệt độ CPU | Không ³ | Có |
+| Điện áp CPU, quạt thùng máy, bơm | Không | Có |
+
+Phần mềm nào trong ba cái đang chạy thì app tự nhận. HWiNFO và LibreHardwareMonitor miễn phí cho cá nhân (HWiNFO bản miễn phí ngừng chia sẻ số liệu sau 12 giờ). Phần hỗ trợ hai cái này mới viết theo tài liệu và dữ liệu mẫu, bạn dùng thử thì [cho tôi biết kết quả](https://github.com/finnwasabi/leopard-bar/discussions).
+
+<sub>¹ Công suất cần Windows 11 và CPU có báo số này. ² Công suất cần driver AMD hoặc NVIDIA; đã thử trên RX 7800 XT, chưa thử trên NVIDIA. ³ Một số CPU AMD có nhân đồ hoạ Radeon có thể báo; chưa thử.</sub>
+
+### Nhẹ cỡ nào
+
+Ryzen 7 5700X3D, RX 7800 XT, Windows 11, màn thật. Phần trăm là của cả máy, như Task Manager. Máy khác sẽ ra số khác.
+
+| Trên màn | Khung hình | CPU | Bộ nhớ riêng |
+|---|---:|---:|---:|
+| Theme tĩnh có đồng hồ | khoảng 1 mỗi giây | **0,03 đến 0,05%** | 49 đến 52 MB |
+| Theme nền video | 30 mỗi giây | **1,04 đến 1,59%** | 151 đến 161 MB |
+
+### Cài đặt
+
+1. Thoát Jungle Leopard Display từ khay hệ thống và tắt mục khởi động cùng Windows của nó. Hai chương trình không dùng chung màn được.
+2. Tải **LeopardBar-Setup** ở [bản mới nhất](https://github.com/finnwasabi/leopard-bar/releases/latest) rồi mở. Không cần quyền quản trị, không cần .NET.
+3. Màn sáng lên trong vài giây. Bấm biểu tượng con báo cạnh đồng hồ để mở cửa sổ.
+
+Bộ cài chưa có chứng chỉ ký mã nên Windows có thể hiện "Windows protected your PC". Bấm **More info** rồi **Run anyway**. Muốn chắc thì [kiểm tra file tải về](SECURITY.md#check-a-download) trước.
+
+**An toàn cho màn.** App chỉ gửi lệnh hỏi thông tin, độ sáng, chế độ trực tiếp, hình ảnh và xoá màn. Lệnh ghi vào bộ nhớ màn, khởi động lại hay nạp firmware không có trong mã nguồn.
+
+---
 
 ## Licence
 
-[GPL-3.0 or later](LICENSE), because the battery part is built from [BatteryHub](https://github.com/krisgfx9/Wireless-Device-Battery-Monitor). Everything else that is included: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Vendor themes are the vendor's work; Leopard Bar downloads them to your PC when you ask and does not redistribute them.
+[GPL-3.0 or later](LICENSE), because the battery part is built from [BatteryHub](https://github.com/krisgfx9/Wireless-Device-Battery-Monitor). Everything else that is included is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Vendor themes are the vendor's work; the app downloads them to your PC when you ask and does not redistribute them.
+
+This is a personal project, **not affiliated with, sponsored or endorsed by Jungle Leopard or HONGTAI**. Product names and trademarks belong to their owners.
 
 Thanks to [leopard-jungle-display-macos](https://github.com/daitran111092/leopard-jungle-display-macos), [jungle-leopard](https://github.com/nickadam/jungle-leopard), [hongtai-panel](https://github.com/kechie/hongtai-panel) and [pc-screens](https://github.com/hieubui2409/pc-screens) for their notes on the panel.
