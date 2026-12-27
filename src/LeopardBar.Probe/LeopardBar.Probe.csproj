@@ -12,6 +12,6 @@
   </ItemGroup>
   <ItemGroup>
     <!-- For the panel probes only; the agent uses Win32SerialPort. -->
-    <PackageReference Include="System.IO.Ports" Version="9.0.23" />
+    <PackageReference Include="System.IO.Ports" Version="11.0.1" />
   </ItemGroup>
 </Project>
