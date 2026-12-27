@@ -13,7 +13,7 @@ public readonly record struct GpuReading(double? UsagePercent, double? MemoryUse
 /// </summary>
 public sealed unsafe partial class GpuKernelStats : IDisposable
 {
-    private const uint QueryNodePerfData = 61, QueryAdapterPerfData = 62, QuerySegmentSize = 3, QueryAdapterType = 15;
+    private const uint QueryNodePerfData = 61, QueryAdapterPerfData = 62, QuerySegmentSize = 3, QueryAdapterType = 15, QueryAdapterAddress = 6;
     private const uint StatisticsAdapter = 0, StatisticsSegment = 3, StatisticsNode = 5;
     private const uint RenderSupported = 1, SoftwareDevice = 4;
     private const int MaxAdapters = 32, MaxNodes = 64, MaxSegments = 32;
@@ -23,10 +23,14 @@ public sealed unsafe partial class GpuKernelStats : IDisposable
     private uint _adapter;
     private Luid _luid;
     private uint _nodes;
+    private uint? _bus;
     private uint _segments;
     private long _retryAt;
     private uint _slow;
     private double? _temp, _fan, _clock;
+
+    /// <summary>PCI bus of the card that is read, null before the first read. Finds the same card in the maker's library.</summary>
+    public uint? Bus => _adapter == 0 ? null : _bus;
 
     /// <summary>Reads once (a few dozen microseconds). Usage needs two reads, so the first returns none.</summary>
     public GpuReading Read()
@@ -163,6 +167,8 @@ public sealed unsafe partial class GpuKernelStats : IDisposable
 
         _segments = Math.Min(*(uint*)q.Result, MaxSegments);
         _nodes = Math.Min(*(uint*)(q.Result + 4), MaxNodes);
+        uint* address = stackalloc uint[3]; // bus, device, function
+        _bus = Query(QueryAdapterAddress, address, 12) && address[0] < 256 ? address[0] : null;
         _lastTicks = 0;
         return true;
     }

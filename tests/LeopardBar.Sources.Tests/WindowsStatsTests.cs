@@ -32,4 +32,11 @@ public class WindowsStatsTests
     [InlineData("12th Gen Intel(R) Core(TM) i7-12700K", "12th Gen Intel Core i7-12700K")]
     [InlineData("Intel(R) Core(TM) i5-8400 CPU @ 2.80GHz", "Intel Core i5-8400")]
     public void ShortensCpuNames(string full, string expected) => Assert.Equal(expected, SystemSensors.ShortCpuName(full));
+
+    [Theory]
+    [InlineData(305, 32.0)]
+    [InlineData(0, null)]
+    [InlineData(65535, null)]
+    public void ReadsTheDriveTemperatureFromTheHealthPage(int kelvin, double? expected) =>
+        Assert.Equal(expected, WindowsStats.NvmeTempFrom([0, (byte)kelvin, (byte)(kelvin >> 8), 100]));
 }
