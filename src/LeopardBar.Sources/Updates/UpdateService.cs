@@ -87,6 +87,9 @@ public sealed partial class UpdateService : IDisposable
     private void Look()
     {
         bool due = _info.LastCheck is not { } last || DateTimeOffset.Now - last >= CheckEvery || last > DateTimeOffset.Now;
+
+        // An installer that is still here was downloaded before a restart: offer it again now, not a day later.
+        due |= _info.State == UpdateState.Idle && HasInstaller();
         if (Enabled && due && _info.State != UpdateState.Ready && !_options.Busy())
         {
             _ = CheckAsync();
@@ -270,6 +273,9 @@ public sealed partial class UpdateService : IDisposable
             }
         }
     }
+
+    private bool HasInstaller() =>
+        Directory.Exists(_options.Directory) && Directory.EnumerateFiles(_options.Directory, "LeopardBar-Setup-*.exe").Any();
 
     private string LastCheckFile => Path.Combine(_options.Directory, "last-check.txt");
 

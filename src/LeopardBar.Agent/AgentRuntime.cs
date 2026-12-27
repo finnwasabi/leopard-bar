@@ -512,7 +512,7 @@ public sealed class AgentRuntime : IDisposable
                     ? new OutputInfo { Name = o.Name, Source = o.Source, SampleRate = o.SampleRate, BitsPerSample = o.BitsPerSample }
                     : null,
                 System = state.System is { } s
-                    ? new SystemInfo { Source = s.Source, CpuPercent = s.CpuPercent, CpuTempC = s.CpuTempC, GpuPercent = s.GpuPercent, GpuTempC = s.GpuTempC, RamPercent = s.RamPercent }
+                    ? new SystemInfo { Source = s.Source, CpuPercent = s.CpuPercent, CpuTempC = s.CpuTempC, CpuPowerW = s.CpuPowerW, GpuPowerW = s.GpuPowerW, DiskPercent = s.DiskPercent, DiskTempC = s.DiskTempC, GpuPercent = s.GpuPercent, GpuTempC = s.GpuTempC, RamPercent = s.RamPercent }
                     : null,
             };
         }

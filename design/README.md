@@ -20,6 +20,7 @@ Type: Archivo Expanded ExtraBold for the wordmark and large numbers, Be Vietnam 
 |---|---|
 | `brand.py` | Draws the icon as SVG, all sizes of the `.ico`, the banner, the social preview and the pictures of the installer. The icon has fewer spots up to 48 px and no pupils up to 20 px. |
 | `themes.py` | Builds `assets/themes` |
+| `readme.py` | Builds the animation at the top of the README from `lbprobe themes reel` |
 | `art/` | The four paintings both scripts use |
 
 ```

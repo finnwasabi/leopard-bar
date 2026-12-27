@@ -4,6 +4,18 @@ Versions follow [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-28
+
+**No sensor program needed any more, except for the CPU temperature**
+- CPU power comes from the energy meter of Windows 11.
+- GPU power, hotspot and voltage come from the library that the AMD driver installs, and GPU power from the one of the NVIDIA driver. The NVIDIA part is written from NVIDIA's documentation and has not run on such a card yet.
+- Drives that do not answer the temperature query of Windows are asked for their NVMe health page.
+- The Sources page shows power and the drive, and says what is left for AIDA64, HWiNFO or LibreHardwareMonitor: CPU temperature, case fans and pump.
+
+**Fixed**
+- An update that was downloaded before a restart is offered again right away, not a day later.
+- A theme file that unpacks to an unreasonable size is refused.
+
 ## [1.0.0] - 2026-12-28
 
 The first public version.
@@ -29,5 +41,6 @@ The first public version.
 - One installer without administrator rights and without a .NET runtime.
 - Signed updates: downloaded in the background, installed when you click.
 
-[Unreleased]: https://github.com/finnwasabi/leopard-bar/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/finnwasabi/leopard-bar/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/finnwasabi/leopard-bar/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/finnwasabi/leopard-bar/releases/tag/v1.0.0

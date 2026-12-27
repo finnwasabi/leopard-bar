@@ -94,4 +94,38 @@ public sealed class ThemeHardeningTests : IDisposable
     [InlineData(int.MaxValue, 1024 * 1024)]
     public void Settings_MaxFrameBytes_Clamped(int value, int expected) =>
         Assert.Equal(expected, new AgentSettings { MaxFrameBytes = value }.Normalize().MaxFrameBytes);
+
+    [Fact]
+    public void Import_FileThatUnpacksToTooMuch_Refused()
+    {
+        Directory.CreateDirectory(_root);
+        string path = Path.Combine(_root, "bomb.lbtheme");
+        using (var zip = System.IO.Compression.ZipFile.Open(path, System.IO.Compression.ZipArchiveMode.Create))
+        using (Stream s = zip.CreateEntry(ThemeLibrary.ThemeFile).Open())
+        {
+            byte[] spaces = new byte[1 << 20];
+            Array.Fill(spaces, (byte)' ');
+            for (int i = 0; i < 17; i++)
+            {
+                s.Write(spaces);
+            }
+        }
+
+        var library = new ThemeLibrary(Path.Combine(_root, "library"));
+        Assert.Throws<InvalidDataException>(() => library.ImportLbTheme(path, "bomb"));
+        Assert.Empty(library.List());
+    }
+
+    [Fact]
+    public void ExportThenImport_KeepsThemeAndPictures()
+    {
+        var library = new ThemeLibrary(_root);
+        ThemeEntry saved = library.Save("mine", new LbTheme { Name = "Mine" }, new Dictionary<string, byte[]> { ["a.png"] = [1, 2, 3] }, null);
+        string path = Path.Combine(_root, "mine.lbtheme");
+        ThemeLibrary.Export(saved, path);
+
+        ThemeEntry again = library.ImportLbTheme(path, "again");
+        Assert.Equal("Mine", again.Theme.Name);
+        Assert.Equal([1, 2, 3], File.ReadAllBytes(Path.Combine(again.AssetDirectory, "a.png")));
+    }
 }

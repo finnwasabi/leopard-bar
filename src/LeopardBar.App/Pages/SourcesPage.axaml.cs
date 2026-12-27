@@ -12,8 +12,8 @@ public sealed partial class SourcesPage : UserControl, IPage
 {
     private static readonly (string Key, string Title, string What, string Fix)[] Known =
     [
-        ("sensors", "Sensors", "Load, clocks, memory, network, GPU temperature and fan come from Windows itself. CPU temperature, power and voltages need one of these running: "
-            + "AIDA64 (Preferences, External Applications, Enable shared memory), HWiNFO (Shared Memory Support) or LibreHardwareMonitor (Options, Remote Web Server, Run).",
+        ("sensors", "Sensors", "Works by itself: load, clocks, power, memory, disk and network, GPU and drive temperature. Only the CPU temperature, case fans and pump need a helper, "
+            + "because Windows keeps them behind a kernel driver. If you want those, run AIDA64 (Preferences, External Applications, Enable shared memory), HWiNFO (Shared Memory Support) or LibreHardwareMonitor (Options, Remote Web Server, Run).",
             "Windows gave no readings. Restart the agent; if it stays like this, open the log from Settings."),
         ("media", "Now playing", "Title, artist, artwork and progress from Windows media sessions (Chrome, YouTube Music, Spotify). Choose the apps in Settings.",
             "Play something in a browser or music app. If nothing shows, check that media keys work in Windows and that the app is ticked in Settings."),
@@ -68,9 +68,10 @@ public sealed partial class SourcesPage : UserControl, IPage
         int row = 0;
         if (status.System is { } s)
         {
-            Add(ref row, "CPU", $"{F(s.CpuPercent, "0", "%")} load, {F(s.CpuTempC, "0", " °C")}");
-            Add(ref row, "GPU", $"{F(s.GpuPercent, "0", "%")} load, {F(s.GpuTempC, "0", " °C")}");
+            Add(ref row, "CPU", Join([(s.CpuPercent, "0", "% load"), (s.CpuTempC, "0", " °C"), (s.CpuPowerW, "0", " W")]));
+            Add(ref row, "GPU", Join([(s.GpuPercent, "0", "% load"), (s.GpuTempC, "0", " °C"), (s.GpuPowerW, "0", " W")]));
             Add(ref row, "Memory", F(s.RamPercent, "0", "% used"));
+            Add(ref row, "Drive", Join([(s.DiskPercent, "0", "% load"), (s.DiskTempC, "0", " °C")]));
             Add(ref row, "Sensor source", s.Source switch { "aida" => "AIDA64", "hwinfo" => "HWiNFO", "librehardwaremonitor" => "LibreHardwareMonitor", _ => "Windows" });
         }
 
@@ -82,6 +83,13 @@ public sealed partial class SourcesPage : UserControl, IPage
 
     private static string F(double? value, string format, string unit) =>
         value is double v ? v.ToString(format, CultureInfo.InvariantCulture) + unit : "not available";
+
+    /// <summary>The values that exist, so a missing one leaves no hole.</summary>
+    private static string Join(params (double? Value, string Format, string Unit)[] parts)
+    {
+        string text = string.Join(", ", parts.Where(p => p.Value is not null).Select(p => F(p.Value, p.Format, p.Unit)));
+        return text.Length > 0 ? text : "not available";
+    }
 
     private void Add(ref int row, string label, string value)
     {

@@ -192,8 +192,8 @@ public sealed class SourceHub : IDisposable
             && !StateRules.IsIgnoredTitle(s.Title, _options.IgnoredMediaTitles))];
         string? followedCurrent = current is not null && (_ignoredMedia.Contains(current) || followed.All(s => s.AppId != current)) ? null : current;
         string detail = followed.Count == sessions.Count
-            ? $"{sessions.Count} session(s)"
-            : $"{followed.Count} of {sessions.Count} session(s) followed";
+            ? $"Apps with media: {sessions.Count}"
+            : $"Apps with media: {sessions.Count}, ticked in Settings: {followed.Count}";
         Update(s => s with { Media = StateRules.PickMedia(followed, followedCurrent) }, "media", true, detail);
         if (newApp)
         {
@@ -397,7 +397,7 @@ public sealed class SourceHub : IDisposable
             }
 
             Update(s => s with { Devices = StateRules.MergeDevices(_hubDevices, _dsxDevices, _dsxRunning) }, "dsx", found is not null,
-                found is null ? "DSX is not running" : $"{pads.Count} controller(s){via}");
+                found is null ? "DSX is not running" : $"Controllers: {pads.Count}{via}");
         }
         catch (OperationCanceledException) when (_stop.IsCancellationRequested)
         {
@@ -452,7 +452,7 @@ public sealed class SourceHub : IDisposable
                 _hubHadPlayStationPad = playStationPad;
                 int waiting = devices.Count(d => d.Percent is null);
                 Update(s => s with { Devices = StateRules.MergeDevices(_hubDevices, _dsxDevices, _dsxRunning) }, "battery", true,
-                    $"{devices.Count} device(s), poll {sw.ElapsedMilliseconds} ms{(waiting > 0 ? $", {waiting} waiting for a first level" : string.Empty)}");
+                    $"Devices: {devices.Count}, read in {sw.ElapsedMilliseconds} ms{(waiting > 0 ? $", {waiting} waiting for a first level" : string.Empty)}");
                 SaveCache();
             }
             catch (Exception ex) when (ex is not OutOfMemoryException)
