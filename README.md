@@ -21,6 +21,8 @@ One small Windows app. Free, open source, no account.
 
 </div>
 
+> Leopard Bar is a personal project. It is **not affiliated with, sponsored or endorsed by Jungle Leopard or HONGTAI**. Product names and trademarks belong to their owners.
+
 ## Why you may like it
 
 - **It looks like something you chose.** Six themes made for this 1920×462 strip, and an editor for your own.
@@ -33,7 +35,7 @@ One small Windows app. Free, open source, no account.
   <img src="docs/images/panel-light.jpg" alt="The Panel page: what the display shows, brightness, pause and connection">
 </picture>
 
-## Features
+## What it does
 
 | | |
 |---|---|
@@ -92,15 +94,17 @@ Ryzen 7 5700X3D, RX 7800 XT, Windows 11, real panel. CPU is the share of the who
 
 **Safe for the panel.** Leopard Bar only sends the commands for information, brightness, live mode, pictures and clearing. Commands that write to the panel's storage, restart it or flash firmware are not in the code.
 
-## For developers
+## Contribute
 
-C# on .NET 9, compiled ahead of time, with Skia and Avalonia. [Architecture](docs/ARCHITECTURE.md) &nbsp;|&nbsp; [The vendor's theme format](docs/HT-FORMAT.md) &nbsp;|&nbsp; [How the design was made](design/README.md) &nbsp;|&nbsp; [Contributing](CONTRIBUTING.md)
+Bug reports, ideas, themes and pull requests are welcome, in English or Vietnamese. Start with [CONTRIBUTING.md](CONTRIBUTING.md). [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains how the parts fit together, [docs/HT-FORMAT.md](docs/HT-FORMAT.md) the theme format of the vendor, and [design/README.md](design/README.md) how the pictures were made.
 
-```powershell
-git clone https://github.com/finnwasabi/leopard-bar
-cd leopard-bar
-.\scripts\build.ps1
-```
+## Thanks
+
+To [BatteryHub](https://github.com/krisgfx9/Wireless-Device-Battery-Monitor) for the code behind the battery levels, and to [leopard-jungle-display-macos](https://github.com/daitran111092/leopard-jungle-display-macos), [jungle-leopard](https://github.com/nickadam/jungle-leopard), [hongtai-panel](https://github.com/kechie/hongtai-panel) and [pc-screens](https://github.com/hieubui2409/pc-screens) for their notes on the panel. All notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Licence
+
+[GPL-3.0 or later](LICENSE). You may use, change and share it. Whoever shares a changed version shares its source code too. Vendor themes are the vendor's work; the app downloads them to your PC when you ask and does not redistribute them.
 
 ---
 
@@ -108,7 +112,7 @@ cd leopard-bar
 
 <div align="center">
 
-## Tiếng Việt
+# Tiếng Việt
 
 ### Màn hình thanh của bạn, có hồn.
 
@@ -121,14 +125,16 @@ Một app Windows nhỏ gọn. Miễn phí, mã nguồn mở, không cần tài 
 
 </div>
 
-### Vì sao đáng thử
+> Leopard Bar là dự án cá nhân, **không liên quan tới Jungle Leopard hay HONGTAI** và không được họ tài trợ hay xác nhận. Tên sản phẩm và nhãn hiệu thuộc về chủ sở hữu tương ứng.
+
+## Vì sao đáng thử
 
 - **Đẹp theo ý bạn.** Sáu theme làm riêng cho dải màn 1920×462, kèm trình thiết kế để tự làm.
 - **Tự chạy được một mình.** Tải, xung, công suất, RAM, ổ đĩa, mạng, nhiệt độ GPU và SSD đều đọc được mà không cần phần mềm nào khác, không cần driver kernel.
 - **Chạy mà như không.** Theme tĩnh tốn 0,03 đến 0,05% CPU trên chiếc PC đã làm ra nó.
 - **Không làm phiền.** Không tài khoản, không thu thập dữ liệu. Bản cập nhật có chữ ký, đợi bạn chơi game xong, và chỉ cài khi bạn bấm.
 
-### Tính năng
+## Có gì trong đó
 
 | | |
 |---|---|
@@ -140,7 +146,7 @@ Một app Windows nhỏ gọn. Miễn phí, mã nguồn mở, không cần tài 
 | **Tự nối lại** | Sau khi rút cắm, ngủ dậy hay khởi động lại, không cần bấm gì. |
 | **Màn hình phụ** | Một cột giờ, thời tiết và kết quả từ lệnh của riêng bạn trên một màn nhỏ khác. [Cách dùng](docs/SIDE-COLUMN.md) |
 
-### Có cần AIDA64 không?
+## Có cần AIDA64 không?
 
 Không. Chỉ có một nhóm ngoại lệ: Windows giấu **nhiệt độ CPU, quạt thùng máy và bơm tản nước** sau driver kernel. Leopard Bar cố ý không kèm driver nào, để không đụng chạm phần mềm chống gian lận trong game hay tính năng memory integrity.
 
@@ -156,7 +162,7 @@ Phần mềm nào trong ba cái đang chạy thì app tự nhận. HWiNFO và Li
 
 <sub>¹ Công suất cần Windows 11 và CPU có báo số này. ² Công suất cần driver AMD hoặc NVIDIA; đã thử trên RX 7800 XT, chưa thử trên NVIDIA. ³ Một số CPU AMD có nhân đồ hoạ Radeon có thể báo; chưa thử.</sub>
 
-### Nhẹ cỡ nào
+## Nhẹ cỡ nào
 
 Ryzen 7 5700X3D, RX 7800 XT, Windows 11, màn thật. Phần trăm là của cả máy, như Task Manager. Máy khác sẽ ra số khác.
 
@@ -165,7 +171,7 @@ Ryzen 7 5700X3D, RX 7800 XT, Windows 11, màn thật. Phần trăm là của c�
 | Theme tĩnh có đồng hồ | khoảng 1 mỗi giây | **0,03 đến 0,05%** | 49 đến 52 MB |
 | Theme nền video | 30 mỗi giây | **1,04 đến 1,59%** | 151 đến 161 MB |
 
-### Cài đặt
+## Cài đặt
 
 1. Thoát Jungle Leopard Display từ khay hệ thống và tắt mục khởi động cùng Windows của nó. Hai chương trình không dùng chung màn được.
 2. Tải **LeopardBar-Setup** ở [bản mới nhất](https://github.com/finnwasabi/leopard-bar/releases/latest) rồi mở. Không cần quyền quản trị, không cần .NET.
@@ -175,12 +181,6 @@ Bộ cài chưa có chứng chỉ ký mã nên Windows có thể hiện "Windows
 
 **An toàn cho màn.** App chỉ gửi lệnh hỏi thông tin, độ sáng, chế độ trực tiếp, hình ảnh và xoá màn. Lệnh ghi vào bộ nhớ màn, khởi động lại hay nạp firmware không có trong mã nguồn.
 
----
+## Đóng góp
 
-## Licence
-
-[GPL-3.0 or later](LICENSE), because the battery part is built from [BatteryHub](https://github.com/krisgfx9/Wireless-Device-Battery-Monitor). Everything else that is included is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Vendor themes are the vendor's work; the app downloads them to your PC when you ask and does not redistribute them.
-
-This is a personal project, **not affiliated with, sponsored or endorsed by Jungle Leopard or HONGTAI**. Product names and trademarks belong to their owners.
-
-Thanks to [leopard-jungle-display-macos](https://github.com/daitran111092/leopard-jungle-display-macos), [jungle-leopard](https://github.com/nickadam/jungle-leopard), [hongtai-panel](https://github.com/kechie/hongtai-panel) and [pc-screens](https://github.com/hieubui2409/pc-screens) for their notes on the panel.
+Báo lỗi, ý tưởng, theme và pull request đều được chào đón, viết tiếng Việt hay tiếng Anh đều được. Bắt đầu ở [CONTRIBUTING.md](CONTRIBUTING.md), còn [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) giải thích các phần ghép với nhau ra sao.
