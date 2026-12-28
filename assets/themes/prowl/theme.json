@@ -10,591 +10,438 @@
   "layers": [
     {
       "id": "l01",
-      "type": "shape",
-      "label": "CPU cell",
-      "x": 1078,
-      "y": 32.0,
-      "width": 192,
-      "height": 192,
-      "colors": [
-        "#04090CD9"
-      ],
-      "fill": "solid",
-      "radius": 6
+      "type": "text",
+      "label": "CPU",
+      "x": 1130,
+      "y": 45.4,
+      "text": "CPU",
+      "font": {
+        "family": "Archivo",
+        "size": 28,
+        "bold": false
+      },
+      "color": "#FFFFFF99"
     },
     {
       "id": "l02",
-      "type": "shape",
-      "label": "CPU edge",
-      "x": 1078,
-      "y": 32.0,
-      "width": 192,
-      "height": 5,
-      "colors": [
-        "#7DF0C8"
-      ],
-      "fill": "solid"
+      "type": "value",
+      "label": "CPU value",
+      "x": 1130,
+      "y": 86.1,
+      "key": "cpu.usage",
+      "font": {
+        "family": "Archivo Condensed",
+        "size": 66,
+        "bold": true
+      },
+      "color": "#FFFFFF",
+      "align": "left",
+      "decimals": 0,
+      "maxWidth": 168
     },
     {
       "id": "l03",
-      "type": "text",
-      "label": "CPU",
-      "x": 1096,
-      "y": 51.6,
-      "text": "CPU",
-      "font": {
-        "family": "Saira",
-        "size": 25,
-        "bold": false
-      },
-      "color": "#F6EBD9CC"
+      "type": "bar",
+      "label": "CPU bar",
+      "x": 1130,
+      "y": 172,
+      "width": 152,
+      "height": 10,
+      "key": "cpu.usage",
+      "colors": [
+        "#FFFFFF"
+      ],
+      "trackColor": "#FFFFFF2E",
+      "radius": 2
     },
     {
       "id": "l04",
-      "type": "value",
-      "label": "CPU value",
-      "x": 1096,
-      "y": 85.1,
-      "key": "cpu.usage",
-      "font": {
-        "family": "Saira",
-        "size": 66,
-        "bold": true
-      },
-      "color": "#7DF0C8",
-      "align": "left",
-      "decimals": 0,
-      "maxWidth": 158
-    },
-    {
-      "id": "l05",
-      "type": "bar",
-      "label": "CPU bar",
-      "x": 1096,
-      "y": 188.0,
-      "width": 156,
-      "height": 12,
-      "key": "cpu.usage",
-      "colors": [
-        "#7DF0C8"
-      ],
-      "trackColor": "#FFFFFF26",
-      "fill": "steps"
-    },
-    {
-      "id": "l06",
-      "type": "shape",
-      "label": "GPU cell",
-      "x": 1284,
-      "y": 32.0,
-      "width": 192,
-      "height": 192,
-      "colors": [
-        "#04090CD9"
-      ],
-      "fill": "solid",
-      "radius": 6
-    },
-    {
-      "id": "l07",
       "type": "shape",
       "label": "GPU edge",
-      "x": 1284,
-      "y": 32.0,
-      "width": 192,
-      "height": 5,
+      "x": 1308,
+      "y": 40,
+      "width": 2,
+      "height": 173,
       "colors": [
-        "#7DF0C8"
+        "#FFFFFF2E"
       ],
       "fill": "solid"
     },
     {
-      "id": "l08",
+      "id": "l05",
       "type": "text",
       "label": "GPU",
-      "x": 1302,
-      "y": 51.6,
+      "x": 1322,
+      "y": 45.4,
       "text": "GPU",
       "font": {
-        "family": "Saira",
-        "size": 25,
+        "family": "Archivo",
+        "size": 28,
         "bold": false
       },
-      "color": "#F6EBD9CC"
+      "color": "#FFFFFF99"
     },
     {
-      "id": "l09",
+      "id": "l06",
       "type": "value",
       "label": "GPU value",
-      "x": 1302,
-      "y": 85.1,
+      "x": 1322,
+      "y": 86.1,
       "key": "gpu.usage",
       "font": {
-        "family": "Saira",
+        "family": "Archivo Condensed",
         "size": 66,
         "bold": true
       },
-      "color": "#7DF0C8",
+      "color": "#FFFFFF",
       "align": "left",
       "decimals": 0,
-      "maxWidth": 158
+      "maxWidth": 168
+    },
+    {
+      "id": "l07",
+      "type": "bar",
+      "label": "GPU bar",
+      "x": 1322,
+      "y": 172,
+      "width": 152,
+      "height": 10,
+      "key": "gpu.usage",
+      "colors": [
+        "#FFFFFF"
+      ],
+      "trackColor": "#FFFFFF2E",
+      "radius": 2
+    },
+    {
+      "id": "l08",
+      "type": "shape",
+      "label": "Memory edge",
+      "x": 1500,
+      "y": 40,
+      "width": 2,
+      "height": 173,
+      "colors": [
+        "#FFFFFF2E"
+      ],
+      "fill": "solid"
+    },
+    {
+      "id": "l09",
+      "type": "text",
+      "label": "Memory",
+      "x": 1514,
+      "y": 45.4,
+      "text": "Memory",
+      "font": {
+        "family": "Archivo",
+        "size": 28,
+        "bold": false
+      },
+      "color": "#FFFFFF99"
     },
     {
       "id": "l10",
-      "type": "bar",
-      "label": "GPU bar",
-      "x": 1302,
-      "y": 188.0,
-      "width": 156,
-      "height": 12,
-      "key": "gpu.usage",
-      "colors": [
-        "#7DF0C8"
-      ],
-      "trackColor": "#FFFFFF26",
-      "fill": "steps"
+      "type": "value",
+      "label": "Memory value",
+      "x": 1514,
+      "y": 86.1,
+      "key": "mem.usage",
+      "font": {
+        "family": "Archivo Condensed",
+        "size": 66,
+        "bold": true
+      },
+      "color": "#FFFFFF",
+      "align": "left",
+      "decimals": 0,
+      "maxWidth": 168
     },
     {
       "id": "l11",
-      "type": "shape",
-      "label": "Memory cell",
-      "x": 1490,
-      "y": 32.0,
-      "width": 192,
-      "height": 192,
+      "type": "bar",
+      "label": "Memory bar",
+      "x": 1514,
+      "y": 172,
+      "width": 152,
+      "height": 10,
+      "key": "mem.usage",
       "colors": [
-        "#04090CD9"
+        "#FFFFFF"
       ],
-      "fill": "solid",
-      "radius": 6
+      "trackColor": "#FFFFFF2E",
+      "radius": 2
     },
     {
       "id": "l12",
       "type": "shape",
-      "label": "Memory edge",
-      "x": 1490,
-      "y": 32.0,
-      "width": 192,
-      "height": 5,
+      "label": "Disk edge",
+      "x": 1692,
+      "y": 40,
+      "width": 2,
+      "height": 173,
       "colors": [
-        "#7DF0C8"
+        "#FFFFFF2E"
       ],
       "fill": "solid"
     },
     {
       "id": "l13",
       "type": "text",
-      "label": "Memory",
-      "x": 1508,
-      "y": 51.6,
-      "text": "Memory",
+      "label": "Disk",
+      "x": 1706,
+      "y": 45.4,
+      "text": "Disk",
       "font": {
-        "family": "Saira",
-        "size": 25,
+        "family": "Archivo",
+        "size": 28,
         "bold": false
       },
-      "color": "#F6EBD9CC"
+      "color": "#FFFFFF99"
     },
     {
       "id": "l14",
       "type": "value",
-      "label": "Memory value",
-      "x": 1508,
-      "y": 85.1,
-      "key": "mem.usage",
+      "label": "Disk value",
+      "x": 1706,
+      "y": 86.1,
+      "key": "disk.usage",
       "font": {
-        "family": "Saira",
+        "family": "Archivo Condensed",
         "size": 66,
         "bold": true
       },
-      "color": "#7DF0C8",
+      "color": "#FFFFFF",
       "align": "left",
       "decimals": 0,
-      "maxWidth": 158
+      "maxWidth": 168
     },
     {
       "id": "l15",
       "type": "bar",
-      "label": "Memory bar",
-      "x": 1508,
-      "y": 188.0,
-      "width": 156,
-      "height": 12,
-      "key": "mem.usage",
+      "label": "Disk bar",
+      "x": 1706,
+      "y": 172,
+      "width": 152,
+      "height": 10,
+      "key": "disk.usage",
       "colors": [
-        "#7DF0C8"
+        "#FFFFFF"
       ],
-      "trackColor": "#FFFFFF26",
-      "fill": "steps"
+      "trackColor": "#FFFFFF2E",
+      "radius": 2
     },
     {
       "id": "l16",
-      "type": "shape",
-      "label": "Disk cell",
-      "x": 1696,
-      "y": 32.0,
-      "width": 192,
-      "height": 192,
-      "colors": [
-        "#04090CD9"
-      ],
-      "fill": "solid",
-      "radius": 6
+      "type": "text",
+      "label": "Time",
+      "x": 1130,
+      "y": 250.4,
+      "text": "Time",
+      "font": {
+        "family": "Archivo",
+        "size": 28,
+        "bold": false
+      },
+      "color": "#FFFFFF99"
     },
     {
       "id": "l17",
-      "type": "shape",
-      "label": "Disk edge",
-      "x": 1696,
-      "y": 32.0,
-      "width": 192,
-      "height": 5,
-      "colors": [
-        "#7DF0C8"
-      ],
-      "fill": "solid"
-    },
-    {
-      "id": "l18",
-      "type": "text",
-      "label": "Disk",
-      "x": 1714,
-      "y": 51.6,
-      "text": "Disk",
-      "font": {
-        "family": "Saira",
-        "size": 25,
-        "bold": false
-      },
-      "color": "#F6EBD9CC"
-    },
-    {
-      "id": "l19",
-      "type": "value",
-      "label": "Disk value",
-      "x": 1714,
-      "y": 85.1,
-      "key": "disk.usage",
-      "font": {
-        "family": "Saira",
-        "size": 66,
-        "bold": true
-      },
-      "color": "#7DF0C8",
-      "align": "left",
-      "decimals": 0,
-      "maxWidth": 158
-    },
-    {
-      "id": "l20",
-      "type": "bar",
-      "label": "Disk bar",
-      "x": 1714,
-      "y": 188.0,
-      "width": 156,
-      "height": 12,
-      "key": "disk.usage",
-      "colors": [
-        "#7DF0C8"
-      ],
-      "trackColor": "#FFFFFF26",
-      "fill": "steps"
-    },
-    {
-      "id": "l21",
-      "type": "shape",
-      "label": "Time cell",
-      "x": 1078,
-      "y": 238.0,
-      "width": 192,
-      "height": 192,
-      "colors": [
-        "#04090CD9"
-      ],
-      "fill": "solid",
-      "radius": 6
-    },
-    {
-      "id": "l22",
-      "type": "shape",
-      "label": "Time edge",
-      "x": 1078,
-      "y": 238.0,
-      "width": 192,
-      "height": 5,
-      "colors": [
-        "#F5A524"
-      ],
-      "fill": "solid"
-    },
-    {
-      "id": "l23",
-      "type": "text",
-      "label": "Time",
-      "x": 1096,
-      "y": 257.6,
-      "text": "Time",
-      "font": {
-        "family": "Saira",
-        "size": 25,
-        "bold": false
-      },
-      "color": "#F6EBD9CC"
-    },
-    {
-      "id": "l24",
       "type": "value",
       "label": "Time value",
-      "x": 1096,
+      "x": 1130,
       "y": 291.1,
       "key": "time.now",
       "font": {
-        "family": "Saira",
+        "family": "Archivo Condensed",
         "size": 66,
         "bold": true
       },
-      "color": "#F5A524",
+      "color": "#FFFFFF",
       "align": "left",
       "decimals": 0,
-      "maxWidth": 158,
+      "maxWidth": 168,
       "format": "HH:mm"
+    },
+    {
+      "id": "l18",
+      "type": "value",
+      "label": "Time note",
+      "x": 1130,
+      "y": 368.2,
+      "key": "time.now",
+      "font": {
+        "family": "Archivo",
+        "size": 26,
+        "bold": false
+      },
+      "color": "#FFFFFF99",
+      "align": "left",
+      "maxWidth": 168,
+      "format": "ddd d MMM"
+    },
+    {
+      "id": "l19",
+      "type": "shape",
+      "label": "GPU temp edge",
+      "x": 1308,
+      "y": 245,
+      "width": 2,
+      "height": 173,
+      "colors": [
+        "#FFFFFF2E"
+      ],
+      "fill": "solid"
+    },
+    {
+      "id": "l20",
+      "type": "text",
+      "label": "GPU temp",
+      "x": 1322,
+      "y": 250.4,
+      "text": "GPU temp",
+      "font": {
+        "family": "Archivo",
+        "size": 28,
+        "bold": false
+      },
+      "color": "#FFFFFF99"
+    },
+    {
+      "id": "l21",
+      "type": "value",
+      "label": "GPU temp value",
+      "x": 1322,
+      "y": 291.1,
+      "key": "gpu.temp",
+      "font": {
+        "family": "Archivo Condensed",
+        "size": 66,
+        "bold": true
+      },
+      "color": "#FFFFFF",
+      "align": "left",
+      "decimals": 0,
+      "maxWidth": 168
+    },
+    {
+      "id": "l22",
+      "type": "value",
+      "label": "GPU temp note",
+      "x": 1322,
+      "y": 368.2,
+      "key": "gpu.clock",
+      "font": {
+        "family": "Archivo",
+        "size": 26,
+        "bold": false
+      },
+      "color": "#FFFFFF99",
+      "align": "left",
+      "maxWidth": 168
+    },
+    {
+      "id": "l23",
+      "type": "shape",
+      "label": "Down MB/s edge",
+      "x": 1500,
+      "y": 245,
+      "width": 2,
+      "height": 173,
+      "colors": [
+        "#FFFFFF2E"
+      ],
+      "fill": "solid"
+    },
+    {
+      "id": "l24",
+      "type": "text",
+      "label": "Down MB/s",
+      "x": 1514,
+      "y": 250.4,
+      "text": "Down MB/s",
+      "font": {
+        "family": "Archivo",
+        "size": 28,
+        "bold": false
+      },
+      "color": "#FFFFFF99"
     },
     {
       "id": "l25",
       "type": "value",
-      "label": "Time note",
-      "x": 1096,
-      "y": 378.8,
-      "key": "time.now",
+      "label": "Down MB/s value",
+      "x": 1514,
+      "y": 291.1,
+      "key": "net.down",
       "font": {
-        "family": "Saira",
-        "size": 24,
-        "bold": false
+        "family": "Archivo Condensed",
+        "size": 66,
+        "bold": true
       },
-      "color": "#F6EBD9B3",
+      "color": "#FFFFFF",
       "align": "left",
-      "maxWidth": 158,
-      "format": "ddd dd MMM"
+      "decimals": 1,
+      "maxWidth": 168,
+      "hideUnit": true
     },
     {
       "id": "l26",
       "type": "shape",
-      "label": "GPU temp cell",
-      "x": 1284,
-      "y": 238.0,
-      "width": 192,
-      "height": 192,
+      "label": "Up MB/s edge",
+      "x": 1692,
+      "y": 245,
+      "width": 2,
+      "height": 173,
       "colors": [
-        "#04090CD9"
+        "#FFFFFF2E"
       ],
-      "fill": "solid",
-      "radius": 6
+      "fill": "solid"
     },
     {
       "id": "l27",
-      "type": "shape",
-      "label": "GPU temp edge",
-      "x": 1284,
-      "y": 238.0,
-      "width": 192,
-      "height": 5,
-      "colors": [
-        "#F5A524"
-      ],
-      "fill": "solid"
+      "type": "text",
+      "label": "Up MB/s",
+      "x": 1706,
+      "y": 250.4,
+      "text": "Up MB/s",
+      "font": {
+        "family": "Archivo",
+        "size": 28,
+        "bold": false
+      },
+      "color": "#FFFFFF99"
     },
     {
       "id": "l28",
-      "type": "text",
-      "label": "GPU temp",
-      "x": 1302,
-      "y": 257.6,
-      "text": "GPU temp",
-      "font": {
-        "family": "Saira",
-        "size": 25,
-        "bold": false
-      },
-      "color": "#F6EBD9CC"
-    },
-    {
-      "id": "l29",
       "type": "value",
-      "label": "GPU temp value",
-      "x": 1302,
-      "y": 291.1,
-      "key": "gpu.temp",
-      "font": {
-        "family": "Saira",
-        "size": 66,
-        "bold": true
-      },
-      "color": "#F5A524",
-      "align": "left",
-      "decimals": 0,
-      "maxWidth": 158
-    },
-    {
-      "id": "l30",
-      "type": "value",
-      "label": "GPU temp note",
-      "x": 1302,
-      "y": 378.8,
-      "key": "gpu.clock",
-      "font": {
-        "family": "Saira",
-        "size": 24,
-        "bold": false
-      },
-      "color": "#F6EBD9B3",
-      "align": "left",
-      "maxWidth": 158
-    },
-    {
-      "id": "l31",
-      "type": "shape",
-      "label": "Download cell",
-      "x": 1490,
-      "y": 238.0,
-      "width": 192,
-      "height": 192,
-      "colors": [
-        "#04090CD9"
-      ],
-      "fill": "solid",
-      "radius": 6
-    },
-    {
-      "id": "l32",
-      "type": "shape",
-      "label": "Download edge",
-      "x": 1490,
-      "y": 238.0,
-      "width": 192,
-      "height": 5,
-      "colors": [
-        "#F5A524"
-      ],
-      "fill": "solid"
-    },
-    {
-      "id": "l33",
-      "type": "text",
-      "label": "Download",
-      "x": 1508,
-      "y": 257.6,
-      "text": "Download",
-      "font": {
-        "family": "Saira",
-        "size": 25,
-        "bold": false
-      },
-      "color": "#F6EBD9CC"
-    },
-    {
-      "id": "l34",
-      "type": "value",
-      "label": "Download value",
-      "x": 1508,
-      "y": 291.1,
-      "key": "net.down",
-      "font": {
-        "family": "Saira",
-        "size": 66,
-        "bold": true
-      },
-      "color": "#F5A524",
-      "align": "left",
-      "decimals": 1,
-      "maxWidth": 158,
-      "hideUnit": true
-    },
-    {
-      "id": "l35",
-      "type": "text",
-      "label": "MB/s",
-      "x": 1508,
-      "y": 378.8,
-      "text": "MB/s",
-      "font": {
-        "family": "Saira",
-        "size": 24,
-        "bold": false
-      },
-      "color": "#F6EBD9B3"
-    },
-    {
-      "id": "l36",
-      "type": "shape",
-      "label": "Upload cell",
-      "x": 1696,
-      "y": 238.0,
-      "width": 192,
-      "height": 192,
-      "colors": [
-        "#04090CD9"
-      ],
-      "fill": "solid",
-      "radius": 6
-    },
-    {
-      "id": "l37",
-      "type": "shape",
-      "label": "Upload edge",
-      "x": 1696,
-      "y": 238.0,
-      "width": 192,
-      "height": 5,
-      "colors": [
-        "#F5A524"
-      ],
-      "fill": "solid"
-    },
-    {
-      "id": "l38",
-      "type": "text",
-      "label": "Upload",
-      "x": 1714,
-      "y": 257.6,
-      "text": "Upload",
-      "font": {
-        "family": "Saira",
-        "size": 25,
-        "bold": false
-      },
-      "color": "#F6EBD9CC"
-    },
-    {
-      "id": "l39",
-      "type": "value",
-      "label": "Upload value",
-      "x": 1714,
+      "label": "Up MB/s value",
+      "x": 1706,
       "y": 291.1,
       "key": "net.up",
       "font": {
-        "family": "Saira",
+        "family": "Archivo Condensed",
         "size": 66,
         "bold": true
       },
-      "color": "#F5A524",
+      "color": "#FFFFFF",
       "align": "left",
       "decimals": 1,
-      "maxWidth": 158,
+      "maxWidth": 168,
       "hideUnit": true
     },
     {
-      "id": "l40",
-      "type": "text",
-      "label": "MB/s",
-      "x": 1714,
-      "y": 378.8,
-      "text": "MB/s",
-      "font": {
-        "family": "Saira",
-        "size": 24,
-        "bold": false
-      },
-      "color": "#F6EBD9B3"
+      "id": "l29",
+      "type": "shape",
+      "label": "Middle line",
+      "x": 1130,
+      "y": 227,
+      "width": 728,
+      "height": 2,
+      "colors": [
+        "#FFFFFF2E"
+      ],
+      "fill": "solid"
     }
   ]
 }

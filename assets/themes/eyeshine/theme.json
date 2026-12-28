@@ -12,223 +12,215 @@
       "id": "l01",
       "type": "ring",
       "label": "CPU ring",
-      "x": 622.0,
-      "y": 146.0,
-      "width": 208,
-      "height": 208,
+      "x": 674.8,
+      "y": 128.0,
+      "width": 196,
+      "height": 196,
       "key": "cpu.usage",
       "colors": [
-        "#7DF0C8",
-        "#F6EBD9"
+        "#FFFFFF"
       ],
-      "fill": "gradient",
-      "trackColor": "#F6EBD94D",
-      "strokeWidth": 4.4,
+      "trackColor": "#FFFFFF40",
+      "strokeWidth": 5,
       "gapDegree": 90
     },
     {
       "id": "l02",
       "type": "ring",
       "label": "GPU ring",
-      "x": 1092.0,
-      "y": 146.0,
-      "width": 208,
-      "height": 208,
+      "x": 1048.3,
+      "y": 128.0,
+      "width": 196,
+      "height": 196,
       "key": "gpu.usage",
       "colors": [
-        "#7DF0C8",
-        "#F6EBD9"
+        "#FFFFFF"
       ],
-      "fill": "gradient",
-      "trackColor": "#F6EBD94D",
-      "strokeWidth": 4.4,
+      "trackColor": "#FFFFFF40",
+      "strokeWidth": 5,
       "gapDegree": 90
     },
     {
       "id": "l03",
       "type": "value",
-      "label": "CPU usage",
+      "label": "CPU name",
       "x": 56,
-      "y": 137.6,
-      "key": "cpu.usage",
+      "y": 85.4,
+      "key": "cpu.name",
+      "maxWidth": 340,
       "font": {
-        "family": "Archivo Expanded",
-        "size": 128,
-        "bold": true
+        "family": "Archivo",
+        "size": 28,
+        "bold": false
       },
-      "color": "#F6EBD9",
-      "align": "left",
-      "maxWidth": 350
+      "color": "#FFFFFF99",
+      "align": "left"
     },
     {
       "id": "l04",
-      "type": "shape",
-      "label": "CPU rule",
+      "type": "value",
+      "label": "CPU usage",
       "x": 56,
-      "y": 282,
-      "width": 330,
-      "height": 3,
-      "colors": [
-        "#7DF0C8",
-        "#7DF0C800"
-      ],
-      "fill": "gradient",
-      "gradientDirection": "to right"
+      "y": 132.1,
+      "key": "cpu.usage",
+      "font": {
+        "family": "Archivo Expanded",
+        "size": 132,
+        "bold": true
+      },
+      "color": "#FFFFFF",
+      "align": "left",
+      "maxWidth": 370
     },
     {
       "id": "l05",
-      "type": "value",
-      "label": "CPU name",
+      "type": "shape",
+      "label": "CPU rule",
       "x": 56,
-      "y": 86.1,
-      "key": "cpu.name",
-      "maxWidth": 330,
-      "font": {
-        "family": "Archivo",
-        "size": 24,
-        "bold": false
-      },
-      "color": "#F6EBD9A6",
-      "align": "left"
+      "y": 284,
+      "width": 350,
+      "height": 2,
+      "colors": [
+        "#FFFFFF2E"
+      ],
+      "fill": "solid"
     },
     {
       "id": "l06",
       "type": "value",
       "label": "CPU detail",
       "x": 56,
-      "y": 304.1,
+      "y": 312.4,
       "key": "cpu.clock",
       "font": {
         "family": "Archivo",
-        "size": 34,
+        "size": 36,
         "bold": true
       },
-      "color": "#7DF0C8",
+      "color": "#FFFFFF",
       "align": "left"
     },
     {
       "id": "l07",
       "type": "text",
       "label": "RAM",
-      "x": 246,
-      "y": 304.1,
+      "x": 262,
+      "y": 312.4,
       "text": "RAM",
       "font": {
         "family": "Archivo",
-        "size": 34,
+        "size": 36,
         "bold": false
       },
-      "color": "#F6EBD9A6"
+      "color": "#FFFFFF99"
     },
     {
       "id": "l08",
       "type": "value",
       "label": "RAM used",
-      "x": 336.0,
-      "y": 304.1,
+      "x": 356.0,
+      "y": 312.4,
       "key": "mem.usage",
       "font": {
         "family": "Archivo",
-        "size": 34,
+        "size": 36,
         "bold": false
       },
-      "color": "#F6EBD9",
+      "color": "#FFFFFF",
       "align": "left",
       "decimals": 0,
-      "maxWidth": 112
+      "maxWidth": 116
     },
     {
       "id": "l09",
       "type": "value",
-      "label": "GPU usage",
+      "label": "GPU name",
       "x": 1864,
-      "y": 137.6,
-      "key": "gpu.usage",
+      "y": 85.4,
+      "key": "gpu.name",
+      "maxWidth": 340,
       "font": {
-        "family": "Archivo Expanded",
-        "size": 128,
-        "bold": true
+        "family": "Archivo",
+        "size": 28,
+        "bold": false
       },
-      "color": "#F6EBD9",
-      "align": "right",
-      "maxWidth": 350
+      "color": "#FFFFFF99",
+      "align": "right"
     },
     {
       "id": "l10",
-      "type": "shape",
-      "label": "GPU rule",
-      "x": 1534,
-      "y": 282,
-      "width": 330,
-      "height": 3,
-      "colors": [
-        "#7DF0C800",
-        "#7DF0C8"
-      ],
-      "fill": "gradient",
-      "gradientDirection": "to right"
+      "type": "value",
+      "label": "GPU usage",
+      "x": 1864,
+      "y": 132.1,
+      "key": "gpu.usage",
+      "font": {
+        "family": "Archivo Expanded",
+        "size": 132,
+        "bold": true
+      },
+      "color": "#FFFFFF",
+      "align": "right",
+      "maxWidth": 370
     },
     {
       "id": "l11",
-      "type": "value",
-      "label": "GPU name",
-      "x": 1864,
-      "y": 86.1,
-      "key": "gpu.name",
-      "maxWidth": 330,
-      "font": {
-        "family": "Archivo",
-        "size": 24,
-        "bold": false
-      },
-      "color": "#F6EBD9A6",
-      "align": "right"
+      "type": "shape",
+      "label": "GPU rule",
+      "x": 1514,
+      "y": 284,
+      "width": 350,
+      "height": 2,
+      "colors": [
+        "#FFFFFF2E"
+      ],
+      "fill": "solid"
     },
     {
       "id": "l12",
       "type": "value",
       "label": "GPU detail",
       "x": 1864,
-      "y": 304.1,
+      "y": 312.4,
       "key": "gpu.temp",
       "font": {
         "family": "Archivo",
-        "size": 34,
+        "size": 36,
         "bold": true
       },
-      "color": "#7DF0C8",
+      "color": "#FFFFFF",
       "align": "right"
     },
     {
       "id": "l13",
       "type": "text",
       "label": "VRAM",
-      "x": 1534,
-      "y": 304.1,
+      "x": 1514,
+      "y": 312.4,
       "text": "VRAM",
       "font": {
         "family": "Archivo",
-        "size": 34,
+        "size": 36,
         "bold": false
       },
-      "color": "#F6EBD9A6"
+      "color": "#FFFFFF99"
     },
     {
       "id": "l14",
       "type": "value",
       "label": "VRAM used",
-      "x": 1646.0,
-      "y": 304.1,
+      "x": 1632.0,
+      "y": 312.4,
       "key": "gpu.memory",
       "font": {
         "family": "Archivo",
-        "size": 34,
+        "size": 36,
         "bold": false
       },
-      "color": "#F6EBD9",
+      "color": "#FFFFFF",
       "align": "left",
       "decimals": 1,
-      "maxWidth": 112
+      "maxWidth": 116
     },
     {
       "id": "l15",
@@ -242,7 +234,7 @@
         "size": 74,
         "bold": true
       },
-      "color": "#F6EBD9",
+      "color": "#FFFFFF",
       "align": "center",
       "format": "HH:mm"
     }

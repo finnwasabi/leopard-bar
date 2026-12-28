@@ -293,7 +293,7 @@ public sealed partial class SettingsPage : UserControl, IPage
             Swatches.Children.Add(swatch);
         }
 
-        AccentName.Text = choices.FirstOrDefault(c => c.Key == prefs.Accent).Name ?? "Leopard amber";
+        AccentName.Text = choices.FirstOrDefault(c => c.Key == prefs.Accent).Name ?? "White";
         ModeBox.SelectedItem = ModeBox.Items.OfType<ComboBoxItem>().FirstOrDefault(i => (string?)i.Tag == prefs.Mode) ?? ModeBox.Items.OfType<ComboBoxItem>().First();
         ModeBox.SelectionChanged += (_, _) =>
         {

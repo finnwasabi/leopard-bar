@@ -12,8 +12,8 @@
     <ProjectReference Include="..\LeopardBar.Core\LeopardBar.Core.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <!-- Bundled OFL fonts, see assets/fonts/README.md. -->
-    <None Include="..\..\assets\fonts\**\*.ttf;..\..\assets\fonts\**\OFL.txt" LinkBase="fonts" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!-- Bundled OFL fonts, see assets/fonts/README.md. archivo-ui is for the window only and sits inside its exe. -->
+    <None Include="..\..\assets\fonts\**\*.ttf;..\..\assets\fonts\**\OFL.txt" Exclude="..\..\assets\fonts\archivo-ui\**" LinkBase="fonts" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
     <!-- Built-in themes, see assets/themes/README.md. -->

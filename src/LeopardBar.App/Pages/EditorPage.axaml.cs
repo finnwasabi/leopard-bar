@@ -353,7 +353,7 @@ public sealed partial class EditorPage : UserControl, IPage, IDisposable
             return;
         }
 
-        var theme = new LbTheme { Name = "My theme", Background = new ThemeBackground { Color = "#101418FF" } };
+        var theme = new LbTheme { Name = "My theme", Background = new ThemeBackground { Color = "#000000FF" } };
         string id = _library.UniqueId("my-theme");
         try
         {
@@ -751,21 +751,21 @@ public sealed partial class EditorPage : UserControl, IPage, IDisposable
             case LayerType.Bar:
                 layer.Key = "cpu.usage";
                 (layer.Width, layer.Height) = (420, 22);
-                layer.Colors = ["#6DC3B7FF"];
+                layer.Colors = ["#FFFFFFFF"];
                 layer.TrackColor = "#FFFFFF2E";
                 layer.Radius = 11;
                 break;
             case LayerType.Ring:
                 layer.Key = "gpu.usage";
                 (layer.Width, layer.Height) = (180, 180);
-                layer.Colors = ["#6DC3B7FF"];
+                layer.Colors = ["#FFFFFFFF"];
                 layer.TrackColor = "#FFFFFF2E";
                 layer.StrokeWidth = 9;
                 break;
             case LayerType.Sparkline:
                 layer.Key = "cpu.usage";
                 (layer.Width, layer.Height) = (420, 120);
-                layer.Color = "#6DC3B7FF";
+                layer.Color = "#FFFFFFFF";
                 layer.Area = true;
                 break;
             case LayerType.Shape:

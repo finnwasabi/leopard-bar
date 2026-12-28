@@ -11,7 +11,7 @@ namespace LeopardBar.App;
 public sealed class AppPreferences
 {
     /// <summary>Accent preset key (see <see cref="Appearance.Presets"/>) or "windows" for the Windows accent color.</summary>
-    public string Accent { get; set; } = "amber";
+    public string Accent { get; set; } = "white";
 
     /// <summary>"system", "light" or "dark".</summary>
     public string Mode { get; set; } = "system";
@@ -54,17 +54,17 @@ public static class Appearance
 {
     public static readonly (string Key, string Name, Color Color)[] Presets =
     [
-        ("white", "White", Color.Parse("#F2F3F5")),
-        ("gray", "Gray", Color.Parse("#8A929B")),
-        ("amber", "Leopard amber", Color.Parse("#F5A524")),
-        ("teal", "Eyeshine mint", Color.Parse("#2FB893")),
+        ("white", "White", Color.Parse("#F0F0F0")),
+        ("gray", "Gray", Color.Parse("#8E8E8E")),
+        ("amber", "Amber", Color.Parse("#F5A524")),
+        ("teal", "Mint", Color.Parse("#2FB893")),
         ("blue", "Blue", Color.Parse("#2F6FDE")),
         ("violet", "Violet", Color.Parse("#7B5CD6")),
         ("rose", "Rose", Color.Parse("#D0497A")),
     ];
 
-    private static readonly Color LightSurface = Color.Parse("#FFFFFF");
-    private static readonly Color DarkSurface = Color.Parse("#1D1A17");
+    private static readonly Color LightSurface = Color.Parse("#FCFCFC");
+    private static readonly Color DarkSurface = Color.Parse("#1F1F1F");
 
     public static AppPreferences Current { get; private set; } = new();
 
@@ -77,8 +77,8 @@ public static class Appearance
             return values.AccentColor1;
         }
 
-        // An unknown key (a preset that was renamed) falls back to the default, Leopard amber.
-        return Presets.FirstOrDefault(p => p.Key == accent).Color is { A: > 0 } c ? c : Presets.First(p => p.Key == "amber").Color;
+        // An unknown key (a preset that was renamed) falls back to the default, white.
+        return Presets.FirstOrDefault(p => p.Key == accent).Color is { A: > 0 } c ? c : Presets.First(p => p.Key == "white").Color;
     }
 
     public static void Apply(Application app, AppPreferences prefs)
@@ -97,7 +97,7 @@ public static class Appearance
 
         // White has no darker shade of itself that reads on a light surface: in light mode it becomes ink, so the
         // accent stays monochrome (white on dark, near black on light).
-        Color lightAccent = prefs.Accent == "white" ? Color.Parse("#1B1E21") : Readable(baseColor, LightSurface, darken: true);
+        Color lightAccent = prefs.Accent == "white" ? Color.Parse("#161616") : Readable(baseColor, LightSurface, darken: true);
         Fill(app, ThemeVariant.Light, lightAccent, LightSurface);
 
         // Fluent keeps its light brushes under "Default" and looks their colors up there, not under "Light".
@@ -119,7 +119,7 @@ public static class Appearance
 
         d["LbAccent"] = accent;
         d["LbAccentSoft"] = Mix(accent, surface, variant == ThemeVariant.Dark ? 0.22 : 0.16);
-        d["LbOnAccent"] = Contrast(Colors.White, accent) >= Contrast(Color.Parse("#111315"), accent) ? Colors.White : Color.Parse("#111315");
+        d["LbOnAccent"] = Contrast(Colors.White, accent) >= Contrast(Color.Parse("#0F0F0F"), accent) ? Colors.White : Color.Parse("#0F0F0F");
 
         // Fluent controls (slider, switch, check box, focus) read these instead of the Windows accent.
         d["SystemAccentColor"] = accent;

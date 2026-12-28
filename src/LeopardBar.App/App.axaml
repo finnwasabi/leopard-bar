@@ -7,19 +7,19 @@
     <ResourceDictionary>
       <ResourceDictionary.ThemeDictionaries>
         <ResourceDictionary x:Key="Light">
-          <Color x:Key="LbBg">#F4F3F1</Color>
-          <Color x:Key="LbSurface">#FFFFFF</Color>
-          <Color x:Key="LbSurfaceAlt">#EAE8E4</Color>
-          <Color x:Key="LbLine">#D9D6D0</Color>
-          <Color x:Key="LbText">#1F1B16</Color>
-          <Color x:Key="LbMuted">#5F584F</Color>
-          <Color x:Key="LbAccent">#1A6A63</Color>
-          <Color x:Key="LbAccentSoft">#D7ECE8</Color>
+          <Color x:Key="LbBg">#EDEDED</Color>
+          <Color x:Key="LbSurface">#FCFCFC</Color>
+          <Color x:Key="LbSurfaceAlt">#E9E9E9</Color>
+          <Color x:Key="LbLine">#D9D9D9</Color>
+          <Color x:Key="LbText">#161616</Color>
+          <Color x:Key="LbMuted">#585858</Color>
+          <Color x:Key="LbAccent">#161616</Color>
+          <Color x:Key="LbAccentSoft">#E0E0E0</Color>
           <Color x:Key="LbOnAccent">#FFFFFF</Color>
-          <Color x:Key="LbOk">#2C7A3A</Color>
-          <Color x:Key="LbWarn">#9A5B00</Color>
-          <Color x:Key="LbDanger">#B3261E</Color>
-          <Color x:Key="LbPreviewBg">#0E0B08</Color>
+          <Color x:Key="LbOk">#0E8050</Color>
+          <Color x:Key="LbWarn">#965D14</Color>
+          <Color x:Key="LbDanger">#BE222A</Color>
+          <Color x:Key="LbPreviewBg">#101010</Color>
           <!-- Fluent controls (slider, switch, check box) read these instead of the Windows accent. -->
           <Color x:Key="SystemAccentColor">#1A6A63</Color>
           <Color x:Key="SystemAccentColorDark1">#1A6A63</Color>
@@ -30,19 +30,19 @@
           <Color x:Key="SystemAccentColorLight3">#7CC4BC</Color>
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
-          <Color x:Key="LbBg">#141210</Color>
-          <Color x:Key="LbSurface">#1D1A17</Color>
-          <Color x:Key="LbSurfaceAlt">#29251F</Color>
-          <Color x:Key="LbLine">#38322A</Color>
-          <Color x:Key="LbText">#F3EEE6</Color>
-          <Color x:Key="LbMuted">#ADA498</Color>
-          <Color x:Key="LbAccent">#6DC3B7</Color>
-          <Color x:Key="LbAccentSoft">#203B38</Color>
-          <Color x:Key="LbOnAccent">#0C1B19</Color>
-          <Color x:Key="LbOk">#74C982</Color>
-          <Color x:Key="LbWarn">#E9B45A</Color>
-          <Color x:Key="LbDanger">#F2847C</Color>
-          <Color x:Key="LbPreviewBg">#0A0806</Color>
+          <Color x:Key="LbBg">#171717</Color>
+          <Color x:Key="LbSurface">#1F1F1F</Color>
+          <Color x:Key="LbSurfaceAlt">#2F2F2F</Color>
+          <Color x:Key="LbLine">#343434</Color>
+          <Color x:Key="LbText">#F0F0F0</Color>
+          <Color x:Key="LbMuted">#B1B1B1</Color>
+          <Color x:Key="LbAccent">#F0F0F0</Color>
+          <Color x:Key="LbAccentSoft">#343434</Color>
+          <Color x:Key="LbOnAccent">#0F0F0F</Color>
+          <Color x:Key="LbOk">#5BD295</Color>
+          <Color x:Key="LbWarn">#EEA743</Color>
+          <Color x:Key="LbDanger">#F97676</Color>
+          <Color x:Key="LbPreviewBg">#101010</Color>
           <Color x:Key="SystemAccentColor">#3E9C91</Color>
           <Color x:Key="SystemAccentColorDark1">#2F8379</Color>
           <Color x:Key="SystemAccentColorDark2">#236A62</Color>
@@ -52,7 +52,8 @@
           <Color x:Key="SystemAccentColorLight3">#94D6CC</Color>
         </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
-      <FontFamily x:Key="LbFont">avares://LeopardBar/Assets/Fonts#Be Vietnam Pro</FontFamily>
+      <FontFamily x:Key="LbFont">avares://LeopardBar/Assets/Fonts#Archivo UI</FontFamily>
+      <FontFamily x:Key="LbTitleFont">avares://LeopardBar/Assets/Fonts#Archivo Title</FontFamily>
       <!-- Marks drawn on an accent fill use the text-on-accent color, so a white accent still shows the knob and the tick. -->
       <SolidColorBrush x:Key="ToggleSwitchKnobFillOn" Color="{DynamicResource LbOnAccent}" />
       <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPointerOver" Color="{DynamicResource LbOnAccent}" />
@@ -61,6 +62,9 @@
       <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver" Color="{DynamicResource LbOnAccent}" />
       <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPressed" Color="{DynamicResource LbOnAccent}" />
       <CornerRadius x:Key="LbRadius">10</CornerRadius>
+      <CornerRadius x:Key="ControlCornerRadius">6</CornerRadius>
+      <x:Double x:Key="SliderHorizontalThumbWidth">12</x:Double>
+      <x:Double x:Key="SliderHorizontalThumbHeight">20</x:Double>
     </ResourceDictionary>
   </Application.Resources>
 
@@ -75,8 +79,20 @@
       <Setter Property="Background" Value="{DynamicResource LbBg}" />
     </Style>
 
+    <!-- The slider cap with its notch: the detail that this app shares with RustySteel. -->
+    <Style Selector="Slider:horizontal /template/ Thumb">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border CornerRadius="4" Background="{DynamicResource LbText}">
+            <Border Width="2" Height="10" HorizontalAlignment="Center" VerticalAlignment="Center" Background="{DynamicResource LbBg}" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+
     <!-- Text roles -->
     <Style Selector="TextBlock.title">
+      <Setter Property="FontFamily" Value="{StaticResource LbTitleFont}" />
       <Setter Property="FontSize" Value="26" />
       <Setter Property="FontWeight" Value="SemiBold" />
       <Setter Property="Margin" Value="0,0,0,4" />
@@ -87,6 +103,7 @@
       <Setter Property="Margin" Value="0,0,0,20" />
     </Style>
     <Style Selector="TextBlock.section">
+      <Setter Property="FontFamily" Value="{StaticResource LbTitleFont}" />
       <Setter Property="FontSize" Value="16" />
       <Setter Property="FontWeight" Value="SemiBold" />
       <Setter Property="Margin" Value="0,0,0,10" />
@@ -141,7 +158,7 @@
 
     <!-- Buttons -->
     <Style Selector="Button">
-      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="CornerRadius" Value="6" />
       <Setter Property="Padding" Value="14,7" />
     </Style>
     <Style Selector="Button.primary">
@@ -179,30 +196,22 @@
       <Setter Property="Background" Value="Transparent" />
     </Style>
     <Style Selector="ListBox.nav ListBoxItem">
-      <Setter Property="Padding" Value="12,9" />
+      <Setter Property="Padding" Value="14,10" />
       <Setter Property="Margin" Value="0,1" />
-      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="CornerRadius" Value="8" />
       <Setter Property="FontSize" Value="14.5" />
-      <!-- The selection mark: a 3 px accent bar on the left edge, drawn by the item's own border. -->
-      <Setter Property="BorderThickness" Value="3,0,0,0" />
-      <Setter Property="BorderBrush" Value="Transparent" />
-    </Style>
-    <Style Selector="ListBox.nav ListBoxItem /template/ ContentPresenter#PART_ContentPresenter">
-      <Setter Property="BorderBrush" Value="{Binding $parent[ListBoxItem].BorderBrush}" />
-      <Setter Property="BorderThickness" Value="{Binding $parent[ListBoxItem].BorderThickness}" />
     </Style>
     <Style Selector="ListBox.nav ListBoxItem.separator">
       <Setter Property="Padding" Value="6,8" />
       <Setter Property="MinHeight" Value="0" />
-      <Setter Property="BorderThickness" Value="0" />
     </Style>
     <Style Selector="ListBox.nav ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
       <Setter Property="Background" Value="{DynamicResource LbSurfaceAlt}" />
     </Style>
     <Style Selector="ListBox.nav ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
-      <Setter Property="Background" Value="{DynamicResource LbAccentSoft}" />
-      <Setter Property="Foreground" Value="{DynamicResource LbText}" />
-      <Setter Property="BorderBrush" Value="{DynamicResource LbAccent}" />
+      <!-- The open section is a solid cap, as in RustySteel. -->
+      <Setter Property="Background" Value="{DynamicResource LbAccent}" />
+      <Setter Property="Foreground" Value="{DynamicResource LbOnAccent}" />
     </Style>
     <Style Selector="ListBox.nav ListBoxItem:selected">
       <Setter Property="FontWeight" Value="SemiBold" />
@@ -222,7 +231,7 @@
       <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
     <Style Selector="ListBox.nav ListBoxItem:selected Path.navicon">
-      <Setter Property="Stroke" Value="{DynamicResource LbAccent}" />
+      <Setter Property="Stroke" Value="{DynamicResource LbOnAccent}" />
     </Style>
 
     <!-- Line icons on the same 24 by 24 grid as the navigation icons. Declared before every style that recolors them:

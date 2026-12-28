@@ -196,7 +196,7 @@ level), Themes (library cards with Show on panel, Export, Remove; import of `.ht
 with covers loaded four at a time), Settings (start with Windows, off together with the displays, night dimming, max fps, battery and process scanning).
 Rows update in place from status events, so typing is never interrupted. One instance at a time (`Local\LeopardBar.App`
 mutex; a second launch brings the window forward). Colors are tokens in `App.axaml` for light and dark, the UI font is
-Be Vietnam Pro (OFL, bundled), and every control has an automation name and a visible focus ring.
+Archivo (OFL, built into the exe), and every control has an automation name and a visible focus ring.
 
 **Install.** One Inno Setup installer per user, no administrator rights. It runs the new agent with `--quit`, which closes
 the window app and asks the running agent to quit over the pipe, replaces the files and starts what was running. Settings

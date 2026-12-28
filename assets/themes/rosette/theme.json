@@ -12,38 +12,38 @@
       "id": "l01",
       "type": "text",
       "label": "Time",
-      "x": 257.9,
-      "y": 143.9,
+      "x": 232.3,
+      "y": 137.9,
       "text": "Time",
       "font": {
         "family": "Archivo",
         "size": 32,
         "bold": false
       },
-      "color": "#F6EBD9B3"
+      "color": "#FFFFFF99"
     },
     {
       "id": "l02",
       "type": "value",
       "label": "Time value",
-      "x": 294.4,
-      "y": 194.7,
+      "x": 268.8,
+      "y": 196.2,
       "key": "time.now",
       "font": {
         "family": "Archivo Expanded",
-        "size": 88,
+        "size": 84,
         "bold": true
       },
-      "color": "#F6EBD9",
+      "color": "#FFFFFF",
       "align": "center",
-      "maxWidth": 302.8,
+      "maxWidth": 321.6,
       "format": "HH:mm"
     },
     {
       "id": "l03",
       "type": "value",
       "label": "Date",
-      "x": 294.4,
+      "x": 268.8,
       "y": 295.7,
       "key": "time.now",
       "font": {
@@ -51,7 +51,7 @@
         "size": 30,
         "bold": false
       },
-      "color": "#F6EBD9CC",
+      "color": "#FFFFFF99",
       "align": "center",
       "format": "ddd d MMM"
     },
@@ -59,12 +59,12 @@
       "id": "l04",
       "type": "shape",
       "label": "Divider",
-      "x": 459.8,
+      "x": 440.6,
       "y": 146,
       "width": 2,
       "height": 170,
       "colors": [
-        "#F5A52440"
+        "#FFFFFF2E"
       ],
       "fill": "solid"
     },
@@ -72,57 +72,57 @@
       "id": "l05",
       "type": "text",
       "label": "CPU",
-      "x": 593.2,
-      "y": 143.9,
+      "x": 580.4,
+      "y": 137.9,
       "text": "CPU",
       "font": {
         "family": "Archivo",
         "size": 32,
         "bold": false
       },
-      "color": "#F6EBD9B3"
+      "color": "#FFFFFF99"
     },
     {
       "id": "l06",
       "type": "value",
       "label": "CPU value",
-      "x": 627.2,
-      "y": 194.7,
+      "x": 614.4,
+      "y": 196.2,
       "key": "cpu.usage",
       "font": {
         "family": "Archivo Expanded",
-        "size": 88,
+        "size": 84,
         "bold": true
       },
-      "color": "#F5A524",
+      "color": "#FFFFFF",
       "align": "center",
-      "maxWidth": 302.8
+      "maxWidth": 321.6
     },
     {
       "id": "l07",
       "type": "bar",
       "label": "CPU bar",
-      "x": 517.2,
+      "x": 504.4,
       "y": 306,
       "width": 220,
       "height": 10,
       "key": "cpu.usage",
       "colors": [
-        "#F5A524"
+        "#FFFFFF"
       ],
-      "trackColor": "#F5A52433",
-      "radius": 5
+      "trackColor": "#FFFFFF2E",
+      "radius": 2
     },
     {
       "id": "l08",
       "type": "shape",
       "label": "Divider",
-      "x": 792.6,
+      "x": 786.2,
       "y": 146,
       "width": 2,
       "height": 170,
       "colors": [
-        "#F5A52440"
+        "#FFFFFF2E"
       ],
       "fill": "solid"
     },
@@ -131,30 +131,30 @@
       "type": "text",
       "label": "GPU",
       "x": 925.0,
-      "y": 143.9,
+      "y": 137.9,
       "text": "GPU",
       "font": {
         "family": "Archivo",
         "size": 32,
         "bold": false
       },
-      "color": "#F6EBD9B3"
+      "color": "#FFFFFF99"
     },
     {
       "id": "l10",
       "type": "value",
       "label": "GPU value",
       "x": 960.0,
-      "y": 194.7,
+      "y": 196.2,
       "key": "gpu.usage",
       "font": {
         "family": "Archivo Expanded",
-        "size": 88,
+        "size": 84,
         "bold": true
       },
-      "color": "#F5A524",
+      "color": "#FFFFFF",
       "align": "center",
-      "maxWidth": 302.8
+      "maxWidth": 321.6
     },
     {
       "id": "l11",
@@ -166,21 +166,21 @@
       "height": 10,
       "key": "gpu.usage",
       "colors": [
-        "#F5A524"
+        "#FFFFFF"
       ],
-      "trackColor": "#F5A52433",
-      "radius": 5
+      "trackColor": "#FFFFFF2E",
+      "radius": 2
     },
     {
       "id": "l12",
       "type": "shape",
       "label": "Divider",
-      "x": 1125.4,
+      "x": 1131.8,
       "y": 146,
       "width": 2,
       "height": 170,
       "colors": [
-        "#F5A52440"
+        "#FFFFFF2E"
       ],
       "fill": "solid"
     },
@@ -188,57 +188,57 @@
       "id": "l13",
       "type": "text",
       "label": "Memory",
-      "x": 1233.3,
-      "y": 143.9,
+      "x": 1246.1,
+      "y": 137.9,
       "text": "Memory",
       "font": {
         "family": "Archivo",
         "size": 32,
         "bold": false
       },
-      "color": "#F6EBD9B3"
+      "color": "#FFFFFF99"
     },
     {
       "id": "l14",
       "type": "value",
       "label": "Memory value",
-      "x": 1292.8,
-      "y": 194.7,
+      "x": 1305.6,
+      "y": 196.2,
       "key": "mem.usage",
       "font": {
         "family": "Archivo Expanded",
-        "size": 88,
+        "size": 84,
         "bold": true
       },
-      "color": "#F5A524",
+      "color": "#FFFFFF",
       "align": "center",
-      "maxWidth": 302.8
+      "maxWidth": 321.6
     },
     {
       "id": "l15",
       "type": "bar",
       "label": "Memory bar",
-      "x": 1182.8,
+      "x": 1195.6,
       "y": 306,
       "width": 220,
       "height": 10,
       "key": "mem.usage",
       "colors": [
-        "#F5A524"
+        "#FFFFFF"
       ],
-      "trackColor": "#F5A52433",
-      "radius": 5
+      "trackColor": "#FFFFFF2E",
+      "radius": 2
     },
     {
       "id": "l16",
       "type": "shape",
       "label": "Divider",
-      "x": 1458.2,
+      "x": 1477.4,
       "y": 146,
       "width": 2,
       "height": 170,
       "colors": [
-        "#F5A52440"
+        "#FFFFFF2E"
       ],
       "fill": "solid"
     },
@@ -246,46 +246,46 @@
       "id": "l17",
       "type": "text",
       "label": "GPU temp",
-      "x": 1550.6,
-      "y": 143.9,
+      "x": 1576.2,
+      "y": 137.9,
       "text": "GPU temp",
       "font": {
         "family": "Archivo",
         "size": 32,
         "bold": false
       },
-      "color": "#F6EBD9B3"
+      "color": "#FFFFFF99"
     },
     {
       "id": "l18",
       "type": "value",
       "label": "GPU temp value",
-      "x": 1625.6,
-      "y": 194.7,
+      "x": 1651.2,
+      "y": 196.2,
       "key": "gpu.temp",
       "font": {
         "family": "Archivo Expanded",
-        "size": 88,
+        "size": 84,
         "bold": true
       },
-      "color": "#F5A524",
+      "color": "#FFFFFF",
       "align": "center",
-      "maxWidth": 302.8
+      "maxWidth": 321.6
     },
     {
       "id": "l19",
       "type": "bar",
       "label": "GPU temp bar",
-      "x": 1515.6,
+      "x": 1541.2,
       "y": 306,
       "width": 220,
       "height": 10,
       "key": "gpu.temp",
       "colors": [
-        "#F5A524"
+        "#FFFFFF"
       ],
-      "trackColor": "#F5A52433",
-      "radius": 5,
+      "trackColor": "#FFFFFF2E",
+      "radius": 2,
       "min": 20,
       "max": 100
     }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "name": "Savanna",
+  "name": "Sentinel",
   "width": 1920,
   "height": 462,
   "background": {
@@ -11,178 +11,149 @@
     {
       "id": "l01",
       "type": "value",
-      "label": "Date",
-      "x": 1108,
-      "y": 84.4,
+      "label": "Clock",
+      "x": 54,
+      "y": 60.6,
       "key": "time.now",
       "font": {
-        "family": "Archivo",
-        "size": 36,
+        "family": "Archivo Expanded",
+        "size": 218,
         "bold": true
       },
-      "color": "#3A1420",
-      "align": "center",
-      "format": "ddd d MMM"
+      "color": "#FFFFFF",
+      "align": "left",
+      "format": "HH:mm"
     },
     {
       "id": "l02",
       "type": "value",
-      "label": "Clock",
-      "x": 1108,
-      "y": 123.9,
+      "label": "Date",
+      "x": 66,
+      "y": 32.4,
       "key": "time.now",
       "font": {
-        "family": "Archivo Expanded",
-        "size": 130,
-        "bold": true
+        "family": "Archivo",
+        "size": 36,
+        "bold": false
       },
-      "color": "#3A1420",
-      "align": "center",
-      "format": "HH:mm"
+      "color": "#FFFFFF99",
+      "align": "left",
+      "format": "dddd d MMMM"
     },
     {
       "id": "l03",
       "type": "text",
       "label": "CPU",
-      "x": 72.0,
-      "y": 408.3,
+      "x": 66,
+      "y": 325.4,
       "text": "CPU",
       "font": {
         "family": "Archivo",
-        "size": 27,
+        "size": 28,
         "bold": false
       },
-      "color": "#FFD9A0CC"
+      "color": "#FFFFFF99"
     },
     {
       "id": "l04",
       "type": "value",
       "label": "CPU value",
-      "x": 144.0,
-      "y": 395.1,
+      "x": 66,
+      "y": 368.1,
       "key": "cpu.usage",
       "font": {
-        "family": "Archivo Expanded",
-        "size": 42,
+        "family": "Archivo",
+        "size": 50,
         "bold": true
       },
-      "color": "#FFE9C7",
+      "color": "#FFFFFF",
       "align": "left"
     },
     {
       "id": "l05",
       "type": "text",
       "label": "GPU",
-      "x": 427.2,
-      "y": 408.3,
+      "x": 246,
+      "y": 325.4,
       "text": "GPU",
       "font": {
         "family": "Archivo",
-        "size": 27,
+        "size": 28,
         "bold": false
       },
-      "color": "#FFD9A0CC"
+      "color": "#FFFFFF99"
     },
     {
       "id": "l06",
       "type": "value",
       "label": "GPU value",
-      "x": 501.2,
-      "y": 395.1,
+      "x": 246,
+      "y": 368.1,
       "key": "gpu.usage",
       "font": {
-        "family": "Archivo Expanded",
-        "size": 42,
+        "family": "Archivo",
+        "size": 50,
         "bold": true
       },
-      "color": "#FFE9C7",
+      "color": "#FFFFFF",
       "align": "left"
     },
     {
       "id": "l07",
       "type": "text",
       "label": "Memory",
-      "x": 782.4,
-      "y": 408.3,
+      "x": 426,
+      "y": 325.4,
       "text": "Memory",
       "font": {
         "family": "Archivo",
-        "size": 27,
+        "size": 28,
         "bold": false
       },
-      "color": "#FFD9A0CC"
+      "color": "#FFFFFF99"
     },
     {
       "id": "l08",
       "type": "value",
       "label": "Memory value",
-      "x": 898.4,
-      "y": 395.1,
+      "x": 426,
+      "y": 368.1,
       "key": "mem.usage",
       "font": {
-        "family": "Archivo Expanded",
-        "size": 42,
+        "family": "Archivo",
+        "size": 50,
         "bold": true
       },
-      "color": "#FFE9C7",
+      "color": "#FFFFFF",
       "align": "left"
     },
     {
       "id": "l09",
       "type": "text",
       "label": "GPU temp",
-      "x": 1137.6,
-      "y": 408.3,
+      "x": 606,
+      "y": 325.4,
       "text": "GPU temp",
       "font": {
         "family": "Archivo",
-        "size": 27,
+        "size": 28,
         "bold": false
       },
-      "color": "#FFD9A0CC"
+      "color": "#FFFFFF99"
     },
     {
       "id": "l10",
       "type": "value",
       "label": "GPU temp value",
-      "x": 1280.6,
-      "y": 395.1,
+      "x": 606,
+      "y": 368.1,
       "key": "gpu.temp",
       "font": {
-        "family": "Archivo Expanded",
-        "size": 42,
-        "bold": true
-      },
-      "color": "#FFE9C7",
-      "align": "left"
-    },
-    {
-      "id": "l11",
-      "type": "text",
-      "label": "Disk",
-      "x": 1492.8,
-      "y": 408.3,
-      "text": "Disk",
-      "font": {
         "family": "Archivo",
-        "size": 27,
-        "bold": false
-      },
-      "color": "#FFD9A0CC"
-    },
-    {
-      "id": "l12",
-      "type": "value",
-      "label": "Disk value",
-      "x": 1563.8,
-      "y": 395.1,
-      "key": "disk.usage",
-      "font": {
-        "family": "Archivo Expanded",
-        "size": 42,
+        "size": 50,
         "bold": true
       },
-      "color": "#FFE9C7",
+      "color": "#FFFFFF",
       "align": "left"
     }
   ]

@@ -4,7 +4,7 @@
 
 ### Your bar display, alive.
 
-Live stats, music and a leopard that watches your GPU, on the Jungle Leopard 9.16" USB display.<br>
+Live stats, music and a machine leopard on watch, on the Jungle Leopard 9.16" USB display.<br>
 One small Windows app. Free, open source, no account.
 
 [![CI](https://github.com/finnwasabi/leopard-bar/actions/workflows/ci.yml/badge.svg)](https://github.com/finnwasabi/leopard-bar/actions/workflows/ci.yml)
@@ -15,7 +15,7 @@ One small Windows app. Free, open source, no account.
 
 [Discussions](https://github.com/finnwasabi/leopard-bar/discussions) &nbsp;|&nbsp; [Report a problem](https://github.com/finnwasabi/leopard-bar/issues/new/choose) &nbsp;|&nbsp; [**Tiếng Việt bên dưới**](#tieng-viet)
 
-<img src="docs/images/showcase.webp" alt="The six built-in themes on the panel, with moving values: Eyeshine, Prowl, Savanna, Purr, Rosette and Blackout">
+<img src="docs/images/showcase.webp" alt="The six built-in themes on the panel, with moving values: Eyeshine, Prowl, Sentinel, Purr, Rosette and Blackout">
 
 <sub>The six themes that come with it, drawn by the app itself. In Eyeshine, the rings around the eyes are your CPU and GPU.</sub>
 
@@ -25,7 +25,7 @@ One small Windows app. Free, open source, no account.
 
 ## Why you may like it
 
-- **It looks like something you chose.** Six themes made for this 1920×462 strip, and an editor for your own.
+- **It looks like something you chose.** Six themes in black and white, made for this 1920×462 strip, and an editor for your own.
 - **It works by itself.** Load, clocks, power, memory, disk, network, GPU and drive temperature are read without any other program and without a kernel driver.
 - **You forget that it runs.** A still theme takes 0.03 to 0.05% of the CPU on the PC it was built on.
 - **It does not nag.** No account, no telemetry. Updates are signed, wait for your game to end, and install only when you click.
@@ -116,7 +116,7 @@ To [BatteryHub](https://github.com/krisgfx9/Wireless-Device-Battery-Monitor) for
 
 ### Màn hình thanh của bạn, có hồn.
 
-Thông số máy, nhạc đang phát và một con báo canh GPU, trên màn USB Jungle Leopard 9.16".<br>
+Thông số máy, nhạc đang phát và một con báo máy đứng canh, trên màn USB Jungle Leopard 9.16".<br>
 Một app Windows nhỏ gọn. Miễn phí, mã nguồn mở, không cần tài khoản.
 
 [![Tải về cho Windows](docs/images/download-vi.svg)](https://github.com/finnwasabi/leopard-bar/releases/latest)
@@ -129,7 +129,7 @@ Một app Windows nhỏ gọn. Miễn phí, mã nguồn mở, không cần tài 
 
 ## Vì sao đáng thử
 
-- **Đẹp theo ý bạn.** Sáu theme làm riêng cho dải màn 1920×462, kèm trình thiết kế để tự làm.
+- **Đẹp theo ý bạn.** Sáu theme đen trắng làm riêng cho dải màn 1920×462, kèm trình thiết kế để tự làm.
 - **Tự chạy được một mình.** Tải, xung, công suất, RAM, ổ đĩa, mạng, nhiệt độ GPU và SSD đều đọc được mà không cần phần mềm nào khác, không cần driver kernel.
 - **Chạy mà như không.** Theme tĩnh tốn 0,03 đến 0,05% CPU trên chiếc PC đã làm ra nó.
 - **Không làm phiền.** Không tài khoản, không thu thập dữ liệu. Bản cập nhật có chữ ký, đợi bạn chơi game xong, và chỉ cài khi bạn bấm.

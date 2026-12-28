@@ -27,8 +27,8 @@
     <ProjectReference Include="..\LeopardBar.Sources\LeopardBar.Sources.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <!-- UI font: Be Vietnam Pro (OFL, see assets/fonts/README.md). -->
-    <AvaloniaResource Include="..\..\assets\fonts\bevietnampro\*.ttf" Link="Assets\Fonts\%(Filename)%(Extension)" />
+    <!-- UI font: fixed cuts of Archivo, made by design/fonts.py (OFL, see assets/fonts/README.md). -->
+    <AvaloniaResource Include="..\..\assets\fonts\archivo-ui\*.ttf" Link="Assets\Fonts\%(Filename)%(Extension)" />
     <!-- Window icon; the same file is the exe icon (ApplicationIcon). Drawn by design/brand.py. -->
     <AvaloniaResource Include="..\..\assets\icon\leopardbar.ico" Link="Assets\leopardbar.ico" />
     <AvaloniaResource Include="..\..\assets\icon\leopardbar-256.png" Link="Assets\leopardbar-256.png" />

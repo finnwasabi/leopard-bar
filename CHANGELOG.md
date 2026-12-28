@@ -4,6 +4,17 @@ Versions follow [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-28
+
+A new look, in black and white. Leopard Bar and [RustySteel](https://github.com/finnwasabi/rustysteel) now share one design.
+
+### Added
+- A new mark: the mask of a machined leopard. It is on the window, the tray, the installer and the shortcuts.
+
+### Changed
+- The window uses neutral greys in light and dark, the typeface Archivo, a solid cap for the open section, and sliders with a notched cap. The accent colour is still yours to choose; it starts as white, or black in light mode.
+- All six built-in themes are redrawn in black and white with a machine leopard. Savanna is now called Sentinel. If one of them is on your panel, it changes with the update; themes of your own stay as they are.
+
 ## [1.2.0] - 2026-12-28
 
 ### Added
@@ -52,7 +63,8 @@ The first public version.
 - One installer without administrator rights and without a .NET runtime.
 - Signed updates: downloaded in the background, installed when you click.
 
-[Unreleased]: https://github.com/finnwasabi/leopard-bar/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/finnwasabi/leopard-bar/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/finnwasabi/leopard-bar/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/finnwasabi/leopard-bar/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/finnwasabi/leopard-bar/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/finnwasabi/leopard-bar/releases/tag/v1.0.0

@@ -1,4 +1,4 @@
-"""Builds the built-in themes in assets/themes from the paintings in design/art.
+"""Builds the built-in themes in assets/themes from the pictures in design/art.
 
 Usage: python design/themes.py        (needs Pillow and numpy)
 Then:  lbprobe themes previews        (draws preview.jpg for each)
@@ -12,7 +12,9 @@ OUT = os.path.join(HERE, "..", "assets", "themes")
 W, H = 1920, 462
 # (ascent, descent) of the bundled fonts, in ems: text boxes start at the ascent.
 ASC = {"Archivo": 0.878, "Saira": 1.135, "Be Vietnam Pro": 1.0}
-FUR, UMBER, NIGHT, MINT, BONE = "#F5A524", "#24120A", "#0B1416", "#7DF0C8", "#F6EBD9"
+# Black and white for everything that stands still. Colour marks data only, and only where three graphs share one picture.
+WHITE, SOFT, DIM, FAINT = "#FFFFFF", "#FFFFFFCC", "#FFFFFF99", "#FFFFFF2E"
+GREEN, BLUE, VIOLET = "#5BD295", "#7DBDFE", "#BEA7FB"
 
 _n = 0
 
@@ -82,158 +84,167 @@ def multiply(image, mask):
     return Image.fromarray((np.asarray(image).astype(np.float32) * mask[..., None]).clip(0, 255).astype(np.uint8))
 
 
+def black(image, level):
+    """Takes everything up to this grey down to black."""
+    return Image.fromarray((np.clip(np.asarray(image, np.float32) - level, 0, 255) * 255 / (255 - level)).astype(np.uint8))
+
+
 def smooth(a, b, v):
     t = np.clip((v - a) / (b - a), 0, 1)
     return t * t * (3 - 2 * t)
 
 
 def eyeshine():
-    """The leopard looks out of the dark; the ring around each eye is a gauge: CPU on the left, GPU on the right."""
-    dx, dy = -118, -8
+    """The machine looks at you; the ring around each eye is a gauge: CPU on the left, GPU on the right."""
+    zoom, eyes, eye_y = 1.42, (952, 1215), 281
+    src = Image.open(os.path.join(HERE, "art", "face.jpg")).convert("RGB")
+    src = src.resize((round(src.width * zoom), round(src.height * zoom)), Image.LANCZOS)
+    dx, dy = round(W / 2 - sum(eyes) / 2 * zoom), 226 - round(eye_y * zoom)
+    image = Image.new("RGB", (W, H))
+    image.paste(src, (dx, dy))
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    mask = smooth(400, 560, xx) * (1 - smooth(1360, 1520, xx))
-    shade = 1 - 0.86 * smooth(300, 420, yy) * np.exp(-(((xx - 960) / 190) ** 2) ** 1.5)
-    image = multiply(art("eyes.jpg", dx, dy), mask * shade)
+    mask = smooth(430, 620, xx) * (1 - smooth(1300, 1490, xx))
+    shade = 1 - 0.8 * smooth(320, 420, yy)
+    image = multiply(image, mask * shade * 0.82)
     rings = []
-    for key, label, cx in (("cpu.usage", "CPU ring", 844 + dx), ("gpu.usage", "GPU ring", 1314 + dx)):
-        d = 208
-        rings.append(layer("ring", label, cx - d / 2, 258 + dy - d / 2, width=d, height=d, key=key, colors=[MINT, BONE], fill="gradient",
-                           trackColor="#F6EBD94D", strokeWidth=4.4, gapDegree=90))
+    for key, label, ex in (("cpu.usage", "CPU ring", eyes[0]), ("gpu.usage", "GPU ring", eyes[1])):
+        d = 196
+        rings.append(layer("ring", label, ex * zoom + dx - d / 2, 226 - d / 2, width=d, height=d, key=key, colors=[WHITE],
+                           trackColor="#FFFFFF40", strokeWidth=5, gapDegree=90))
     side = []
-    for x, align, head, usage, a, b in (
-            (56, "left", "CPU", "cpu.usage", ("cpu.clock", 0), ("mem.usage", 0)),
-            (1864, "right", "GPU", "gpu.usage", ("gpu.temp", 0), ("gpu.memory", 1))):
-        right = align == "right"
-        lx = x if not right else x - 330
-        side.append(value(usage, head + " usage", x, 250, 128, BONE, align=align, maxWidth=350))
-        side.append(layer("shape", head + " rule", lx, 282, width=330, height=3, colors=[MINT, "#7DF0C800"] if not right else ["#7DF0C800", MINT],
-                          fill="gradient", gradientDirection="to right"))
-        side.append(layer("value", head + " name", x, top(116, "Archivo", 34), key=head.lower() + ".name", maxWidth=330,
-                          font=font("Archivo", 24, False), color="#F6EBD9A6", align=align))
-        side.append(value(a[0], head + " detail", x, 334, 34, MINT, family="Archivo", align=align))
+    for x, right, head, usage, a, b in (
+            (56, False, "CPU", "cpu.usage", ("cpu.clock", 0), ("mem.usage", 0)),
+            (1864, True, "GPU", "gpu.usage", ("gpu.temp", 0), ("gpu.memory", 1))):
+        align = "right" if right else "left"
+        lx = x if not right else x - 350
+        side.append(layer("value", head + " name", x, top(110, "Archivo", 28), key=head.lower() + ".name", maxWidth=340,
+                          font=font("Archivo", 28, False), color=DIM, align=align))
+        side.append(value(usage, head + " usage", x, 248, 132, WHITE, align=align, maxWidth=370))
+        side.append(shape(head + " rule", lx, 284, 350, 2, FAINT))
+        side.append(value(a[0], head + " detail", x, 344, 36, WHITE, family="Archivo", align=align))
         word = "VRAM" if right else "RAM"
-        wx = lx if right else x + 190
-        side.append(text(word, wx, 334, 34, "#F6EBD9A6"))
-        side.append(value(b[0], word + " used", wx + width(word, 34) + 12, 334, 34, BONE, family="Archivo", bold=False, decimals=b[1], maxWidth=112))
-    clock = value("time.now", "Clock", 960, 432, 74, BONE, align="center", format="HH:mm")
+        wx = lx if right else x + 206
+        side.append(text(word, wx, 344, 36, DIM))
+        side.append(value(b[0], word + " used", wx + width(word, 36) + 12, 344, 36, WHITE, family="Archivo", bold=False, decimals=b[1], maxWidth=116))
+    clock = value("time.now", "Clock", 960, 432, 74, WHITE, align="center", format="HH:mm")
     save("eyeshine", "Eyeshine", rings + side + [clock], image)
 
 
 def prowl():
-    """Night walk over the city. Eight equal cells on the right."""
+    """The machine walks in from the left. Eight equal readings on the right, held by hairlines."""
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    image = multiply(art("prowl.jpg", 0, -12), 1 - 0.45 * smooth(1040, 1240, xx))
-    layers, size, gap = [], 192, 14
-    x0, y0 = W - 32 - 4 * size - 3 * gap, (H - 2 * size - gap) / 2
-    cells = [("CPU", "cpu.usage", MINT, 0, True), ("GPU", "gpu.usage", MINT, 0, True), ("Memory", "mem.usage", MINT, 0, True), ("Disk", "disk.usage", MINT, 0, True),
-             ("Time", "time.now", FUR, 0, False), ("GPU temp", "gpu.temp", FUR, 0, False), ("Download", "net.down", FUR, 1, False), ("Upload", "net.up", FUR, 1, False)]
-    for i, (name, key, tint, decimals, usage) in enumerate(cells):
-        x, y = x0 + (i % 4) * (size + gap), y0 + (i // 4) * (size + gap)
-        layers.append(shape(name + " cell", x, y, size, size, "#04090CD9", radius=6))
-        layers.append(shape(name + " edge", x, y, size, 5, tint))
-        layers.append(text(name, x + 18, y + 48, 25, "#F6EBD9CC", family="Saira"))
+    src = Image.open(os.path.join(HERE, "art", "walk.jpg")).convert("RGB").resize((1728, 432), Image.LANCZOS)
+    image = Image.new("RGB", (W, H))
+    image.paste(src, (-60, 24))
+    # The wall behind the machine is a dark grey: taken down to black, the picture has no edges.
+    image = black(image, 26)
+    image = multiply(image, 1 - smooth(1040, 1130, xx))
+    layers, x0, y0, cw, ch = [], 1130, 26, 192, 205
+    cells = [("CPU", "cpu.usage", 0, True), ("GPU", "gpu.usage", 0, True), ("Memory", "mem.usage", 0, True), ("Disk", "disk.usage", 0, True),
+             ("Time", "time.now", 0, False), ("GPU temp", "gpu.temp", 0, False), ("Down MB/s", "net.down", 1, False), ("Up MB/s", "net.up", 1, False)]
+    for i, (name, key, decimals, usage) in enumerate(cells):
+        x, y = x0 + (i % 4) * cw, y0 + (i // 4) * ch
+        if i % 4:
+            layers.append(shape(name + " edge", x - 14, y + 14, 2, ch - 32, FAINT))
+        layers.append(text(name, x, y + 44, 28, DIM))
         more = {"format": "HH:mm"} if key.startswith("time") else {}
         if key.startswith("net"):
             more["hideUnit"] = True
-        layers.append(value(key, name + " value", x + 18, y + 128, 66, tint, family="Saira", decimals=decimals, maxWidth=size - 34, **more))
+        layers.append(value(key, name + " value", x, y + 118, 66, WHITE, family="Archivo Condensed", decimals=decimals, maxWidth=cw - 24, **more))
         if usage:
-            layers.append(bar(key, name + " bar", x + 18, y + 156, size - 36, 12, [tint], "#FFFFFF26", fill="steps"))
-        else:
-            note = {"Time": ("time.now", "ddd dd MMM"), "GPU temp": ("gpu.clock", None), "Download": None, "Upload": None}[name]
-            if note:
-                extra = {"format": note[1]} if note[1] else {}
-                layers.append(value(note[0], name + " note", x + 18, y + 168, 24, "#F6EBD9B3", family="Saira", bold=False, maxWidth=size - 34, **extra))
-            else:
-                layers.append(text("MB/s", x + 18, y + 168, 24, "#F6EBD9B3", family="Saira"))
+            layers.append(bar(key, name + " bar", x, y + 146, cw - 40, 10, [WHITE], FAINT, radius=2))
+        elif i < 6:
+            source, extra = ("time.now", {"format": "ddd d MMM"}) if i == 4 else ("gpu.clock", {})
+            layers.append(value(source, name + " note", x, y + 160, 26, DIM, family="Archivo", bold=False, maxWidth=cw - 24, **extra))
+    layers.append(shape("Middle line", x0, y0 + ch - 4, 4 * cw - 40, 2, FAINT))
     save("prowl", "Prowl", layers, image)
 
 
 def savanna():
-    """A clock first: the time stands in the low sun, the readings lie along the ground."""
+    """A clock first: the time beside the resting machine, the readings in one line below."""
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    image = multiply(art("savanna.jpg", 0, -12), 1 - 0.75 * smooth(352, 408, yy))
-    cx, ink = 1108, "#3A1420"
-    layers = [value("time.now", "Date", cx, 116, 36, ink, family="Archivo", align="center", format="ddd d MMM"),
-              value("time.now", "Clock", cx, 238, 130, ink, align="center", format="HH:mm")]
-    items = [("CPU", "cpu.usage"), ("GPU", "gpu.usage"), ("Memory", "mem.usage"), ("GPU temp", "gpu.temp"), ("Disk", "disk.usage")]
-    step = (W - 2 * 72) / len(items)
+    src = Image.open(os.path.join(HERE, "art", "rest.jpg")).convert("RGB").resize((1680, 420), Image.LANCZOS)
+    image = Image.new("RGB", (W, H))
+    image.paste(src, (300, H - 420))
+    image = black(multiply(image, smooth(700, 860, xx) * (1 - smooth(1880, 1920, xx))), 12)
+    layers = [value("time.now", "Clock", 54, 252, 218, WHITE, format="HH:mm"),
+              value("time.now", "Date", 66, 64, 36, DIM, family="Archivo", bold=False, format="dddd d MMMM")]
+    items = [("CPU", "cpu.usage"), ("GPU", "gpu.usage"), ("Memory", "mem.usage"), ("GPU temp", "gpu.temp")]
     for i, (name, key) in enumerate(items):
-        x = 72 + i * step
-        layers.append(text(name, x, 432, 27, "#FFD9A0CC"))
-        layers.append(value(key, name + " value", x + width(name, 27) + 16, 432, 42, "#FFE9C7", family="Archivo Expanded"))
-    save("savanna", "Savanna", layers, image)
+        x = 66 + i * 180
+        layers.append(text(name, x, 350, 28, DIM))
+        layers.append(value(key, name + " value", x, 412, 50, WHITE, family="Archivo"))
+    save("savanna", "Sentinel", layers, image)
 
 
 def rosette():
-    """Fur all around, and the dark slot of the app icon with five equal cells."""
+    """Milled rosettes all around, and a black slot with five equal cells."""
     slot = (44, 52, W - 44, H - 52)
-    image = art("fur.jpg", 0, -9)
+    image = art("plates.jpg", 0, -9)
     big = Image.new("L", (W * 2, H * 2), 0)
-    ImageDraw.Draw(big).rounded_rectangle([v * 2 for v in slot], radius=2 * (slot[3] - slot[1]) // 2, fill=255)
+    ImageDraw.Draw(big).rounded_rectangle([v * 2 for v in slot], radius=2 * 40, fill=255)
     mask = big.resize((W, H), Image.LANCZOS)
     shadow = mask.filter(ImageFilter.GaussianBlur(16))
     image = multiply(image, 1 - 0.75 * np.asarray(shadow).astype(np.float32) / 255)
-    image.paste(Image.new("RGB", (W, H), "#0E0805"), (0, 0), mask)
+    image.paste(Image.new("RGB", (W, H), "#000000"), (0, 0), mask)
     items = [("Time", "time.now"), ("CPU", "cpu.usage"), ("GPU", "gpu.usage"), ("Memory", "mem.usage"), ("GPU temp", "gpu.temp")]
-    x0, x1 = 128, W - 128
+    x0, x1 = 96, W - 96
     step = (x1 - x0) / len(items)
     layers = []
     for i, (name, key) in enumerate(items):
         cx = x0 + (i + 0.5) * step
         more = {"format": "HH:mm"} if i == 0 else {}
         if i:
-            layers.append(shape("Divider", x0 + i * step - 1, 146, 2, 170, "#F5A52440"))
-        layers.append(text(name, cx - width(name, 32) / 2, 172, 32, "#F6EBD9B3"))
-        layers.append(value(key, name + " value", cx, 272, 88, FUR if i else BONE, align="center", maxWidth=step - 30, **more))
-        if 0 < i < 4:
-            layers.append(bar(key, name + " bar", cx - 110, 306, 220, 10, [FUR], "#F5A52433", radius=5))
-        elif i:
-            layers.append(bar(key, name + " bar", cx - 110, 306, 220, 10, [FUR], "#F5A52433", radius=5, min=20, max=100))
+            layers.append(shape("Divider", x0 + i * step - 1, 146, 2, 170, FAINT))
+        layers.append(text(name, cx - width(name, 32) / 2, 166, 32, DIM))
+        layers.append(value(key, name + " value", cx, 270, 84, WHITE, align="center", maxWidth=step - 24, **more))
+        if i:
+            more = {"min": 20, "max": 100} if i == 4 else {}
+            layers.append(bar(key, name + " bar", cx - 110, 306, 220, 10, [WHITE], FAINT, radius=2, **more))
         else:
-            layers.append(value("time.now", "Date", cx, 322, 30, "#F6EBD9CC", family="Archivo", bold=False, align="center", format="ddd d MMM"))
+            layers.append(value("time.now", "Date", cx, 322, 30, DIM, family="Archivo", bold=False, align="center", format="ddd d MMM"))
     save("rosette", "Rosette", layers, image)
 
 
 def blackout():
-    """Type on black. The clock fills the height; three equal graphs show the last minute."""
-    layers = [value("time.now", "Clock", 44, 372, 420, BONE, family="Archivo Condensed", format="HH:mm")]
-    x, w, rows = 1090, 786, [("CPU", "cpu.usage", FUR), ("GPU", "gpu.usage", MINT), ("Memory", "mem.usage", BONE)]
+    """Type on black. The clock fills the height; three equal graphs show the last minute, the one place with colour."""
+    layers = [value("time.now", "Clock", 44, 372, 420, WHITE, family="Archivo Condensed", format="HH:mm")]
+    x, w, rows = 1090, 786, [("CPU", "cpu.usage", GREEN), ("GPU", "gpu.usage", BLUE), ("Memory", "mem.usage", VIOLET)]
     h = 126
     for i, (name, key, tint) in enumerate(rows):
         y = 28 + i * (h + 14)
-        layers.append(layer("sparkline", name + " graph", x + 372, y, width=w - 372, height=h, key=key, color=tint + "59", area=True, min=0, max=100))
-        layers.append(shape(name + " base", x, y + h, w, 2, tint + "80"))
-        layers.append(text(name, x, y + 108, 28, "#F6EBD9B3"))
-        layers.append(value(key, name + " value", x + 346, y + 108, 76, tint, family="Archivo", align="right"))
+        layers.append(layer("sparkline", name + " graph", x + 372, y, width=w - 372, height=h, key=key, color=tint + "80", area=True, min=0, max=100))
+        layers.append(shape(name + " base", x, y + h, w, 2, FAINT))
+        layers.append(text(name, x, y + 108, 28, DIM))
+        layers.append(value(key, name + " value", x + 346, y + 108, 76, WHITE, family="Archivo", align="right"))
     save("blackout", "Blackout", layers)
 
 
 def purr():
-    """For music: the cover to the edge, a title readable from across the room. The resting leopard waits when nothing plays."""
-    art_all = Image.open(os.path.join(HERE, "art", "savanna.jpg")).convert("RGB")
-    idle = art_all.crop((1440, 0, 1900, 460)).resize((H, H), Image.LANCZOS)
-    plum, text_x, text_w = "#1B0E1C", 520, 920
-    layers = [layer("image", "Resting leopard", 0, 0, width=H, height=H, media="resting.jpg"),
+    """For music: the cover to the edge, a title readable from across the room. The machine waits when nothing plays."""
+    idle = Image.open(os.path.join(HERE, "art", "face.jpg")).convert("RGB").crop((843, 0, 1323, 480)).resize((H, H), Image.LANCZOS)
+    text_x, text_w = 520, 920
+    layers = [layer("image", "Waiting machine", 0, 0, width=H, height=H, media="resting.jpg"),
               layer("nowPlaying", "Cover", 0, 0, width=H, height=H, showWhen="music",
                     nowPlaying={"mode": "coverOnly", "showTitle": False, "showArtist": False, "showEmptyHint": False}),
-              value("time.now", "Quiet clock", text_x, 262, 170, "#FFE9C7", format="HH:mm"),
-              value("time.now", "Quiet date", text_x + 6, 336, 44, "#F2994A", family="Be Vietnam Pro", bold=False, format="dddd d MMMM"),
-              shape("Music panel", H, 0, 1500 - H, H, plum + "FF", showWhen="music"),
-              value("media.title", "Title", text_x, 178, 84, "#FFE9C7", family="Be Vietnam Pro", maxWidth=text_w, overflow="scroll", showWhen="music"),
-              value("media.artist", "Artist", text_x, 250, 44, "#F2994A", family="Be Vietnam Pro", bold=False, maxWidth=text_w, showWhen="music"),
-              bar("media.progress", "Progress", text_x, 330, text_w, 12, ["#F2994A", "#FFD36B"], "#FFFFFF1F", fill="gradient", radius=6, showWhen="music"),
-              value("media.position", "Position", text_x, 392, 32, "#FFE9C7CC", family="Archivo", bold=False, showWhen="music"),
-              value("media.duration", "Length", text_x + text_w, 392, 32, "#FFE9C7CC", family="Archivo", bold=False, align="right", showWhen="music")]
+              value("time.now", "Quiet clock", text_x, 262, 190, WHITE, format="HH:mm"),
+              value("time.now", "Quiet date", text_x + 8, 336, 44, DIM, family="Be Vietnam Pro", bold=False, format="dddd d MMMM"),
+              shape("Music panel", H, 0, 1500 - H, H, "#000000FF", showWhen="music"),
+              value("media.title", "Title", text_x, 178, 84, WHITE, family="Be Vietnam Pro", maxWidth=text_w, overflow="scroll", showWhen="music"),
+              value("media.artist", "Artist", text_x, 250, 44, DIM, family="Be Vietnam Pro", bold=False, maxWidth=text_w, showWhen="music"),
+              bar("media.progress", "Progress", text_x, 330, text_w, 10, [WHITE], FAINT, radius=2, showWhen="music"),
+              value("media.position", "Position", text_x, 392, 32, SOFT, family="Archivo", bold=False, showWhen="music"),
+              value("media.duration", "Length", text_x + text_w, 392, 32, SOFT, family="Archivo", bold=False, align="right", showWhen="music")]
     x, w = 1524, 364
     rows = [("Time", "time.now"), ("CPU", "cpu.usage"), ("GPU", "gpu.usage"), ("Memory", "mem.usage")]
     for i, (name, key) in enumerate(rows):
         base = 92 + i * 101
         if i:
-            layers.append(shape("Divider", x, base - 68, w, 2, "#FFE9C71F"))
-        layers.append(text(name, x, base, 32, "#FFE9C7B3", family="Be Vietnam Pro"))
+            layers.append(shape("Divider", x, base - 68, w, 2, FAINT))
+        layers.append(text(name, x, base, 32, DIM))
         more = {"format": "HH:mm"} if i == 0 else {}
-        layers.append(value(key, name + " value", x + w, base, 58, "#FFE9C7", align="right", **more))
-    save("purr", "Purr", layers, color=plum + "FF", extra={"resting.jpg": idle})
+        layers.append(value(key, name + " value", x + w, base, 58, WHITE, align="right", **more))
+    save("purr", "Purr", layers, color="#000000FF", extra={"resting.jpg": idle})
 
 
 for build in (eyeshine, prowl, savanna, rosette, blackout, purr):

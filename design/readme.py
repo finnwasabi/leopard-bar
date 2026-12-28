@@ -8,7 +8,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-ORDER = [("eyeshine", "Eyeshine"), ("prowl", "Prowl"), ("savanna", "Savanna"), ("purr", "Purr"), ("rosette", "Rosette"), ("blackout", "Blackout")]
+ORDER = [("eyeshine", "Eyeshine"), ("prowl", "Prowl"), ("savanna", "Sentinel"), ("purr", "Purr"), ("rosette", "Rosette"), ("blackout", "Blackout")]
 W, H, PW = 1200, 500, 1080
 PH = round(PW * 462 / 1920)
 X, Y, BEZEL, FADE, FPS = (W - PW) // 2, 72, 9, 5, 12
@@ -32,14 +32,14 @@ def scene(panel):
     light = Image.new("RGB", (W // 8, H // 8))
     light.paste(small, (X // 8, Y // 8))
     glow = np.asarray(light.filter(ImageFilter.GaussianBlur(9)).resize((W, H), Image.BICUBIC), np.float32) * 0.85
-    room = np.array([13, 10, 8], np.float32) + glow
+    room = np.array([10, 10, 10], np.float32) + glow
     mirror = Image.new("RGB", (W, H))
     mirror.paste(panel.transpose(Image.FLIP_TOP_BOTTOM), (X, FLOOR + 6))
     room += np.asarray(mirror.filter(ImageFilter.GaussianBlur(3)), np.float32) * FALL
     out = Image.fromarray(np.clip(room + NOISE, 0, 255).astype(np.uint8))
-    rim = Image.new("RGB", FRAME.size, "#3A332C")
+    rim = Image.new("RGB", FRAME.size, "#343434")
     out.paste(rim, (X - BEZEL, Y - BEZEL), FRAME)
-    out.paste(Image.new("RGB", (FRAME.width - 2, FRAME.height - 2), "#0C0A09"), (X - BEZEL + 1, Y - BEZEL + 1), mask((FRAME.width - 2, FRAME.height - 2), 13))
+    out.paste(Image.new("RGB", (FRAME.width - 2, FRAME.height - 2), "#0A0A0A"), (X - BEZEL + 1, Y - BEZEL + 1), mask((FRAME.width - 2, FRAME.height - 2), 13))
     out.paste(panel, (X, Y), SCREEN)
     return out
 
@@ -57,7 +57,7 @@ def main(folder):
         for f in range(len(now) - FADE):
             mix = (f + 1) / (FADE + 1) if f < FADE else 1
             picture = scene(now[f] if mix == 1 else Image.blend(before[len(before) - FADE + f], now[f], mix))
-            ImageDraw.Draw(picture).text((W / 2, 36), name, font=font, fill=tuple(round(13 + (c - 13) * mix) for c in (246, 235, 217)), anchor="mm")
+            ImageDraw.Draw(picture).text((W / 2, 36), name, font=font, fill=tuple(round(10 + (c - 10) * mix) for c in (240, 240, 240)), anchor="mm")
             out.append(picture)
     path = os.path.join(ROOT, "docs", "images", "showcase.webp")
     out[0].save(path, save_all=True, append_images=out[1:], duration=round(1000 / FPS), loop=0, quality=72, method=4, minimize_size=False)
