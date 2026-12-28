@@ -114,10 +114,10 @@ To [BatteryHub](https://github.com/krisgfx9/Wireless-Device-Battery-Monitor) for
 
 # Tiếng Việt
 
-### Màn hình thanh của bạn, có hồn.
+### Dải màn nhỏ, giờ mới đáng nhìn.
 
-Thông số máy, nhạc đang phát và một con báo máy đứng canh, trên màn USB Jungle Leopard 9.16".<br>
-Một app Windows nhỏ gọn. Miễn phí, mã nguồn mở, không cần tài khoản.
+Thông số máy, bài đang nghe và một con báo máy ngồi canh, trên màn USB Jungle Leopard 9.16".<br>
+Một app Windows nhỏ gọn. Miễn phí, mã nguồn mở, không bắt đăng nhập.
 
 [![Tải về cho Windows](docs/images/download-vi.svg)](https://github.com/finnwasabi/leopard-bar/releases/latest)
 
@@ -125,62 +125,70 @@ Một app Windows nhỏ gọn. Miễn phí, mã nguồn mở, không cần tài 
 
 </div>
 
-> Leopard Bar là dự án cá nhân, **không liên quan tới Jungle Leopard hay HONGTAI** và không được họ tài trợ hay xác nhận. Tên sản phẩm và nhãn hiệu thuộc về chủ sở hữu tương ứng.
+> Đây là dự án cá nhân của mình, **không dính dáng gì tới Jungle Leopard hay HONGTAI**, cũng không được họ tài trợ hay bảo chứng. Tên sản phẩm và nhãn hiệu là của chủ sở hữu.
 
 ## Vì sao đáng thử
 
-- **Đẹp theo ý bạn.** Sáu theme đen trắng làm riêng cho dải màn 1920×462, kèm trình thiết kế để tự làm.
-- **Tự chạy được một mình.** Tải, xung, công suất, RAM, ổ đĩa, mạng, nhiệt độ GPU và SSD đều đọc được mà không cần phần mềm nào khác, không cần driver kernel.
-- **Chạy mà như không.** Theme tĩnh tốn 0,03 đến 0,05% CPU trên chiếc PC đã làm ra nó.
-- **Không làm phiền.** Không tài khoản, không thu thập dữ liệu. Bản cập nhật có chữ ký, đợi bạn chơi game xong, và chỉ cài khi bạn bấm.
+- **Nhìn đã mắt.** Sáu theme đen trắng vẽ riêng cho dải màn 1920×462. Chưa ưng thì mở trình thiết kế, tự làm một cái.
+- **Cài xong là chạy.** Tải, xung, công suất, RAM, ổ đĩa, mạng, nhiệt độ card đồ hoạ và SSD: app tự đọc, không cần phần mềm nào khác, không đụng tới driver kernel.
+- **Nhẹ tới mức quên luôn.** Theme tĩnh chỉ ăn 0,03 đến 0,05% CPU trên máy của mình.
+- **Không làm phiền.** Không tài khoản, không theo dõi. Có bản mới thì đợi bạn chơi xong game mới báo, và bạn bấm mới cài. Bản nào cũng có chữ ký.
 
-## Có gì trong đó
+## Làm được gì
 
 | | |
 |---|---|
-| **Nhạc đang phát** | Tên bài, ca sĩ, ảnh bìa, thanh thời gian từ mọi app, kể cả YouTube trong Chrome. Có thể tự đổi sang theme nhạc khi có bài đang phát. |
-| **Trình thiết kế theme** | Kéo thả, bắt dính, nhóm lớp, hoàn tác. Ảnh xem trước giống từng điểm ảnh với thứ hiện trên màn. |
-| **Theme của hãng** | Mở file `.ht` và duyệt bộ sưu tập miễn phí của hãng. Nền video giải mã bằng GPU. |
-| **Pin thiết bị không dây** | Chuột, bàn phím, tai nghe, tay cầm. Thiết bị ngủ thì giữ mức pin cuối. |
-| **Nghỉ cùng màn hình** | Windows tắt màn hình thì màn Leopard cũng tối theo, và sáng lại cùng lúc. Có giảm sáng ban đêm theo giờ, tắt màn và tạm dừng. |
-| **Tự nối lại** | Sau khi rút cắm, ngủ dậy hay khởi động lại, không cần bấm gì. |
-| **Màn hình phụ** | Một cột giờ, thời tiết và kết quả từ lệnh của riêng bạn trên một màn nhỏ khác. [Cách dùng](docs/SIDE-COLUMN.md) |
+| **Nhạc đang nghe** | Hiện tên bài, ca sĩ, ảnh bìa và thời gian chạy từ mọi app, cả YouTube trong Chrome. Bật nhạc lên là màn tự chuyển sang theme nhạc, nếu bạn muốn. |
+| **Tự làm theme** | Kéo, thả, căn lề, gom nhóm, lỡ tay thì hoàn tác. Trong app thấy sao, lên màn y vậy. |
+| **Theme của hãng** | Mở được file `.ht` và tải thẳng từ kho miễn phí của hãng. Theme nền video để GPU lo phần giải mã. |
+| **Pin đồ không dây** | Chuột, phím, tai nghe, tay cầm. Thiết bị đang ngủ vẫn hiện mức pin gần nhất. |
+| **Nghỉ cùng màn hình chính** | Windows tắt màn hình thì màn này tắt theo, sáng thì cùng sáng. Đêm tự giảm sáng theo giờ bạn đặt, thích thì tắt hẳn hay tạm dừng. |
+| **Tự kết nối lại** | Rút ra cắm lại, máy ngủ dậy hay khởi động lại, màn tự lên, khỏi bấm gì. |
+| **Thêm một màn phụ nữa** | Nhà có thêm màn nhỏ thì cho nó hiện giờ, thời tiết, hay bất cứ thứ gì lệnh của bạn in ra. [Cách làm](docs/SIDE-COLUMN.md) |
 
 ## Có cần AIDA64 không?
 
-Không. Chỉ có một nhóm ngoại lệ: Windows giấu **nhiệt độ CPU, quạt thùng máy và bơm tản nước** sau driver kernel. Leopard Bar cố ý không kèm driver nào, để không đụng chạm phần mềm chống gian lận trong game hay tính năng memory integrity.
+Không. Chỉ thiếu một nhóm: **nhiệt độ CPU, quạt case và bơm tản nước**. Windows chỉ cho driver kernel đọc mấy số này, mà mình cố tình không kèm driver nào, để khỏi vướng anti-cheat trong game hay tính năng memory integrity của Windows.
 
-| Thông số | Chỉ Leopard Bar | Có AIDA64, HWiNFO hoặc LibreHardwareMonitor |
+| Thông số | Chỉ Leopard Bar | Kèm AIDA64, HWiNFO hoặc LibreHardwareMonitor |
 |---|:---:|:---:|
 | CPU: tải, xung, công suất | Có ¹ | Có |
-| GPU: tải, xung, bộ nhớ, nhiệt độ, quạt, công suất | Có ² | Có |
+| GPU: tải, xung, VRAM, nhiệt độ, quạt, công suất | Có ² | Có |
 | RAM, ổ đĩa, nhiệt độ ổ, mạng | Có | Có |
 | Nhiệt độ CPU | Không ³ | Có |
-| Điện áp CPU, quạt thùng máy, bơm | Không | Có |
+| Điện áp CPU, quạt case, bơm | Không | Có |
 
-Phần mềm nào trong ba cái đang chạy thì app tự nhận. HWiNFO và LibreHardwareMonitor miễn phí cho cá nhân (HWiNFO bản miễn phí ngừng chia sẻ số liệu sau 12 giờ). Phần hỗ trợ hai cái này mới viết theo tài liệu và dữ liệu mẫu, bạn dùng thử thì [cho tôi biết kết quả](https://github.com/finnwasabi/leopard-bar/discussions).
+Muốn có đủ thì mở một trong ba phần mềm đó và bật chia sẻ số liệu, Leopard Bar tự nhận. Trang Sources trong app có chỉ chỗ bật. HWiNFO và LibreHardwareMonitor đều miễn phí cho cá nhân, riêng HWiNFO bản miễn phí cứ 12 giờ lại ngừng chia sẻ. Hai cái này mình mới viết theo tài liệu và dữ liệu mẫu chứ chưa chạy thật, bạn dùng thì [kể mình nghe với](https://github.com/finnwasabi/leopard-bar/discussions).
 
-<sub>¹ Công suất cần Windows 11 và CPU có báo số này. ² Công suất cần driver AMD hoặc NVIDIA; đã thử trên RX 7800 XT, chưa thử trên NVIDIA. ³ Một số CPU AMD có nhân đồ hoạ Radeon có thể báo; chưa thử.</sub>
+<sub>¹ Công suất cần Windows 11 và CPU có báo số này. ² Công suất cần driver AMD hoặc NVIDIA. Mình đã thử trên RX 7800 XT, chưa có card NVIDIA để thử. ³ Vài CPU AMD có nhân đồ hoạ Radeon có thể đọc được, mình chưa thử.</sub>
 
 ## Nhẹ cỡ nào
 
-Ryzen 7 5700X3D, RX 7800 XT, Windows 11, màn thật. Phần trăm là của cả máy, như Task Manager. Máy khác sẽ ra số khác.
+Đo trên máy mình: Ryzen 7 5700X3D, RX 7800 XT, Windows 11, cắm màn thật. Phần trăm CPU tính trên cả máy, giống Task Manager. Máy bạn sẽ ra số khác.
 
 | Trên màn | Khung hình | CPU | Bộ nhớ riêng |
 |---|---:|---:|---:|
 | Theme tĩnh có đồng hồ | khoảng 1 mỗi giây | **0,03 đến 0,05%** | 49 đến 52 MB |
 | Theme nền video | 30 mỗi giây | **1,04 đến 1,59%** | 151 đến 161 MB |
 
+[Cách đo và nhiều số hơn](docs/MEASUREMENTS.md) (tiếng Anh)
+
 ## Cài đặt
 
-1. Thoát Jungle Leopard Display từ khay hệ thống và tắt mục khởi động cùng Windows của nó. Hai chương trình không dùng chung màn được.
-2. Tải **LeopardBar-Setup** ở [bản mới nhất](https://github.com/finnwasabi/leopard-bar/releases/latest) rồi mở. Không cần quyền quản trị, không cần .NET.
-3. Màn sáng lên trong vài giây. Bấm biểu tượng con báo cạnh đồng hồ để mở cửa sổ.
+1. Tắt hẳn Jungle Leopard Display ở khay hệ thống, rồi tắt luôn mục tự chạy cùng Windows của nó. Mỗi lúc chỉ một app điều khiển được màn.
+2. Tải **LeopardBar-Setup** ở [bản mới nhất](https://github.com/finnwasabi/leopard-bar/releases/latest) rồi mở lên. Không cần quyền admin, không cần cài .NET.
+3. Vài giây sau màn sáng. Muốn chỉnh gì thì bấm con báo cạnh đồng hồ.
 
-Bộ cài chưa có chứng chỉ ký mã nên Windows có thể hiện "Windows protected your PC". Bấm **More info** rồi **Run anyway**. Muốn chắc thì [kiểm tra file tải về](SECURITY.md#check-a-download) trước.
+> [!NOTE]
+> File cài chưa mua chứng chỉ ký mã nên Windows có thể chặn với dòng "Windows protected your PC". Bấm **More info**, rồi **Run anyway**. Còn ngại thì [kiểm tra file](SECURITY.md#check-a-download) trước khi mở.
 
-**An toàn cho màn.** App chỉ gửi lệnh hỏi thông tin, độ sáng, chế độ trực tiếp, hình ảnh và xoá màn. Lệnh ghi vào bộ nhớ màn, khởi động lại hay nạp firmware không có trong mã nguồn.
+| Màn | Mã USB | Tình trạng |
+|---|---|---|
+| Jungle Leopard 9.16" (HONGTAI `MONITOR`), firmware 3.2 | `33C3:7792` | Mình dùng hằng ngày |
+| Cùng dòng | `33C3:7788` | App nhận ra, nhưng chưa thử |
 
-## Đóng góp
+**Màn của bạn an toàn.** App chỉ hỏi thông tin, chỉnh độ sáng, bật chế độ trực tiếp, gửi hình và xoá màn. Những lệnh ghi vào bộ nhớ của màn, khởi động lại hay nạp firmware thì trong code không hề có.
 
-Báo lỗi, ý tưởng, theme và pull request đều được chào đón, viết tiếng Việt hay tiếng Anh đều được. Bắt đầu ở [CONTRIBUTING.md](CONTRIBUTING.md), còn [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) giải thích các phần ghép với nhau ra sao.
+## Góp một tay
+
+Gặp lỗi, có ý tưởng, làm được theme đẹp hay muốn gửi code, bạn cứ gửi, viết tiếng Việt thoải mái. Xem [CONTRIBUTING.md](CONTRIBUTING.md) trước nhé. Tò mò bên trong chạy ra sao thì có [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
