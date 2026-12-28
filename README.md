@@ -134,7 +134,7 @@ Một app Windows nhỏ gọn. Miễn phí, mã nguồn mở, không bắt đăn
 - **Nhẹ tới mức quên luôn.** Theme tĩnh chỉ ăn 0,03 đến 0,05% CPU trên máy của mình.
 - **Không làm phiền.** Không tài khoản, không theo dõi. Có bản mới thì đợi bạn chơi xong game mới báo, và bạn bấm mới cài. Bản nào cũng có chữ ký.
 
-## Làm được gì
+## Có gì trong đó
 
 | | |
 |---|---|
