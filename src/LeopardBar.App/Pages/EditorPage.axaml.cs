@@ -1407,8 +1407,9 @@ public sealed partial class EditorPage : UserControl, IPage, IDisposable
 
     /// <summary>
     /// "--editor-bench": drags the selected (or the largest) layer in a circle on every animation frame for
-    /// <paramref name="seconds"/>, through the same code as a pointer drag, then reports preview frames, composed frames
-    /// and draw times.
+    /// <paramref name="seconds"/>, through the same code as a pointer drag, then reports animation frames (screenFps),
+    /// preview frames, composed frames and draw times. A layer held by a snap line draws nothing, so previewFps can be far
+    /// below screenFps without a dropped frame.
     /// </summary>
     public async Task<string> RunDragBenchAsync(double seconds)
     {
@@ -1440,8 +1441,10 @@ public sealed partial class EditorPage : UserControl, IPage, IDisposable
         Canvas.BenchBegin(origin);
         var done = new TaskCompletionSource();
         var clock = Stopwatch.StartNew();
+        int ticks = 0;
         void Step(TimeSpan _)
         {
+            ticks++;
             double t = clock.Elapsed.TotalSeconds;
             if (t >= seconds)
             {
@@ -1452,6 +1455,7 @@ public sealed partial class EditorPage : UserControl, IPage, IDisposable
             // A circle of 120 theme units, one turn every 2 s.
             float a = (float)(t * Math.PI);
             Canvas.BenchMove(origin + new Vector2(120 * MathF.Cos(a), 60 * MathF.Sin(a)));
+            Canvas.InvalidateVisual(); // keeps the window off its slow idle beat while a snap line holds the layer
             top.RequestAnimationFrame(Step);
         }
 
@@ -1465,7 +1469,7 @@ public sealed partial class EditorPage : UserControl, IPage, IDisposable
         times.Sort();
         double P(int pct) => times.Count == 0 ? 0 : times[Math.Min(times.Count - 1, (int)Math.Ceiling(pct / 100.0 * times.Count) - 1)];
         return string.Create(CultureInfo.InvariantCulture,
-            $"editor-bench theme={_entry!.Id} layer={_doc.Selection.FirstOrDefault()} seconds={elapsed:F2} previewFrames={times.Count} previewFps={times.Count / elapsed:F1} " +
+            $"editor-bench theme={_entry!.Id} layer={_doc.Selection.FirstOrDefault()} seconds={elapsed:F2} active={(top as Window)?.IsActive} screenFps={ticks / elapsed:F1} previewFrames={times.Count} previewFps={times.Count / elapsed:F1} " +
             $"composedFrames={paints} composedFps={paints / elapsed:F1} drawMs p50/p95/p99/max={P(50):F2}/{P(95):F2}/{P(99):F2}/{(times.Count > 0 ? times[^1] : 0):F2}");
     }
 }

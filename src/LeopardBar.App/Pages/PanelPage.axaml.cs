@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Globalization;
 using Avalonia.Automation;
 using Avalonia.Controls;
@@ -15,6 +16,15 @@ public sealed partial class PanelPage : UserControl, IPage
     private readonly DispatcherTimer _brightnessDebounce;
     private Bitmap? _frame;
     private long _frameNumber = -1;
+
+    /// <summary>Shortest time between two pictures. Well under 1/30 s, so a 30 fps theme never waits a clock tick too long.</summary>
+    private static readonly TimeSpan LivePeriod = TimeSpan.FromMilliseconds(20);
+
+    /// <summary>New pictures shown so far.</summary>
+    private int _shown;
+    private bool _live;
+    private bool _liveLoop;
+    private bool _fetching;
     private bool _polling;
     private bool _updating;
     private bool _paused;
@@ -25,7 +35,13 @@ public sealed partial class PanelPage : UserControl, IPage
         _app = app;
         InitializeComponent();
         _framePoll = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(250) };
-        _framePoll.Tick += async (_, _) => await PollFrameAsync();
+        _framePoll.Tick += async (_, _) =>
+        {
+            if (!_liveLoop)
+            {
+                await PollFrameAsync();
+            }
+        };
         _brightnessDebounce = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(200) };
         _brightnessDebounce.Tick += async (_, _) =>
         {
@@ -175,10 +191,11 @@ public sealed partial class PanelPage : UserControl, IPage
             };
             PreviewNote.Text = !status.ScreenOn ? "Panel off" : status.Link == "Displays off" ? "Off with your displays" : status.Paused ? "Paused, last picture" : status.Fps > 0 ? $"{status.Fps:0.#} frames per second" : "Changes only when data changes";
 
-            // Follow the panel's own frame rate (up to 30) so video themes move as smoothly here as on the panel; a still
-            // screen is checked 4 times a second. The agent leaves out a frame the app already has.
-            double fps = status.Paused ? 0 : Math.Clamp(status.Fps, 4, 30);
-            _framePoll.Interval = TimeSpan.FromMilliseconds(fps <= 0 ? 500 : 1000 / fps);
+            // A moving theme is followed by a loop: a timer at 33 ms showed only 21 to 23 of its 30 pictures a second.
+            // A still screen is checked 4 times a second. The agent leaves out a frame the app already has.
+            _framePoll.Interval = TimeSpan.FromMilliseconds(status.Paused ? 500 : 250);
+            _live = !status.Paused && status.ScreenOn && status.Fps > 5;
+            StartLiveLoop();
 
             Facts.Children.Clear();
             int row = 0;
@@ -238,6 +255,44 @@ public sealed partial class PanelPage : UserControl, IPage
     {
         _polling = true;
         _framePoll.Start();
+        StartLiveLoop();
+    }
+
+    /// <summary>
+    /// Follows a moving theme while the window is in front. It asks every tick of the system clock (about 15 ms), which is
+    /// often enough to catch each picture of a 30 fps theme; a question the agent has no new picture for costs no bytes.
+    /// </summary>
+    private async void StartLiveLoop()
+    {
+        if (_liveLoop)
+        {
+            return;
+        }
+
+        _liveLoop = true;
+        try
+        {
+            long last = 0;
+            while (_live && _polling && _app.Client.Connected && TopLevel.GetTopLevel(this) is Window { IsActive: true })
+            {
+                int before = _shown;
+                if (Stopwatch.GetElapsedTime(last) >= LivePeriod)
+                {
+                    await PollFrameAsync();
+                    if (_shown != before)
+                    {
+                        last = Stopwatch.GetTimestamp();
+                    }
+                }
+
+                await Task.Delay(5);
+            }
+        }
+        finally
+        {
+            // The timer goes on; the next status or activation starts the loop again.
+            _liveLoop = false;
+        }
     }
 
     public void OnHidden()
@@ -249,25 +304,30 @@ public sealed partial class PanelPage : UserControl, IPage
 
     private async Task PollFrameAsync()
     {
-        if (!_polling || !_app.Client.Connected || TopLevel.GetTopLevel(this) is not Window { IsActive: true } && _frame is not null)
+        if (_fetching || !_polling || !_app.Client.Connected || TopLevel.GetTopLevel(this) is not Window { IsActive: true } && _frame is not null)
         {
             return;
         }
 
-        _framePoll.Stop();
+        _fetching = true;
         try
         {
             IpcMessage reply = await _app.Client.RequestAsync(IpcCommands.Frame, sinceFrame: _frameNumber);
             if (reply.Frame is { Length: > 0 } jpeg && reply.FrameNumber != _frameNumber)
             {
-                using var stream = AgentClient.OpenFrame(jpeg);
-                var bitmap = new Bitmap(stream);
+                // Decoding takes several ms; off the UI thread, so scrolling and hover stay smooth while a video plays.
+                Bitmap bitmap = await Task.Run(() =>
+                {
+                    using MemoryStream stream = AgentClient.OpenFrame(jpeg);
+                    return new Bitmap(stream);
+                });
                 Preview.Source = bitmap;
                 Preview.Width = bitmap.PixelSize.Width;
                 Preview.Height = bitmap.PixelSize.Height;
                 _frame?.Dispose();
                 _frame = bitmap;
                 _frameNumber = reply.FrameNumber;
+                _shown++;
                 PreviewEmpty.IsVisible = false;
             }
         }
@@ -277,12 +337,50 @@ public sealed partial class PanelPage : UserControl, IPage
         }
         finally
         {
-            if (_polling)
-            {
-                _framePoll.Start();
-            }
+            _fetching = false;
         }
     }
 
     private void Report(string? error) => ErrorText.Text = error;
+
+    /// <summary>
+    /// "--preview-bench": for <paramref name="seconds"/>, counts the new pictures the preview shows and the time between two
+    /// animation frames of the window, which grows when something holds the UI thread.
+    /// </summary>
+    public async Task<string> RunPreviewBenchAsync(double seconds)
+    {
+        if (TopLevel.GetTopLevel(this) is not { } top)
+        {
+            return "Not shown.";
+        }
+
+        var gaps = new List<double>();
+        var done = new TaskCompletionSource();
+        var clock = Stopwatch.StartNew();
+        int shown = _shown;
+        double last = 0;
+        void Step(TimeSpan _)
+        {
+            double now = clock.Elapsed.TotalMilliseconds;
+            gaps.Add(now - last);
+            last = now;
+            if (now >= seconds * 1000)
+            {
+                done.TrySetResult();
+                return;
+            }
+
+            // Without something to draw the window falls back to a slow idle beat; that is not what this measures.
+            PreviewNote.InvalidateVisual();
+            top.RequestAnimationFrame(Step);
+        }
+
+        top.RequestAnimationFrame(Step);
+        await done.Task;
+        double elapsed = clock.Elapsed.TotalSeconds;
+        gaps.Sort();
+        double P(double pct) => gaps[Math.Min(gaps.Count - 1, (int)Math.Ceiling(pct / 100 * gaps.Count) - 1)];
+        return string.Create(CultureInfo.InvariantCulture,
+            $"preview-bench active={(top as Window)?.IsActive} panelFps={_app.Client.LastStatus?.Fps:0.0} previewFps={(_shown - shown) / elapsed:F1} screenFps={gaps.Count / elapsed:F1} frameGapMs p50/p95/p99/max={P(50):F1}/{P(95):F1}/{P(99):F1}/{gaps[^1]:F1}");
+    }
 }

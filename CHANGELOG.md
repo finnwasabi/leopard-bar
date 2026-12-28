@@ -4,6 +4,11 @@ Versions follow [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-28
+
+### Fixed
+- The live preview on the Panel page showed only 21 to 23 of the 30 pictures a second of a video theme. It now shows all of them.
+
 ## [1.3.0] - 2026-12-28
 
 A new look, in black and white. Leopard Bar and [RustySteel](https://github.com/finnwasabi/rustysteel) now share one design.
@@ -63,7 +68,8 @@ The first public version.
 - One installer without administrator rights and without a .NET runtime.
 - Signed updates: downloaded in the background, installed when you click.
 
-[Unreleased]: https://github.com/finnwasabi/leopard-bar/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/finnwasabi/leopard-bar/compare/v1.3.1...HEAD
+[1.3.1]: https://github.com/finnwasabi/leopard-bar/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/finnwasabi/leopard-bar/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/finnwasabi/leopard-bar/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/finnwasabi/leopard-bar/compare/v1.0.0...v1.1.0

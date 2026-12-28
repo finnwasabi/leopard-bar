@@ -24,6 +24,16 @@ The working set of the first three was measured right after a video theme; it st
 | Installer | 25.2 MB, no .NET runtime needed (before: a 90 MB folder that needed one) |
 | Upgrade with the panel running | the old agent cleared the panel at 42.054 s, the new one was connected at 45.607 s |
 
+## The window, version 1.3.1, 28 December 2026
+
+A 185 Hz display, runs of 10 s, the window in front. `LeopardBar.exe --preview-bench` and `--editor-bench <theme id>` write
+these numbers to `%LOCALAPPDATA%\LeopardBar\logs\editor-bench.txt`.
+
+| | 1.3.0 | 1.3.1 |
+|---|---|---|
+| Live preview of a 30 fps video theme | 22.7 pictures per second | 29.9 to 30.3 |
+| Longest gap between two frames of the window meanwhile | 13.8 ms | 9.8 to 11.2 ms |
+
 ## Endurance, November 2026 (before 1.0)
 
 8 hours over still, music and video themes: no reconnect, and the private memory of a theme grew by less than 5 MB. In

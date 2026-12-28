@@ -122,6 +122,16 @@ public sealed partial class MainWindow : Window, IDisposable
             return;
         }
 
+        if (Array.IndexOf(args, "--preview-bench") > 0)
+        {
+            await Task.Delay(3000);
+            string result = await ((PanelPage)_pages[0]).RunPreviewBenchAsync(10);
+            string file = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "LeopardBar", "logs", "editor-bench.txt");
+            await File.AppendAllTextAsync(file, $"{DateTimeOffset.Now:O} {result}{Environment.NewLine}");
+            Close();
+            return;
+        }
+
         int edit = Array.IndexOf(args, "--edit");
         int bench = Array.IndexOf(args, "--editor-bench");
         int at = bench > 0 ? bench : edit;
