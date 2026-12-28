@@ -43,7 +43,7 @@ One small Windows app. Free, open source, no account.
 | **Theme editor** | Drag, snap, group, undo. The preview is pixel for pixel what the panel gets. |
 | **Vendor themes** | Opens `.ht` files and browses the vendor's free collection. Video backgrounds are decoded on the GPU. |
 | **Wireless batteries** | Mouse, keyboard, headset, controllers. A sleeping device keeps its last level. |
-| **Night dimming** | On a schedule, plus off and pause. |
+| **Rests with your displays** | When Windows turns your screens off, the panel goes dark too, and comes back with them. Dims at night on a schedule, plus off and pause. |
 | **Reconnects** | After unplugging, sleep and restarts, without a click. |
 | **Second screen** | A column with time, weather and the output of your own command on another small screen. [How it works](docs/SIDE-COLUMN.md) |
 
@@ -142,7 +142,7 @@ Một app Windows nhỏ gọn. Miễn phí, mã nguồn mở, không cần tài 
 | **Trình thiết kế theme** | Kéo thả, bắt dính, nhóm lớp, hoàn tác. Ảnh xem trước giống từng điểm ảnh với thứ hiện trên màn. |
 | **Theme của hãng** | Mở file `.ht` và duyệt bộ sưu tập miễn phí của hãng. Nền video giải mã bằng GPU. |
 | **Pin thiết bị không dây** | Chuột, bàn phím, tai nghe, tay cầm. Thiết bị ngủ thì giữ mức pin cuối. |
-| **Giảm sáng ban đêm** | Theo giờ đặt trước, kèm tắt màn và tạm dừng. |
+| **Nghỉ cùng màn hình** | Windows tắt màn hình thì màn Leopard cũng tối theo, và sáng lại cùng lúc. Có giảm sáng ban đêm theo giờ, tắt màn và tạm dừng. |
 | **Tự nối lại** | Sau khi rút cắm, ngủ dậy hay khởi động lại, không cần bấm gì. |
 | **Màn hình phụ** | Một cột giờ, thời tiết và kết quả từ lệnh của riêng bạn trên một màn nhỏ khác. [Cách dùng](docs/SIDE-COLUMN.md) |
 

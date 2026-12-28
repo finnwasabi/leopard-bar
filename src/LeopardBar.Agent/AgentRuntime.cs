@@ -56,6 +56,9 @@ public sealed class AgentRuntime : IDisposable
     private volatile bool _suspended;
     private volatile bool _screenOff;
     private volatile bool _paused;
+    private volatile bool _displaysOff;
+    /// <summary>The panel is off because the displays are. Only the link thread changes it.</summary>
+    private volatile bool _resting;
     private Thread? _linkThread;
     private Thread? _frameThread;
     private SourceHub? _hub;
@@ -210,7 +213,7 @@ public sealed class AgentRuntime : IDisposable
         }
 
         _waiter.Wake();
-        SetStatus(_screenOff ? "Off" : _paused ? "Paused" : (_session is null ? "Panel not found" : "Connected"));
+        SetStatus(_screenOff ? "Off" : _resting ? "Displays off" : _paused ? "Paused" : (_session is null ? "Panel not found" : "Connected"));
         Changed?.Invoke();
     }
 
@@ -254,6 +257,21 @@ public sealed class AgentRuntime : IDisposable
         _log.Write("power: resumed, reconnecting");
         _suspended = false;
         _linkWake.Set();
+    }
+
+    /// <summary>Windows turned the displays off or on. Only signals: the link thread closes or opens the session.</summary>
+    public void OnDisplays(bool off)
+    {
+        _displaysOff = off;
+        _linkWake.Set();
+    }
+
+    private bool ShouldRest()
+    {
+        lock (_gate)
+        {
+            return _displaysOff && _settings.SleepWithDisplays;
+        }
     }
 
     /// <summary>Answers one IPC request from the window app. Runs on an IPC thread.</summary>
@@ -413,6 +431,12 @@ public sealed class AgentRuntime : IDisposable
         {
             changes.Add($"brightness {next.Brightness}, night {(next.NightDimming ? $"{next.NightStart} to {next.NightEnd} at {next.NightBrightness}" : "off")}");
             ApplyBrightness();
+        }
+
+        if (previous.SleepWithDisplays != next.SleepWithDisplays)
+        {
+            changes.Add($"sleep with displays {next.SleepWithDisplays}");
+            _linkWake.Set();
         }
 
         if (previous.MaxFps != next.MaxFps)
@@ -575,8 +599,24 @@ public sealed class AgentRuntime : IDisposable
         string? lastError = null;
         while (!_stopping)
         {
-            if (_suspended || _screenOff || _session is not null)
+            bool rest = ShouldRest();
+            if (rest != _resting)
             {
+                _resting = rest;
+                _log.Write(rest ? "displays: off, clearing the panel" : "displays: on, reconnecting");
+                if (rest)
+                {
+                    CloseSession(sendClear: true);
+                }
+            }
+
+            if (_suspended || _screenOff || rest || _session is not null)
+            {
+                if (rest && !_suspended && !_screenOff)
+                {
+                    SetStatus("Displays off");
+                }
+
                 sawAbsent = true;
                 presentSince = null;
                 _linkWake.Wait(TimeSpan.FromSeconds(1));
@@ -711,10 +751,10 @@ public sealed class AgentRuntime : IDisposable
         bool abandon;
         lock (_gate)
         {
-            // Screen off, sleep or quit may have come while the handshake ran: their CloseSession found no session then.
+            // Screen off, displays off, sleep or quit may have come while the handshake ran: their CloseSession found no session then.
             // Those flags are set before CloseSession takes this lock, so checking them here, where the session is
             // installed, leaves no gap.
-            abandon = _stopping || _suspended || _screenOff;
+            abandon = _stopping || _suspended || _screenOff || ShouldRest();
             if (!abandon)
             {
                 if (_surface is null || _surface.Width != width || _surface.Height != height || _surface.Angle != info.Angle)
@@ -737,7 +777,7 @@ public sealed class AgentRuntime : IDisposable
         {
             session.Close(sendClear: true);
             session.Dispose();
-            _log.Write($"link: connected on {port} but the screen is off, sleeping or quitting; panel cleared");
+            _log.Write($"link: connected on {port} but the screen or the displays are off, sleeping or quitting; panel cleared");
             return;
         }
 

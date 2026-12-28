@@ -74,6 +74,9 @@ public sealed class AgentSettings
 
     public int NightBrightness { get; set; } = 30;
 
+    /// <summary>Turn the panel off while Windows has turned the displays off, and on again with them.</summary>
+    public bool SleepWithDisplays { get; set; } = true;
+
     /// <summary>JPEG byte budget per frame.</summary>
     public int MaxFrameBytes { get; set; } = 300 * 1024;
 

@@ -28,12 +28,15 @@ public class SettingsTests
             Assert.Empty(s.HiddenDevices);
             Assert.Equal(15, s.LowBatteryPercent);
             Assert.False(s.NightDimming);
+            Assert.True(s.SleepWithDisplays);
 
             s.NightDimming = true;
+            s.SleepWithDisplays = false;
             s.DeviceNames["incott:522C"] = "Mouse";
             s.Save(path);
             AgentSettings again = AgentSettings.Load(_ => { }, path);
             Assert.True(again.NightDimming);
+            Assert.False(again.SleepWithDisplays);
             Assert.Equal("Mouse", again.DeviceNames["incott:522C"]);
             Assert.False(File.Exists(path + ".tmp"));
         }

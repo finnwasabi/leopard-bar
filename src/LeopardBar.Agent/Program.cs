@@ -120,6 +120,12 @@ internal static class Program
         runtime.StatusChanged += tray.SetStatus;
         power.Suspending += runtime.OnSuspend;
         power.Resumed += runtime.OnResume;
+        power.DisplaysOffChanged += runtime.OnDisplays;
+        runtime.OnDisplays(power.DisplaysOff);
+        if (!power.ReportsDisplays)
+        {
+            log.Write("power: Windows does not report the state of the displays, so the panel stays on without them");
+        }
 
         runtime.Start();
         ipc.Start();

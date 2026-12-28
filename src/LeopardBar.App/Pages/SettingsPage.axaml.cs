@@ -42,6 +42,15 @@ public sealed partial class SettingsPage : UserControl, IPage
             RefreshAutostart();
         };
 
+        DisplaysSwitch.IsCheckedChanged += async (_, _) =>
+        {
+            if (!_updating)
+            {
+                bool on = DisplaysSwitch.IsChecked == true;
+                Report(await _app.ChangeSettingsAsync(s => s.SleepWithDisplays = on));
+            }
+        };
+
         NightSwitch.IsCheckedChanged += async (_, _) =>
         {
             NightFields.IsEnabled = NightSwitch.IsChecked == true;
@@ -331,6 +340,7 @@ public sealed partial class SettingsPage : UserControl, IPage
         try
         {
             AgentSettings s = status.Settings;
+            DisplaysSwitch.IsChecked = s.SleepWithDisplays;
             NightSwitch.IsChecked = s.NightDimming;
             NightFields.IsEnabled = s.NightDimming;
             if (!NightStart.IsKeyboardFocusWithin)

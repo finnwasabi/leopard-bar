@@ -106,6 +106,7 @@ public sealed partial class PanelPage : UserControl, IPage
         "Paused" => "Streaming paused",
         "Off" => "Panel turned off",
         "Sleeping" => "PC is going to sleep",
+        "Displays off" => "Off together with your displays",
         "Starting" => "Agent is starting",
         _ => link,
     };
@@ -172,7 +173,7 @@ public sealed partial class PanelPage : UserControl, IPage
                 "test" => "Test pattern",
                 _ => "Live data page",
             };
-            PreviewNote.Text = !status.ScreenOn ? "Panel off" : status.Paused ? "Paused, last picture" : status.Fps > 0 ? $"{status.Fps:0.#} frames per second" : "Changes only when data changes";
+            PreviewNote.Text = !status.ScreenOn ? "Panel off" : status.Link == "Displays off" ? "Off with your displays" : status.Paused ? "Paused, last picture" : status.Fps > 0 ? $"{status.Fps:0.#} frames per second" : "Changes only when data changes";
 
             // Follow the panel's own frame rate (up to 30) so video themes move as smoothly here as on the panel; a still
             // screen is checked 4 times a second. The agent leaves out a frame the app already has.

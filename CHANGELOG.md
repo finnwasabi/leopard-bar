@@ -4,6 +4,11 @@ Versions follow [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-28
+
+### Added
+- **The panel rests with your displays.** When Windows turns your screens off after the time you set there, the panel goes dark too, and comes back with them. On by default; the switch is in Settings, When you are away.
+
 ## [1.1.0] - 2026-12-28
 
 No sensor program is needed any more, except for the CPU temperature.
@@ -47,6 +52,7 @@ The first public version.
 - One installer without administrator rights and without a .NET runtime.
 - Signed updates: downloaded in the background, installed when you click.
 
-[Unreleased]: https://github.com/finnwasabi/leopard-bar/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/finnwasabi/leopard-bar/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/finnwasabi/leopard-bar/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/finnwasabi/leopard-bar/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/finnwasabi/leopard-bar/releases/tag/v1.0.0

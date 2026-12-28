@@ -240,7 +240,7 @@ public sealed partial class MainWindow : Window, IDisposable
     private void OnStatus(AgentStatus status)
     {
         bool good = status.Link == "Connected";
-        string key = good ? "LbOk" : status.Link is "Paused" or "Sleeping" or "Starting" ? "LbWarn" : "LbDanger";
+        string key = good ? "LbOk" : status.Link is "Paused" or "Sleeping" or "Starting" or "Displays off" ? "LbWarn" : "LbDanger";
         LinkDot.Background = Ui.Brush(this, key);
         LinkText.Text = good ? $"Panel connected on {status.Port}" : PanelPage.Describe(status.Link);
         UpdateCard.IsVisible = status.Update.State == UpdateState.Ready;

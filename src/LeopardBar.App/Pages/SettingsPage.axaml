@@ -35,6 +35,16 @@
       </Border>
 
       <Border Classes="card">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="section" Text="When you are away" />
+          <ToggleSwitch x:Name="DisplaysSwitch" OnContent="Turn the panel off together with your displays" OffContent="Turn the panel off together with your displays"
+                        AutomationProperties.Name="Turn the panel off together with your displays" />
+          <TextBlock Classes="muted small" TextWrapping="Wrap"
+                     Text="Follows the time after which Windows turns off your screen (Windows Settings, System, Power). The panel comes back with them." />
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card">
         <StackPanel Spacing="12">
           <TextBlock Classes="section" Text="Night dimming" Margin="0" />
           <ToggleSwitch x:Name="NightSwitch" OnContent="Dim the panel at night" OffContent="Dim the panel at night"

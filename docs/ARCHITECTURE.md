@@ -77,7 +77,8 @@ hard way:
   cross-checked with `HARDWARE\DEVICEMAP\SERIALCOMM`) because WMI does not work under NativeAOT.
 
 `AgentRuntime` (Agent) runs the link thread (connect, 8 s watchdog, reconnect) and the frame thread, and closes the
-session with CLEAR on quit and before the PC sleeps (`PowerRegisterSuspendResumeNotification`).
+session with CLEAR on quit and before the PC sleeps (`PowerRegisterSuspendResumeNotification`). The same happens while
+Windows has the displays turned off (`GUID_CONSOLE_DISPLAY_STATE`), unless that is switched off in Settings.
 
 ## Rendering
 
@@ -192,7 +193,7 @@ them to the state for each frame, so a rename shows at once and clearing it brin
 **Window app.** Sections: Panel (live preview turned back to landscape, brightness, pause, connection facts),
 Sources (state of each source with what to do when it fails), Devices (rename, show or hide on the panel, low battery
 level), Themes (library cards with Show on panel, Export, Remove; import of `.ht` and `.lbtheme`; the vendor collection
-with covers loaded four at a time), Settings (start with Windows, night dimming, max fps, battery and process scanning).
+with covers loaded four at a time), Settings (start with Windows, off together with the displays, night dimming, max fps, battery and process scanning).
 Rows update in place from status events, so typing is never interrupted. One instance at a time (`Local\LeopardBar.App`
 mutex; a second launch brings the window forward). Colors are tokens in `App.axaml` for light and dark, the UI font is
 Be Vietnam Pro (OFL, bundled), and every control has an automation name and a visible focus ring.
