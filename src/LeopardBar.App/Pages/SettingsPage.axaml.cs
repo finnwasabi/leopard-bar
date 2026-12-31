@@ -19,7 +19,8 @@ public sealed partial class SettingsPage : UserControl, IPage
         _app = app;
         InitializeComponent();
         RefreshAutostart();
-        AboutText.Text = $"Leopard Bar {typeof(SettingsPage).Assembly.GetName().Version?.ToString(3)}. Settings: {AgentSettings.FilePath}. Free software under GPL 3.0 or later.";
+        AboutText.Text = $"Version {typeof(SettingsPage).Assembly.GetName().Version?.ToString(3)}";
+        SettingsPathText.Text = $"Settings: {AgentSettings.FilePath}";
         BuildAppearance();
 
         AutostartSwitch.IsCheckedChanged += (_, _) =>
@@ -131,6 +132,9 @@ public sealed partial class SettingsPage : UserControl, IPage
         SideLocation.KeyDown += async (_, e) => { if (e.Key == Key.Enter) { await CommitSideAsync(); } };
 
         OpenProject.Click += (_, _) => OpenUrl("https://github.com/finnwasabi/leopard-bar");
+        OpenDeveloper.Click += (_, _) => OpenUrl("https://github.com/finnwasabi");
+        OpenNotices.Click += (_, _) => OpenUrl("https://github.com/finnwasabi/leopard-bar/blob/main/THIRD_PARTY_NOTICES.md");
+        OpenIssues.Click += (_, _) => OpenUrl("https://github.com/finnwasabi/leopard-bar/issues/new/choose");
         OpenSettings.Click += (_, _) => OpenFolder(AgentSettings.Directory);
         OpenLogs.Click += (_, _) => OpenFolder(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "LeopardBar", "logs"));
     }
