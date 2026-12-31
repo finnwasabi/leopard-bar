@@ -4,6 +4,15 @@ Versions follow [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-31
+
+### Added
+- An About page identifies the developer and credits contributors and open-source software, with links to the project, developer profile, notices and support.
+
+### Changed
+- Settings are split into General, Display, Media, Second screen and About. Every setting works as before; the selected page and its scroll position stay in place.
+- Display, night dimming and update controls fit better in smaller windows.
+
 ## [1.3.1] - 2026-12-28
 
 ### Fixed
@@ -68,7 +77,8 @@ The first public version.
 - One installer without administrator rights and without a .NET runtime.
 - Signed updates: downloaded in the background, installed when you click.
 
-[Unreleased]: https://github.com/finnwasabi/leopard-bar/compare/v1.3.1...HEAD
+[Unreleased]: https://github.com/finnwasabi/leopard-bar/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/finnwasabi/leopard-bar/compare/v1.3.1...v1.4.0
 [1.3.1]: https://github.com/finnwasabi/leopard-bar/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/finnwasabi/leopard-bar/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/finnwasabi/leopard-bar/compare/v1.1.0...v1.2.0

@@ -1,194 +1,252 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="LeopardBar.App.Pages.SettingsPage">
-  <ScrollViewer>
-    <StackPanel Margin="36,30,36,24" MaxWidth="900" HorizontalAlignment="Left">
+  <Grid RowDefinitions="Auto,*,Auto" Margin="36,30,36,24" MaxWidth="900">
+    <StackPanel Grid.Row="0">
       <TextBlock Classes="title" Text="Settings" />
-      <TextBlock Classes="lead" Text="Changes apply at once and are saved for the next start." />
-
-      <Border Classes="card">
-        <StackPanel Spacing="12">
-          <TextBlock Classes="section" Text="Appearance" Margin="0" />
-          <DockPanel>
-            <ComboBox x:Name="ModeBox" DockPanel.Dock="Right" Width="180" AutomationProperties.Name="Light or dark">
-              <ComboBoxItem Content="Same as Windows" Tag="system" />
-              <ComboBoxItem Content="Light" Tag="light" />
-              <ComboBoxItem Content="Dark" Tag="dark" />
-            </ComboBox>
-            <TextBlock Text="Light or dark" VerticalAlignment="Center" />
-          </DockPanel>
-          <StackPanel Spacing="8">
-            <TextBlock Text="Accent color" />
-            <WrapPanel x:Name="Swatches" ItemSpacing="8" LineSpacing="8" />
-            <TextBlock x:Name="AccentName" Classes="muted small" />
-          </StackPanel>
-        </StackPanel>
-      </Border>
-
-      <Border Classes="card">
-        <StackPanel Spacing="6">
-          <TextBlock Classes="section" Text="Start" />
-          <ToggleSwitch x:Name="AutostartSwitch" OnContent="Start the agent when you sign in to Windows" OffContent="Start the agent when you sign in to Windows"
-                        AutomationProperties.Name="Start the agent when you sign in to Windows" />
-          <TextBlock x:Name="AutostartNote" Classes="muted small" TextWrapping="Wrap" />
-        </StackPanel>
-      </Border>
-
-      <Border Classes="card">
-        <StackPanel Spacing="6">
-          <TextBlock Classes="section" Text="When you are away" />
-          <ToggleSwitch x:Name="DisplaysSwitch" OnContent="Turn the panel off together with your displays" OffContent="Turn the panel off together with your displays"
-                        AutomationProperties.Name="Turn the panel off together with your displays" />
-          <TextBlock Classes="muted small" TextWrapping="Wrap"
-                     Text="Follows the time after which Windows turns off your screen (Windows Settings, System, Power). The panel comes back with them." />
-        </StackPanel>
-      </Border>
-
-      <Border Classes="card">
-        <StackPanel Spacing="12">
-          <TextBlock Classes="section" Text="Night dimming" Margin="0" />
-          <ToggleSwitch x:Name="NightSwitch" OnContent="Dim the panel at night" OffContent="Dim the panel at night"
-                        AutomationProperties.Name="Dim the panel at night" />
-          <StackPanel x:Name="NightFields" Orientation="Horizontal" Spacing="16">
-            <StackPanel Spacing="4">
-              <TextBlock Classes="muted small" Text="From" />
-              <TextBox x:Name="NightStart" Width="96" AutomationProperties.Name="Night starts at" />
-            </StackPanel>
-            <StackPanel Spacing="4">
-              <TextBlock Classes="muted small" Text="Until" />
-              <TextBox x:Name="NightEnd" Width="96" AutomationProperties.Name="Night ends at" />
-            </StackPanel>
-            <StackPanel Spacing="4" Width="300">
-              <TextBlock Classes="muted small" x:Name="NightLevelLabel" />
-              <Slider x:Name="NightLevel" Minimum="0" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True"
-                      AutomationProperties.Name="Night brightness" />
-            </StackPanel>
-          </StackPanel>
-          <TextBlock Classes="muted small" Text="Times are 24 hour, like 23:00. The window may cross midnight." />
-        </StackPanel>
-      </Border>
-
-      <Border Classes="card">
-        <StackPanel Spacing="12">
-          <TextBlock Classes="section" Text="Performance" Margin="0" />
-          <DockPanel>
-            <ComboBox x:Name="MaxFps" DockPanel.Dock="Right" Width="150" AutomationProperties.Name="Highest frame rate">
-              <ComboBoxItem Content="15 fps" Tag="15" />
-              <ComboBoxItem Content="20 fps" Tag="20" />
-              <ComboBoxItem Content="30 fps" Tag="30" />
-              <ComboBoxItem Content="60 fps" Tag="60" />
-            </ComboBox>
-            <StackPanel VerticalAlignment="Center">
-              <TextBlock Text="Highest frame rate" />
-              <TextBlock Classes="muted small" TextWrapping="Wrap" Text="Video themes play at up to 30 fps. A still screen sends no frames at all." />
-            </StackPanel>
-          </DockPanel>
-          <ToggleSwitch x:Name="BatterySwitch" OnContent="Read wireless batteries" OffContent="Read wireless batteries"
-                        AutomationProperties.Name="Read wireless batteries" />
-        </StackPanel>
-      </Border>
-
-      <Border Classes="card">
-        <StackPanel Spacing="12">
-          <TextBlock Classes="section" Text="Music and sound" Margin="0" />
-          <StackPanel Spacing="4">
-            <TextBlock Text="Show music from" />
-            <TextBlock Classes="muted small" TextWrapping="Wrap"
-                       Text="Apps appear here once they have played something. Untick one to keep it off the panel." />
-          </StackPanel>
-          <StackPanel x:Name="MediaApps" Spacing="2" />
-          <DockPanel Margin="0,6,0,0">
-            <TextBox x:Name="HiddenTitles" DockPanel.Dock="Right" Width="260" PlaceholderText="Facebook, Instagram"
-                     AutomationProperties.Name="Hide media with these titles" />
-            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-              <TextBlock Text="Hide media titled" />
-              <TextBlock Classes="muted small" TextWrapping="Wrap"
-                         Text="Browsers report every tab as one app. Sites like Facebook show their name as the title, so hide them here. Separate with commas." />
-            </StackPanel>
-          </DockPanel>
-          <DockPanel Margin="0,6,0,0">
-            <ComboBox x:Name="MusicTheme" DockPanel.Dock="Right" Width="260" AutomationProperties.Name="Theme to show while music plays" />
-            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-              <TextBlock Text="While music plays, show" />
-              <TextBlock Classes="muted small" TextWrapping="Wrap"
-                         Text="The panel switches to this theme when music starts and back 15 seconds after it stops." />
-            </StackPanel>
-          </DockPanel>
-          <DockPanel Margin="0,6,0,0">
-            <ComboBox x:Name="AudioSource" DockPanel.Dock="Right" Width="260" AutomationProperties.Name="Where the audio output comes from">
-              <ComboBoxItem Content="Automatic" Tag="auto" />
-              <ComboBoxItem Content="RustySteel" Tag="rustysteel" />
-              <ComboBoxItem Content="SteelSeries Sonar only" Tag="sonar" />
-              <ComboBoxItem Content="Windows default device" Tag="windows" />
-            </ComboBox>
-            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-              <TextBlock Text="Audio output" />
-              <TextBlock Classes="muted small" TextWrapping="Wrap"
-                         Text="Automatic shows the device RustySteel plays media on, else the one of SteelSeries Sonar, else the Windows default device." />
-            </StackPanel>
-          </DockPanel>
-        </StackPanel>
-      </Border>
-
-      <Border Classes="card">
-        <StackPanel Spacing="12">
-          <TextBlock Classes="section" Text="Column on a second screen" Margin="0" />
-          <TextBlock Classes="muted small" TextWrapping="Wrap"
-                     Text="A strip along the edge of another small screen with the time, the weather and, if you like, what a command of yours prints. Clicks go through it." />
-          <ToggleSwitch x:Name="SideSwitch" OnContent="Show the column" OffContent="Show the column" AutomationProperties.Name="Show the column on a second screen" />
-          <StackPanel x:Name="SideFields" Spacing="12">
-            <WrapPanel ItemSpacing="16" LineSpacing="12">
-              <StackPanel Spacing="4">
-                <TextBlock Classes="muted small" Text="Screen" />
-                <ComboBox x:Name="SideScreen" Width="230" AutomationProperties.Name="Screen for the column" />
-              </StackPanel>
-              <StackPanel Spacing="4">
-                <TextBlock Classes="muted small" Text="Edge" />
-                <ComboBox x:Name="SideEdge" Width="110" AutomationProperties.Name="Edge of the screen">
-                  <ComboBoxItem Content="Right" Tag="right" />
-                  <ComboBoxItem Content="Left" Tag="left" />
-                </ComboBox>
-              </StackPanel>
-              <StackPanel Spacing="4">
-                <TextBlock Classes="muted small" Text="Width in pixels" />
-                <TextBox x:Name="SideWidth" Width="110" AutomationProperties.Name="Width of the column in pixels" />
-              </StackPanel>
-              <StackPanel Spacing="4">
-                <TextBlock Classes="muted small" Text="Weather for (latitude, longitude)" />
-                <TextBox x:Name="SideLocation" Width="230" PlaceholderText="48.8584, 2.2945" AutomationProperties.Name="Latitude and longitude for the weather" />
-              </StackPanel>
-            </WrapPanel>
-            <TextBlock x:Name="SideNote" Classes="muted small" TextWrapping="Wrap" />
-          </StackPanel>
-        </StackPanel>
-      </Border>
-
-      <Border Classes="card">
-        <StackPanel Spacing="12">
-          <TextBlock Classes="section" Text="Updates" Margin="0" />
-          <ToggleSwitch x:Name="UpdateSwitch" OnContent="Look for a new version once a day" OffContent="Look for a new version once a day"
-                        AutomationProperties.Name="Look for a new version once a day" />
-          <StackPanel Orientation="Horizontal" Spacing="12">
-            <Button x:Name="UpdateButton" Content="Check now" />
-            <TextBlock x:Name="UpdateText" VerticalAlignment="Center" TextWrapping="Wrap" />
-          </StackPanel>
-          <TextBlock Classes="muted small" TextWrapping="Wrap"
-                     Text="New versions come from GitHub and are downloaded in the background, never while a full screen game runs. Each download is checked against a signature, and nothing is installed until you click." />
-        </StackPanel>
-      </Border>
-
-      <Border Classes="card">
-        <StackPanel Spacing="10">
-          <TextBlock Classes="section" Text="Files" Margin="0" />
-          <StackPanel Orientation="Horizontal" Spacing="10">
-            <Button x:Name="OpenSettings" Content="Open settings folder" />
-            <Button x:Name="OpenLogs" Content="Open log folder" />
-            <Button x:Name="OpenProject" Content="Project page" />
-          </StackPanel>
-          <TextBlock x:Name="AboutText" Classes="muted small" TextWrapping="Wrap" />
-        </StackPanel>
-      </Border>
-      <TextBlock x:Name="ErrorText" Classes="danger small" TextWrapping="Wrap" />
+      <TextBlock Classes="lead" Text="Changes apply at once and are saved for the next start." TextWrapping="Wrap" />
     </StackPanel>
-  </ScrollViewer>
+    <!-- Native tabs keep keyboard navigation and selection; each category has its own scroll position. -->
+    <TabControl x:Name="SettingsTabs" Grid.Row="1" Margin="0,8,0,0" AutomationProperties.Name="Settings categories">
+      <TabControl.Styles>
+        <Style Selector="TabItem">
+          <Setter Property="FontSize" Value="14" />
+          <Setter Property="Padding" Value="10,0" />
+          <Setter Property="Margin" Value="0,0,4,0" />
+        </Style>
+      </TabControl.Styles>
+      <TabItem Header="General">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+          <StackPanel Margin="0,12,8,8">
+              <Border Classes="card">
+                <StackPanel Spacing="12">
+                  <TextBlock Classes="section" Text="Appearance" Margin="0" />
+                  <DockPanel>
+                    <ComboBox x:Name="ModeBox" DockPanel.Dock="Right" Width="180" AutomationProperties.Name="Light or dark">
+                      <ComboBoxItem Content="Same as Windows" Tag="system" />
+                      <ComboBoxItem Content="Light" Tag="light" />
+                      <ComboBoxItem Content="Dark" Tag="dark" />
+                    </ComboBox>
+                    <TextBlock Text="Light or dark" VerticalAlignment="Center" />
+                  </DockPanel>
+                  <StackPanel Spacing="8">
+                    <TextBlock Text="Accent color" />
+                    <WrapPanel x:Name="Swatches" ItemSpacing="8" LineSpacing="8" />
+                    <TextBlock x:Name="AccentName" Classes="muted small" />
+                  </StackPanel>
+                </StackPanel>
+              </Border>
+
+              <Border Classes="card">
+                <StackPanel Spacing="6">
+                  <TextBlock Classes="section" Text="Start" />
+                  <ToggleSwitch x:Name="AutostartSwitch" OnContent="Start the agent when you sign in to Windows" OffContent="Start the agent when you sign in to Windows"
+                                AutomationProperties.Name="Start the agent when you sign in to Windows" />
+                  <TextBlock x:Name="AutostartNote" Classes="muted small" TextWrapping="Wrap" />
+                </StackPanel>
+              </Border>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="Display">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+          <StackPanel Margin="0,12,8,8">
+              <Border Classes="card">
+                <StackPanel Spacing="6">
+                  <TextBlock Classes="section" Text="When you are away" />
+                  <ToggleSwitch x:Name="DisplaysSwitch" OnContent="Turn the panel off together with your displays" OffContent="Turn the panel off together with your displays"
+                                AutomationProperties.Name="Turn the panel off together with your displays" />
+                  <TextBlock Classes="muted small" TextWrapping="Wrap"
+                             Text="Follows the time after which Windows turns off your screen (Windows Settings, System, Power). The panel comes back with them." />
+                </StackPanel>
+              </Border>
+
+              <Border Classes="card">
+                <StackPanel Spacing="12">
+                  <TextBlock Classes="section" Text="Night dimming" Margin="0" />
+                  <ToggleSwitch x:Name="NightSwitch" OnContent="Dim the panel at night" OffContent="Dim the panel at night"
+                                AutomationProperties.Name="Dim the panel at night" />
+                  <WrapPanel x:Name="NightFields" ItemSpacing="16" LineSpacing="12">
+                    <StackPanel Spacing="4">
+                      <TextBlock Classes="muted small" Text="From" />
+                      <TextBox x:Name="NightStart" Width="96" AutomationProperties.Name="Night starts at" />
+                    </StackPanel>
+                    <StackPanel Spacing="4">
+                      <TextBlock Classes="muted small" Text="Until" />
+                      <TextBox x:Name="NightEnd" Width="96" AutomationProperties.Name="Night ends at" />
+                    </StackPanel>
+                    <StackPanel Spacing="4" Width="300">
+                      <TextBlock Classes="muted small" x:Name="NightLevelLabel" />
+                      <Slider x:Name="NightLevel" Minimum="0" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True"
+                              AutomationProperties.Name="Night brightness" />
+                    </StackPanel>
+                  </WrapPanel>
+                  <TextBlock Classes="muted small" Text="Times are 24 hour, like 23:00. The window may cross midnight." />
+                </StackPanel>
+              </Border>
+
+              <Border Classes="card">
+                <StackPanel Spacing="12">
+                  <TextBlock Classes="section" Text="Performance and data" Margin="0" />
+                  <DockPanel>
+                    <ComboBox x:Name="MaxFps" DockPanel.Dock="Right" Width="150" AutomationProperties.Name="Highest frame rate">
+                      <ComboBoxItem Content="15 fps" Tag="15" />
+                      <ComboBoxItem Content="20 fps" Tag="20" />
+                      <ComboBoxItem Content="30 fps" Tag="30" />
+                      <ComboBoxItem Content="60 fps" Tag="60" />
+                    </ComboBox>
+                    <StackPanel VerticalAlignment="Center">
+                      <TextBlock Text="Highest frame rate" />
+                      <TextBlock Classes="muted small" TextWrapping="Wrap" Text="Video themes play at up to 30 fps. A still screen sends no frames at all." />
+                    </StackPanel>
+                  </DockPanel>
+                  <ToggleSwitch x:Name="BatterySwitch" OnContent="Read wireless batteries" OffContent="Read wireless batteries"
+                                AutomationProperties.Name="Read wireless batteries" />
+                </StackPanel>
+              </Border>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="Media">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+          <StackPanel Margin="0,12,8,8">
+              <Border Classes="card">
+                <StackPanel Spacing="12">
+                  <TextBlock Classes="section" Text="Music and sound" Margin="0" />
+                  <StackPanel Spacing="4">
+                    <TextBlock Text="Show music from" />
+                    <TextBlock Classes="muted small" TextWrapping="Wrap"
+                               Text="Apps appear here once they have played something. Untick one to keep it off the panel." />
+                  </StackPanel>
+                  <StackPanel x:Name="MediaApps" Spacing="2" />
+                  <DockPanel Margin="0,6,0,0">
+                    <TextBox x:Name="HiddenTitles" DockPanel.Dock="Right" Width="260" PlaceholderText="Facebook, Instagram"
+                             AutomationProperties.Name="Hide media with these titles" />
+                    <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                      <TextBlock Text="Hide media titled" />
+                      <TextBlock Classes="muted small" TextWrapping="Wrap"
+                                 Text="Browsers report every tab as one app. Sites like Facebook show their name as the title, so hide them here. Separate with commas." />
+                    </StackPanel>
+                  </DockPanel>
+                  <DockPanel Margin="0,6,0,0">
+                    <ComboBox x:Name="MusicTheme" DockPanel.Dock="Right" Width="260" AutomationProperties.Name="Theme to show while music plays" />
+                    <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                      <TextBlock Text="While music plays, show" />
+                      <TextBlock Classes="muted small" TextWrapping="Wrap"
+                                 Text="The panel switches to this theme when music starts and back 15 seconds after it stops." />
+                    </StackPanel>
+                  </DockPanel>
+                  <DockPanel Margin="0,6,0,0">
+                    <ComboBox x:Name="AudioSource" DockPanel.Dock="Right" Width="260" AutomationProperties.Name="Where the audio output comes from">
+                      <ComboBoxItem Content="Automatic" Tag="auto" />
+                      <ComboBoxItem Content="RustySteel" Tag="rustysteel" />
+                      <ComboBoxItem Content="SteelSeries Sonar only" Tag="sonar" />
+                      <ComboBoxItem Content="Windows default device" Tag="windows" />
+                    </ComboBox>
+                    <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                      <TextBlock Text="Audio output" />
+                      <TextBlock Classes="muted small" TextWrapping="Wrap"
+                                 Text="Automatic shows the device RustySteel plays media on, else the one of SteelSeries Sonar, else the Windows default device." />
+                    </StackPanel>
+                  </DockPanel>
+                </StackPanel>
+              </Border>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="Second screen">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+          <StackPanel Margin="0,12,8,8">
+              <Border Classes="card">
+                <StackPanel Spacing="12">
+                  <TextBlock Classes="section" Text="Column on a second screen" Margin="0" />
+                  <TextBlock Classes="muted small" TextWrapping="Wrap"
+                             Text="A strip along the edge of another small screen with the time, the weather and, if you like, what a command of yours prints. Clicks go through it." />
+                  <ToggleSwitch x:Name="SideSwitch" OnContent="Show the column" OffContent="Show the column" AutomationProperties.Name="Show the column on a second screen" />
+                  <StackPanel x:Name="SideFields" Spacing="12">
+                    <WrapPanel ItemSpacing="16" LineSpacing="12">
+                      <StackPanel Spacing="4">
+                        <TextBlock Classes="muted small" Text="Screen" />
+                        <ComboBox x:Name="SideScreen" Width="230" AutomationProperties.Name="Screen for the column" />
+                      </StackPanel>
+                      <StackPanel Spacing="4">
+                        <TextBlock Classes="muted small" Text="Edge" />
+                        <ComboBox x:Name="SideEdge" Width="110" AutomationProperties.Name="Edge of the screen">
+                          <ComboBoxItem Content="Right" Tag="right" />
+                          <ComboBoxItem Content="Left" Tag="left" />
+                        </ComboBox>
+                      </StackPanel>
+                      <StackPanel Spacing="4">
+                        <TextBlock Classes="muted small" Text="Width in pixels" />
+                        <TextBox x:Name="SideWidth" Width="110" AutomationProperties.Name="Width of the column in pixels" />
+                      </StackPanel>
+                      <StackPanel Spacing="4">
+                        <TextBlock Classes="muted small" Text="Weather for (latitude, longitude)" />
+                        <TextBox x:Name="SideLocation" Width="230" PlaceholderText="48.8584, 2.2945" AutomationProperties.Name="Latitude and longitude for the weather" />
+                      </StackPanel>
+                    </WrapPanel>
+                    <TextBlock x:Name="SideNote" Classes="muted small" TextWrapping="Wrap" />
+                  </StackPanel>
+                </StackPanel>
+              </Border>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="About">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+          <StackPanel Margin="0,12,8,8">
+              <Border Classes="card">
+                <StackPanel Spacing="8">
+                  <StackPanel Orientation="Horizontal" Spacing="14">
+                    <Image Source="avares://LeopardBar/Assets/leopardbar-256.png" Width="56" Height="56"
+                           AutomationProperties.Name="Leopard Bar logo" />
+                    <StackPanel VerticalAlignment="Center" Spacing="3">
+                      <TextBlock Classes="section" Text="Leopard Bar" Margin="0" />
+                      <TextBlock x:Name="AboutText" Classes="muted small" TextWrapping="Wrap" />
+                    </StackPanel>
+                  </StackPanel>
+                  <TextBlock FontWeight="SemiBold" Text="Designed and developed by L&#234; Nh&#7853;t T&#249;ng (finnwasabi)" TextWrapping="Wrap" />
+                  <TextBlock Classes="muted small" TextWrapping="Wrap"
+                             Text="A personal open-source project, made for the Jungle Leopard 9.16-inch display. Not affiliated with Jungle Leopard or HONGTAI. Free under GPL 3.0 or later." />
+                  <TextBlock Classes="muted small" TextWrapping="Wrap"
+                             Text="Thanks to everyone who contributes code, feedback and themes, and to the open-source projects that make Leopard Bar possible." />
+                  <WrapPanel ItemSpacing="10" LineSpacing="10">
+                    <Button x:Name="OpenProject" Content="Project page" />
+                    <Button x:Name="OpenDeveloper" Content="Developer profile" />
+                    <Button x:Name="OpenNotices" Content="Third-party credits" />
+                  </WrapPanel>
+                </StackPanel>
+              </Border>
+
+              <Border Classes="card">
+                <StackPanel Spacing="12">
+                  <TextBlock Classes="section" Text="Updates" Margin="0" />
+                  <ToggleSwitch x:Name="UpdateSwitch" OnContent="Look for a new version once a day" OffContent="Look for a new version once a day"
+                                AutomationProperties.Name="Look for a new version once a day" />
+                  <DockPanel>
+                    <Button x:Name="UpdateButton" DockPanel.Dock="Left" Margin="0,0,12,0" Content="Check now" />
+                    <TextBlock x:Name="UpdateText" VerticalAlignment="Center" TextWrapping="Wrap" />
+                  </DockPanel>
+                  <TextBlock Classes="muted small" TextWrapping="Wrap"
+                             Text="New versions come from GitHub and are downloaded in the background, never while a full screen game runs. Each download is checked against a signature, and nothing is installed until you click." />
+                </StackPanel>
+              </Border>
+
+              <Border Classes="card">
+                <StackPanel Spacing="10">
+                  <TextBlock Classes="section" Text="Files and support" Margin="0" />
+                  <TextBlock x:Name="SettingsPathText" Classes="muted small" TextWrapping="Wrap" />
+                  <WrapPanel ItemSpacing="10" LineSpacing="10">
+                    <Button x:Name="OpenSettings" Content="Open settings folder" />
+                    <Button x:Name="OpenLogs" Content="Open log folder" />
+                    <Button x:Name="OpenIssues" Content="Report a problem" />
+                  </WrapPanel>
+                </StackPanel>
+              </Border>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+    </TabControl>
+    <TextBlock Grid.Row="2" x:Name="ErrorText" Classes="danger small" TextWrapping="Wrap" />
+  </Grid>
 </UserControl>

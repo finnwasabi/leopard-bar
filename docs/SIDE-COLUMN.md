@@ -4,7 +4,7 @@ A strip along the edge of another small screen, for example a 7 inch screen besi
 weather and, if you want, pictures and one line of text that a command of yours prints. Clicks go through it and it never
 takes the focus, so it can sit on top of a video player.
 
-Turn it on in Settings, "Column on a second screen". The screen is found by its size in pixels, so exactly one connected
+Turn it on in Settings, Second screen, "Show the column". The screen is found by its size in pixels, so exactly one connected
 screen may have that size.
 
 ## Settings

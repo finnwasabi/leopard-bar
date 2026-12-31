@@ -262,7 +262,7 @@ user's library, which wins until it is removed. All six use only values that eve
 media app plays, the agent draws the music theme; when playback stops it stays for the hold (15 s by default, so a
 pause between songs does not flip the panel), then returns to the main theme. The frame loop asks the switch on every
 pass and wakes at `NextChange`, so the return needs no timer. An empty `musicTheme` turns it off. The window app sets
-it in Settings, "Music and sound", "While music plays, show".
+it in Settings, Media, "While music plays, show".
 
 **Fitting text** (`ThemeLayer.MaxWidth`, `ThemeRenderer.Fit`): text, values and song text may carry a maximum width.
 Longer text shrinks to at most 70 % of its size, then ends with an ellipsis (never splitting a surrogate pair). The
